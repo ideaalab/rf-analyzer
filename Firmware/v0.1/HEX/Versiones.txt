@@ -1,0 +1,24 @@
+v0.10----------
+-Version original, Funciona bien
+-En firmware el LED es active low
+  *en el prototipo funciona bien
+  *en la PCB v1.0 el LED es active high, por lo que se queda siempre    encendido, y se apaga cuando recibe señal. No genera problemas
+
+v0.11----------
+-Se modifica el LED en firmware para que funcione igual que en la PCB v1.0
+-Se corrije un error, "Mode" estaba declarado como INT y se cambia a CHAR. Esto generaba el problema de que cuando se queria hacer un printf con el valor de Mode, este no se veia por el puerto serie.
+-Se optimiza la forma de mostrar unas cadenas de texto al cambiar numero de canales (4/6/8) para ahorrar 34 words.
+-Se activa WPU para el pin de reset
+
+v0.2-----------
+-Solo envia los datos recibidos por puerto serie para que los interprete un programa de VB
+-Recibido del mando 3 bytes
+-se envian en formato:
+0xFF / 0x55 / rcv.hi / rcv.mi / rcv.lo
+
+v0.2-----------
+-Solo envia los datos recibidos por puerto serie para que los interprete un programa de VB
+-Recibido del mando 3 bytes
+-Tiempo de duracion total de pulsos 4 bytes
+-se envian en formato:
+0xFF / 0x55 / rcv.hi / rcv.mi / rcv.lo / time.hi / time.mi-hi / time.mi-lo / time.lo

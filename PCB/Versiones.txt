@@ -1,0 +1,7 @@
+v1.0-------------
+-Primera version, tiene un error importante que se corrije en la v1.1. Se soluciona provisionalmente haciendo un puente entre los pines izquierdos de R102 y C104 al lado del LED TX
+
+v1.1-------------
+-El pin VCCIO del FT232R se uso como fuente de 5v para el resto de la electronica erroneamente. Este pin en realidad hay que conectarlo a los 5v del USB o a los 3.3v generados por el IC segun se quiera que las IO del IC funcionen a 3.3/5v. Se corrije conectando toda la electronica y este pin a los 5v suministrados por el USB
+-Se cambia el jumper de soldadura preconectado por uno sin conexion. Para programar el bootloader hace falta que este desconectado del pin RTS del FT232R, pero hace falta que este conectado para el bootloader
+-Se cambian tamaños de varios textos para que sean mas legibles

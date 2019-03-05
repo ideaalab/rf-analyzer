@@ -1,0 +1,15 @@
+Para cargar el bootloader:
+-En la PCB el pin MCLR del PIC no puede estar conectado al pin de RTS del FT232R (cortar pista)
+-Usar el bootloader TinyPic por defecto para el 12F1840
+-Cargarlo con Pickit2
+--------------------------
+
+Para cargar el firmware:
+-Usar el programa TinyPic, usando la linea RTS, a 19200 bps
+-El pin MCLR del PIC y pin de RTS del FT232R pueden dejarse conectados ya que el firmware siempre se cargara desde aqui
+--------------------------
+
+Para usar el analyzador RF:
+-Usar cualquier programa de puerto serie, el SIOW es bastante completo
+-En el programa es necesario desactivar la linea RTS, sino nos mantiene al PIC en reset constantemente
+-En caso de no poder desactivar la linea RTS, desconectar los pines MCLR y RTS. Para programar se puede presionar el boton de reset en vez de juntar los pines.
