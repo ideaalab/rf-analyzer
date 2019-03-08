@@ -1,10 +1,6 @@
-void ShowBIN(int32 val, int8 num, int8 space, short head);	//envia por puerto serie un valor en formato binario
-void ShowTRIN(int32 val, int8 num, int8 space, short head);	//envia por puerto serie un valor en formato trinario
-void DecodeData(void);					//decodifica los datos y los convierte en comandos
-//void SimularPulsacion(void);			//simula una pulsacion y el timer2 cuenta el tiempo que se mantiene pulsado
-//void ActivarPulsadorTimeOut(void);	//reinicia contador para el timeout de los pulsadores
-void AnalizarChar(void);
-void LeerMem(void);
+void config(void);
+void RF2TTL(void);
+void TTL2RF(void);
 
 void config(void){
 	setup_wdt(WDT_OFF);						//configuracion wdt
@@ -31,46 +27,42 @@ void config(void){
 	enable_interrupts(GLOBAL);
 }
 
-short RxCompleto(void){
-	//static short flagHeaderOK = false;
-	//static char RxBuffLen;
-	
-	/*if(flagHeaderOK == TRUE){				//ya recibio el header
-		RxBuff[RxBuffLen] = ComRecibido;	//coloca byte recibido en el siguiente espacio del buffer
+void RF2TTL(void){
+	LED = ENCENDIDO;
+	ApagarRF();
+				
+	//envio comienzo de cadena
+	putc(0xFF);
+	putc(0x55);
 
-		if(RxBuffLen == (TX_BUFF_LEN-1)){		//si el byte recibido es el ultimo
-			//resetea la recepcion
-			RxBuffLen = 0;
-			flagHeaderOK = FALSE;
-			
-			return TRUE;	//indicamos que tenemos la cadena completa
-		}
-		else{
-			RxBuffLen++;		//suma una posicion a la recepcion
-		}
-	}
-	else{
-		if((ComAnterior == 0xFF) && (ComRecibido == 0x55)){
-			flagHeaderOK = True;
-			RxBuff[0] = 0xFF;			//coloca el header en las dos primeras...
-			RxBuff[1] = 0x55;			//...posiciones del buffer
-			RxBuffLen = 2;
-		}
-	}*/
-	
-	if((RxBuff[0] == 0xFF) && (RxBuff[1] == 0x55)){
-		return TRUE;
-	}
-	else{
-		return FALSE;
-	}
+	//envio recibido por RF
+	putc(Recibido.Bytes.Hi);	//btn
+	putc(Recibido.Bytes.Mi);	//addr hi
+	putc(Recibido.Bytes.Lo);	//addr lo
+
+	//envio duracion de los pulsos
+	putc(TotalTime>>24);	//hi
+	putc(TotalTime>>16);	//mi hi
+	putc(TotalTime>>8);		//mi lo
+	putc(TotalTime);		//lo
+
+	//envio tiempo entre recepciones
+	putc(TiempoEntreRecepciones>>24);	//hi
+	putc(TiempoEntreRecepciones>>16);	//mi hi
+	putc(TiempoEntreRecepciones>>8);	//mi lo
+	putc(TiempoEntreRecepciones);		//lo
+
+	TiempoEntreRecepciones = 0;
+	set_timer2(0);
+
+	EncenderRF();
+	LED = APAGADO;
 }
 
-void EnviarRF(void){
+void TTL2RF(void){
 	int PulseDuration, NumPulses;
 	
-	LED = TRUE;
-	
+	LED = ENCENDIDO;
 	ApagarRF();
 	
 	Transmision.Bytes.Hi = RxBuff[2];
@@ -86,12 +78,14 @@ void EnviarRF(void){
 	else if(PulseDuration == 32){
 		TX_32mS(Transmision, NumPulses);
 	}
-	
-	/*for(int x = 0; x < TX_BUFF_LEN-1; x++){
-		RxBuff[x] = 0;
-	}*/
+	else if(PulseDuration == 48){
+		TX_48mS(Transmision, NumPulses);
+	}
+	else if(PulseDuration == 64){
+		//TX_64mS(Transmision, NumPulses);
+	}
 	
 	EncenderRF();
 	
-	LED = FALSE;
+	LED = APAGADO;
 }

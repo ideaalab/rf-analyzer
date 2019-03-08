@@ -144,6 +144,7 @@ Public Class frmMain
 
                 Anterior = Recibido
                 Recibido = Com.ReadByte
+                Debug.Print(Recibido)
 
                 If flagHeaderOK = True Then         'ya recibio el header
                     If RxLen = 2 Then               'si se lee el 3º byte
@@ -765,7 +766,7 @@ Public Class frmMain
         txBuff(5) = PulsLen
         txBuff(6) = txtNumPulses.Value
 
-        Com.Write(txBuff, 0, TX_BUFF_SIZE - 1)
+        Com.Write(txBuff, 0, TX_BUFF_SIZE)
 
         '------ imprime en el textbox -----------
         Sent = "Sent: "

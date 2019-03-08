@@ -822,7 +822,7 @@ Partial Class frmMain
         Me.grpVisualSend.Controls.Add(Me.Label7)
         Me.grpVisualSend.Controls.Add(Me.Label6)
         Me.grpVisualSend.Controls.Add(Me.Label5)
-        Me.grpVisualSend.Location = New System.Drawing.Point(447, 12)
+        Me.grpVisualSend.Location = New System.Drawing.Point(447, 172)
         Me.grpVisualSend.Name = "grpVisualSend"
         Me.grpVisualSend.Size = New System.Drawing.Size(239, 208)
         Me.grpVisualSend.TabIndex = 54
@@ -1389,7 +1389,7 @@ Partial Class frmMain
         Me.grpHexSend.Controls.Add(Me.btnHexSend)
         Me.grpHexSend.Controls.Add(Me.Label16)
         Me.grpHexSend.Controls.Add(Me.txtHexSend)
-        Me.grpHexSend.Location = New System.Drawing.Point(447, 226)
+        Me.grpHexSend.Location = New System.Drawing.Point(447, 386)
         Me.grpHexSend.Name = "grpHexSend"
         Me.grpHexSend.Size = New System.Drawing.Size(239, 65)
         Me.grpHexSend.TabIndex = 66
@@ -1425,12 +1425,12 @@ Partial Class frmMain
         Me.GroupBox1.Controls.Add(Me.rd16mS)
         Me.GroupBox1.Controls.Add(Me.rd48mS)
         Me.GroupBox1.Controls.Add(Me.rd64mS)
-        Me.GroupBox1.Location = New System.Drawing.Point(448, 297)
+        Me.GroupBox1.Location = New System.Drawing.Point(449, 12)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Size = New System.Drawing.Size(238, 154)
         Me.GroupBox1.TabIndex = 67
         Me.GroupBox1.TabStop = False
-        Me.GroupBox1.Text = "GroupBox1"
+        Me.GroupBox1.Text = "Send Data Config"
         '
         'rd64mS
         '
@@ -1447,12 +1447,10 @@ Partial Class frmMain
         'rd48mS
         '
         Me.rd48mS.AutoSize = True
-        Me.rd48mS.Enabled = False
         Me.rd48mS.Location = New System.Drawing.Point(12, 67)
         Me.rd48mS.Name = "rd48mS"
         Me.rd48mS.Size = New System.Drawing.Size(52, 17)
         Me.rd48mS.TabIndex = 70
-        Me.rd48mS.TabStop = True
         Me.rd48mS.Text = "48mS"
         Me.rd48mS.UseVisualStyleBackColor = True
         '
@@ -1470,6 +1468,7 @@ Partial Class frmMain
         'rd32mS
         '
         Me.rd32mS.AutoSize = True
+        Me.rd32mS.Checked = True
         Me.rd32mS.Location = New System.Drawing.Point(80, 44)
         Me.rd32mS.Name = "rd32mS"
         Me.rd32mS.Size = New System.Drawing.Size(52, 17)
