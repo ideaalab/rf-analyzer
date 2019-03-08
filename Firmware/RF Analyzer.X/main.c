@@ -13,7 +13,7 @@ void main() {
 	*/
 
 	do{
-		//TX_48mS(Transmision, 10);
+		//TX_16mS(Transmision, 10);
 		
 		if(DataReady() == TRUE){	//comprueba si la trama esta completa
 			TiempoEntreRecepciones = TiempoEntreRecepciones + get_timer2();

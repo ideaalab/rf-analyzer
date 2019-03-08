@@ -82,7 +82,7 @@ void TTL2RF(void){
 		TX_48mS(Transmision, NumPulses);
 	}
 	else if(PulseDuration == 64){
-		//TX_64mS(Transmision, NumPulses);
+		TX_64mS(Transmision, NumPulses);
 	}
 	
 	EncenderRF();
