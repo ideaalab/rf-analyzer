@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class frmMain
     Inherits System.Windows.Forms.Form
 
     'Form reemplaza a Dispose para limpiar la lista de componentes.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class frmMain
     'NOTA: el Diseñador de Windows Forms necesita el siguiente procedimiento
     'Se puede modificar usando el Diseñador de Windows Forms.  
     'No lo modifique con el editor de código.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Me.btnAbrir = New System.Windows.Forms.Button()
@@ -68,6 +68,8 @@ Partial Class frmMain
         Me.chkInvHL = New System.Windows.Forms.CheckBox()
         Me.lbTotTime = New System.Windows.Forms.Label()
         Me.grpTiming = New System.Windows.Forms.GroupBox()
+        Me.lbTBS = New System.Windows.Forms.Label()
+        Me.Label17 = New System.Windows.Forms.Label()
         Me.lbOscClk = New System.Windows.Forms.Label()
         Me.Label27 = New System.Windows.Forms.Label()
         Me.lbSyncTime = New System.Windows.Forms.Label()
@@ -135,9 +137,16 @@ Partial Class frmMain
         Me.txtHexSend = New System.Windows.Forms.TextBox()
         Me.Label16 = New System.Windows.Forms.Label()
         Me.grpHexSend = New System.Windows.Forms.GroupBox()
-        Me.Button1 = New System.Windows.Forms.Button()
         Me.btnHexClear = New System.Windows.Forms.Button()
+        Me.btnHexSend = New System.Windows.Forms.Button()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.rd64mS = New System.Windows.Forms.RadioButton()
+        Me.rd48mS = New System.Windows.Forms.RadioButton()
+        Me.rd16mS = New System.Windows.Forms.RadioButton()
+        Me.rd32mS = New System.Windows.Forms.RadioButton()
+        Me.Label18 = New System.Windows.Forms.Label()
+        Me.txtNumPulses = New System.Windows.Forms.NumericUpDown()
+        Me.Label19 = New System.Windows.Forms.Label()
         Me.grpButtons.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         Me.grpCommunications.SuspendLayout()
@@ -155,6 +164,8 @@ Partial Class frmMain
         Me.pnl2.SuspendLayout()
         Me.pnl1.SuspendLayout()
         Me.grpHexSend.SuspendLayout()
+        Me.GroupBox1.SuspendLayout()
+        CType(Me.txtNumPulses, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'btnAbrir
@@ -176,7 +187,9 @@ Partial Class frmMain
         '
         'Com
         '
-        Me.Com.BaudRate = 19200
+        Me.Com.BaudRate = 38400
+        Me.Com.ReadBufferSize = 130
+        Me.Com.WriteBufferSize = 130
         '
         'txtComm
         '
@@ -184,7 +197,7 @@ Partial Class frmMain
         Me.txtComm.Multiline = True
         Me.txtComm.Name = "txtComm"
         Me.txtComm.ScrollBars = System.Windows.Forms.ScrollBars.Both
-        Me.txtComm.Size = New System.Drawing.Size(349, 81)
+        Me.txtComm.Size = New System.Drawing.Size(588, 81)
         Me.txtComm.TabIndex = 27
         '
         'btnCerrar
@@ -198,7 +211,7 @@ Partial Class frmMain
         '
         'btnLimpiar
         '
-        Me.btnLimpiar.Location = New System.Drawing.Point(361, 19)
+        Me.btnLimpiar.Location = New System.Drawing.Point(601, 19)
         Me.btnLimpiar.Name = "btnLimpiar"
         Me.btnLimpiar.Size = New System.Drawing.Size(62, 81)
         Me.btnLimpiar.TabIndex = 28
@@ -453,7 +466,7 @@ Partial Class frmMain
         Me.grpCommunications.Controls.Add(Me.btnLimpiar)
         Me.grpCommunications.Location = New System.Drawing.Point(12, 457)
         Me.grpCommunications.Name = "grpCommunications"
-        Me.grpCommunications.Size = New System.Drawing.Size(429, 107)
+        Me.grpCommunications.Size = New System.Drawing.Size(674, 107)
         Me.grpCommunications.TabIndex = 48
         Me.grpCommunications.TabStop = False
         Me.grpCommunications.Text = "Communications"
@@ -638,6 +651,8 @@ Partial Class frmMain
         '
         'grpTiming
         '
+        Me.grpTiming.Controls.Add(Me.lbTBS)
+        Me.grpTiming.Controls.Add(Me.Label17)
         Me.grpTiming.Controls.Add(Me.lbOscClk)
         Me.grpTiming.Controls.Add(Me.Label27)
         Me.grpTiming.Controls.Add(Me.lbSyncTime)
@@ -653,11 +668,30 @@ Partial Class frmMain
         Me.grpTiming.TabStop = False
         Me.grpTiming.Text = "Timing"
         '
+        'lbTBS
+        '
+        Me.lbTBS.AutoSize = True
+        Me.lbTBS.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lbTBS.Location = New System.Drawing.Point(301, 50)
+        Me.lbTBS.Name = "lbTBS"
+        Me.lbTBS.Size = New System.Drawing.Size(40, 17)
+        Me.lbTBS.TabIndex = 52
+        Me.lbTBS.Text = "0 mS"
+        '
+        'Label17
+        '
+        Me.Label17.AutoSize = True
+        Me.Label17.Location = New System.Drawing.Point(301, 24)
+        Me.Label17.Name = "Label17"
+        Me.Label17.Size = New System.Drawing.Size(112, 13)
+        Me.Label17.TabIndex = 51
+        Me.Label17.Text = "Time Between Signals"
+        '
         'lbOscClk
         '
         Me.lbOscClk.AutoSize = True
         Me.lbOscClk.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbOscClk.Location = New System.Drawing.Point(286, 22)
+        Me.lbOscClk.Location = New System.Drawing.Point(221, 22)
         Me.lbOscClk.Name = "lbOscClk"
         Me.lbOscClk.Size = New System.Drawing.Size(40, 17)
         Me.lbOscClk.TabIndex = 50
@@ -666,7 +700,7 @@ Partial Class frmMain
         'Label27
         '
         Me.Label27.AutoSize = True
-        Me.Label27.Location = New System.Drawing.Point(238, 24)
+        Me.Label27.Location = New System.Drawing.Point(173, 24)
         Me.Label27.Name = "Label27"
         Me.Label27.Size = New System.Drawing.Size(44, 13)
         Me.Label27.TabIndex = 49
@@ -695,7 +729,7 @@ Partial Class frmMain
         '
         Me.lbBitTime.AutoSize = True
         Me.lbBitTime.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lbBitTime.Location = New System.Drawing.Point(286, 52)
+        Me.lbBitTime.Location = New System.Drawing.Point(221, 52)
         Me.lbBitTime.Name = "lbBitTime"
         Me.lbBitTime.Size = New System.Drawing.Size(40, 17)
         Me.lbBitTime.TabIndex = 46
@@ -704,7 +738,7 @@ Partial Class frmMain
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(238, 54)
+        Me.Label4.Location = New System.Drawing.Point(173, 54)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(45, 13)
         Me.Label4.TabIndex = 45
@@ -1352,7 +1386,7 @@ Partial Class frmMain
         'grpHexSend
         '
         Me.grpHexSend.Controls.Add(Me.btnHexClear)
-        Me.grpHexSend.Controls.Add(Me.Button1)
+        Me.grpHexSend.Controls.Add(Me.btnHexSend)
         Me.grpHexSend.Controls.Add(Me.Label16)
         Me.grpHexSend.Controls.Add(Me.txtHexSend)
         Me.grpHexSend.Location = New System.Drawing.Point(447, 226)
@@ -1361,15 +1395,6 @@ Partial Class frmMain
         Me.grpHexSend.TabIndex = 66
         Me.grpHexSend.TabStop = False
         Me.grpHexSend.Text = "Hexadecimal Send"
-        '
-        'Button1
-        '
-        Me.Button1.Location = New System.Drawing.Point(165, 25)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(62, 26)
-        Me.Button1.TabIndex = 66
-        Me.Button1.Text = "Hex Send"
-        Me.Button1.UseVisualStyleBackColor = True
         '
         'btnHexClear
         '
@@ -1381,21 +1406,111 @@ Partial Class frmMain
         Me.btnHexClear.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.btnHexClear.UseVisualStyleBackColor = True
         '
+        'btnHexSend
+        '
+        Me.btnHexSend.Location = New System.Drawing.Point(165, 25)
+        Me.btnHexSend.Name = "btnHexSend"
+        Me.btnHexSend.Size = New System.Drawing.Size(62, 26)
+        Me.btnHexSend.TabIndex = 66
+        Me.btnHexSend.Text = "Hex Send"
+        Me.btnHexSend.UseVisualStyleBackColor = True
+        '
         'GroupBox1
         '
         Me.GroupBox1.BackColor = System.Drawing.SystemColors.Control
-        Me.GroupBox1.Location = New System.Drawing.Point(475, 331)
+        Me.GroupBox1.Controls.Add(Me.Label19)
+        Me.GroupBox1.Controls.Add(Me.txtNumPulses)
+        Me.GroupBox1.Controls.Add(Me.Label18)
+        Me.GroupBox1.Controls.Add(Me.rd32mS)
+        Me.GroupBox1.Controls.Add(Me.rd16mS)
+        Me.GroupBox1.Controls.Add(Me.rd48mS)
+        Me.GroupBox1.Controls.Add(Me.rd64mS)
+        Me.GroupBox1.Location = New System.Drawing.Point(448, 297)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(226, 108)
+        Me.GroupBox1.Size = New System.Drawing.Size(238, 154)
         Me.GroupBox1.TabIndex = 67
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "GroupBox1"
+        '
+        'rd64mS
+        '
+        Me.rd64mS.AutoSize = True
+        Me.rd64mS.Enabled = False
+        Me.rd64mS.Location = New System.Drawing.Point(80, 67)
+        Me.rd64mS.Name = "rd64mS"
+        Me.rd64mS.Size = New System.Drawing.Size(52, 17)
+        Me.rd64mS.TabIndex = 69
+        Me.rd64mS.TabStop = True
+        Me.rd64mS.Text = "64mS"
+        Me.rd64mS.UseVisualStyleBackColor = True
+        '
+        'rd48mS
+        '
+        Me.rd48mS.AutoSize = True
+        Me.rd48mS.Enabled = False
+        Me.rd48mS.Location = New System.Drawing.Point(12, 67)
+        Me.rd48mS.Name = "rd48mS"
+        Me.rd48mS.Size = New System.Drawing.Size(52, 17)
+        Me.rd48mS.TabIndex = 70
+        Me.rd48mS.TabStop = True
+        Me.rd48mS.Text = "48mS"
+        Me.rd48mS.UseVisualStyleBackColor = True
+        '
+        'rd16mS
+        '
+        Me.rd16mS.AutoSize = True
+        Me.rd16mS.Location = New System.Drawing.Point(12, 44)
+        Me.rd16mS.Name = "rd16mS"
+        Me.rd16mS.Size = New System.Drawing.Size(52, 17)
+        Me.rd16mS.TabIndex = 71
+        Me.rd16mS.TabStop = True
+        Me.rd16mS.Text = "16mS"
+        Me.rd16mS.UseVisualStyleBackColor = True
+        '
+        'rd32mS
+        '
+        Me.rd32mS.AutoSize = True
+        Me.rd32mS.Location = New System.Drawing.Point(80, 44)
+        Me.rd32mS.Name = "rd32mS"
+        Me.rd32mS.Size = New System.Drawing.Size(52, 17)
+        Me.rd32mS.TabIndex = 72
+        Me.rd32mS.TabStop = True
+        Me.rd32mS.Text = "32mS"
+        Me.rd32mS.UseVisualStyleBackColor = True
+        '
+        'Label18
+        '
+        Me.Label18.AutoSize = True
+        Me.Label18.Location = New System.Drawing.Point(34, 24)
+        Me.Label18.Name = "Label18"
+        Me.Label18.Size = New System.Drawing.Size(76, 13)
+        Me.Label18.TabIndex = 73
+        Me.Label18.Text = "Pulse Duration"
+        '
+        'txtNumPulses
+        '
+        Me.txtNumPulses.Location = New System.Drawing.Point(157, 54)
+        Me.txtNumPulses.Maximum = New Decimal(New Integer() {255, 0, 0, 0})
+        Me.txtNumPulses.Name = "txtNumPulses"
+        Me.txtNumPulses.Size = New System.Drawing.Size(55, 20)
+        Me.txtNumPulses.TabIndex = 74
+        Me.txtNumPulses.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.txtNumPulses.Value = New Decimal(New Integer() {10, 0, 0, 0})
+        '
+        'Label19
+        '
+        Me.Label19.AutoSize = True
+        Me.Label19.Location = New System.Drawing.Point(154, 24)
+        Me.Label19.Name = "Label19"
+        Me.Label19.Size = New System.Drawing.Size(58, 13)
+        Me.Label19.TabIndex = 75
+        Me.Label19.Text = "No. Pulses"
         '
         'frmMain
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(830, 576)
+        Me.ClientSize = New System.Drawing.Size(699, 576)
         Me.Controls.Add(Me.GroupBox1)
         Me.Controls.Add(Me.grpHexSend)
         Me.Controls.Add(Me.grpVisualSend)
@@ -1444,6 +1559,9 @@ Partial Class frmMain
         Me.pnl1.PerformLayout()
         Me.grpHexSend.ResumeLayout(False)
         Me.grpHexSend.PerformLayout()
+        Me.GroupBox1.ResumeLayout(False)
+        Me.GroupBox1.PerformLayout()
+        CType(Me.txtNumPulses, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -1557,9 +1675,18 @@ Partial Class frmMain
     Friend WithEvents txtHexSend As System.Windows.Forms.TextBox
     Friend WithEvents Label16 As System.Windows.Forms.Label
     Friend WithEvents grpHexSend As System.Windows.Forms.GroupBox
-    Friend WithEvents Button1 As System.Windows.Forms.Button
+    Friend WithEvents btnHexSend As System.Windows.Forms.Button
     Friend WithEvents Button2 As System.Windows.Forms.Button
     Friend WithEvents chk8CHinv As CheckBox
     Friend WithEvents btnHexClear As Button
     Friend WithEvents GroupBox1 As GroupBox
+    Friend WithEvents lbTBS As Label
+    Friend WithEvents Label17 As Label
+    Friend WithEvents Label19 As Label
+    Friend WithEvents txtNumPulses As NumericUpDown
+    Friend WithEvents Label18 As Label
+    Friend WithEvents rd32mS As RadioButton
+    Friend WithEvents rd16mS As RadioButton
+    Friend WithEvents rd48mS As RadioButton
+    Friend WithEvents rd64mS As RadioButton
 End Class

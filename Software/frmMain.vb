@@ -1,4 +1,6 @@
-﻿Public Class frmMain
+﻿'Imports System.Diagnostics
+
+Public Class frmMain
 
     Private Sub frmMain_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
         Puertos()
@@ -30,7 +32,7 @@
 
             Com.Close()
             Com.PortName = cmbPuertos.Text
-            Com.BaudRate = 19200
+            Com.BaudRate = 19200 '115200
             Com.Parity = IO.Ports.Parity.None
             Com.DataBits = 8
             Com.StopBits = 1
@@ -131,6 +133,15 @@
         '--- Leer datos ---
         Try
             While Com.BytesToRead > 0
+                'If Timer2.Enabled = True Then
+                'If Contar = True And ContTiempo < 50 Then
+                '    Com.DiscardInBuffer()
+                '    Exit Sub
+                'Else
+                '    Contar = False
+                '    ContTiempo = 0
+                'End If
+
                 Anterior = Recibido
                 Recibido = Com.ReadByte
 
@@ -143,12 +154,12 @@
                         RxBuff(RxLen) = Recibido    'coloca byte recibido en el siguiente espacio del buffer
                     End If
 
-                    If RxLen = 8 Then   'si el byte recibido es el ultimo
+                    If RxLen = RX_BUFF_SIZE Then   'si el byte recibido es el ultimo
                         Dim Received As String
                         '------ imprime en el textbox -----------
                         Received = "Received: "
 
-                        For x As Integer = 0 To 8 Step 1
+                        For x As Integer = 0 To (RX_BUFF_SIZE - 1) Step 1
                             Received = Received & "0x" & Hex(RxBuff(x)).PadLeft(2, "0"c) & " "
                         Next
 
@@ -161,7 +172,7 @@
                         RxLen = 0
                         flagHeaderOK = False
 
-                        Analizar(RxBuff, Me)           'analiza buffer
+                        'Analizar(RxBuff, Me)           'analiza buffer
                     Else
                         RxLen = RxLen + 1   'suma una posicion a la recepcion
                     End If
@@ -417,10 +428,16 @@
 
         'SHOW TIMING -----------------------------
         Dim TotTime As Integer = (CInt(RxBuff(5)) << 24) Or (CInt(RxBuff(6)) << 16) Or (CInt(RxBuff(7)) << 8) Or RxBuff(8)
+        Dim TBS As Integer = (CInt(RxBuff(9)) << 24) Or (CInt(RxBuff(10)) << 16) Or (CInt(RxBuff(11)) << 8) Or RxBuff(12)
 
-        lbTotTime.Text = TotTime.ToString("N0") & " uS / " & (TotTime.ToString / 1000).ToString("N2") & " mS"
-        lbBitTime.Text = (TotTime / 32).ToString("N0") & " uS / " & (TotTime.ToString / 32 / 1000).ToString("N2") & " mS"
-        lbSyncTime.Text = (TotTime / 32 * 8).ToString("N0") & " uS / " & (TotTime.ToString / 32 * 8 / 1000).ToString("N2") & " mS"
+        'lbTotTime.Text = TotTime.ToString("N0") & " uS / " & (TotTime.ToString / 1000).ToString("N2") & " mS"
+        lbTotTime.Text = (TotTime.ToString / 1000).ToString("N2") & " mS"
+        'lbBitTime.Text = (TotTime / 32).ToString("N0") & " uS / " & (TotTime.ToString / 32 / 1000).ToString("N2") & " mS"
+        lbBitTime.Text = (TotTime / 32).ToString("N0") & " uS"
+        'lbSyncTime.Text = (TotTime / 32 * 8).ToString("N0") & " uS / " & (TotTime.ToString / 32 * 8 / 1000).ToString("N2") & " mS"
+        lbSyncTime.Text = (TotTime.ToString / 32 * 8 / 1000).ToString("N2") & " mS"
+        lbTBS.Text = (TBS.ToString / 1000).ToString("N2") & " mS"
+
         If Learning = True Then
             lbOscClk.Text = (TotTime / 4096).ToString("N0") & " uS"
         Else
@@ -707,6 +724,58 @@
         txtHexSend.Text = ""
         txtHexSend.Focus()
 
+    End Sub
+
+    Private Sub btnHexSend_Click(sender As Object, e As EventArgs) Handles btnHexSend.Click
+        Dim s As String = txtHexSend.Text
+        Dim Sent As String
+        Dim PulsLen As Byte ' = Convert.ToByte(txtTXOscClk.Text)
+
+        ' remove any spaces from, e.g. "A0 20 34 34"
+        s = s.Replace(" "c, "")
+
+        ' make sure we have an even number of digits
+        If (s.Length And 1) = 1 Then
+            Throw New FormatException("Odd string length when even string length is required.")
+        End If
+
+        ' calculate the length of the byte array and dim an array to that
+        Dim nBytes = s.Length \ 2
+        Dim txBuff(TX_BUFF_SIZE) As Byte
+
+        txBuff(0) = HEADER1         'coloca el header en las dos primeras...
+        txBuff(1) = HEADER2         '...posiciones del buffer
+
+        ' pick out every two bytes and convert them from hex representation
+        For i = 0 To nBytes - 1
+            txBuff(i + 2) = Convert.ToByte(s.Substring(i * 2, 2), 16)
+        Next
+
+        'txBuff(5) = PulsLenght
+        If rd16mS.Checked = True Then
+            PulsLen = 16
+        ElseIf rd32mS.Checked = True Then
+            PulsLen = 32
+        ElseIf rd48mS.Checked = True Then
+            PulsLen = 48
+        ElseIf rd64mS.Checked = True Then
+            PulsLen = 64
+        End If
+
+        txBuff(5) = PulsLen
+        txBuff(6) = txtNumPulses.Value
+
+        Com.Write(txBuff, 0, TX_BUFF_SIZE - 1)
+
+        '------ imprime en el textbox -----------
+        Sent = "Sent: "
+
+        For x As Integer = 0 To (TX_BUFF_SIZE - 1) Step 1
+            Sent = Sent & "0x" & Hex(txBuff(x)).PadLeft(2, "0"c) & " "
+        Next
+
+        txtComm.Text = Sent & vbCrLf & vbCrLf & txtComm.Text
+        '----------------------------------------
     End Sub
 End Class
 

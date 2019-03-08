@@ -16,7 +16,7 @@ v0.2-----------
 -se envian en formato:
 0xFF / 0x55 / rcv.hi / rcv.mi / rcv.lo
 
-v0.2-----------
+v0.21-----------
 -Solo envia los datos recibidos por puerto serie para que los interprete un programa de VB
 -Recibido del mando 3 bytes
 -Tiempo de duracion total de pulsos 4 bytes

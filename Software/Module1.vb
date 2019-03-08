@@ -1,14 +1,17 @@
 ﻿Option Strict On
 
 Module Module1
+    Public Const HEADER1 As Byte = &HFF
+    Public Const HEADER2 As Byte = &H55
+
+    Public Const RX_BUFF_SIZE As Byte = 13
+    Public Const TX_BUFF_SIZE As Byte = 7
 
     Public flagRecibido As Boolean = False  'respuesta recibida
     Public flagEsperando As Boolean = False 'esperando respuesta
 
-    Public RxBuff(9) As Byte        'buffer de recepcion
+    Public RxBuff(RX_BUFF_SIZE) As Byte        'buffer de recepcion
 
-    Public Const HEADER1 As Byte = &HFF
-    Public Const HEADER2 As Byte = &H55
 
     Public Sub Enviar(ByRef Matriz() As Byte, ByVal Elementos As Integer)
         Dim Enviar As String
@@ -77,4 +80,25 @@ Module Module1
 
         End If
     End Sub
+
+    Public Function StringToByteArray(s As String) As Byte()
+        ' remove any spaces from, e.g. "A0 20 34 34"
+        s = s.Replace(" "c, "")
+        ' make sure we have an even number of digits
+        If (s.Length And 1) = 1 Then
+            Throw New FormatException("Odd string length when even string length is required.")
+        End If
+
+        ' calculate the length of the byte array and dim an array to that
+        Dim nBytes = s.Length \ 2
+        Dim a(nBytes - 1) As Byte
+
+        ' pick out every two bytes and convert them from hex representation
+        For i = 0 To nBytes - 1
+            a(i) = Convert.ToByte(s.Substring(i * 2, 2), 16)
+        Next
+
+        Return a
+
+    End Function
 End Module
