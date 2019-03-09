@@ -76,6 +76,9 @@ Public Class frmMain
         grpTiming.Enabled = Com.IsOpen
         grpButtons.Enabled = Com.IsOpen
         grpAddress.Enabled = Com.IsOpen
+        grpCfg.Enabled = Com.IsOpen
+		'grpVisualSend.Enabled = Com.IsOpen
+		grpHexSend.Enabled = Com.IsOpen
 
     End Sub
 
@@ -779,45 +782,161 @@ Public Class frmMain
         '----------------------------------------
     End Sub
 
-    Private Sub chkLearning_CheckedChanged(sender As Object, e As EventArgs) Handles chkLearning.CheckedChanged
-        rbA1Fl.Enabled = chkLearning.Checked
-        rbA2Fl.Enabled = chkLearning.Checked
-        rbA3Fl.Enabled = chkLearning.Checked
-        rbA4Fl.Enabled = chkLearning.Checked
-        rbA5Fl.Enabled = chkLearning.Checked
-        rbA6Fl.Enabled = chkLearning.Checked
-        rbA7Fl.Enabled = chkLearning.Checked
-        rbA8Fl.Enabled = chkLearning.Checked
+	Private Sub chkLearning_CheckedChanged(sender As Object, e As EventArgs) Handles chkLearning.CheckedChanged
+		rbA1Fl.Enabled = chkLearning.Checked
+		rbA2Fl.Enabled = chkLearning.Checked
+		rbA3Fl.Enabled = chkLearning.Checked
+		rbA4Fl.Enabled = chkLearning.Checked
+		rbA5Fl.Enabled = chkLearning.Checked
+		rbA6Fl.Enabled = chkLearning.Checked
+		rbA7Fl.Enabled = chkLearning.Checked
+		rbA8Fl.Enabled = chkLearning.Checked
 
-        If chkLearning.Checked = False Then
-            If rbA1Fl.Checked = True Then
-                rbA1F.Checked = True
-            End If
-            If rbA2Fl.Checked = True Then
-                rbA2F.Checked = True
-            End If
-            If rbA3Fl.Checked = True Then
-                rbA3F.Checked = True
-            End If
-            If rbA4Fl.Checked = True Then
-                rbA4F.Checked = True
-            End If
-            If rbA5Fl.Checked = True Then
-                rbA5F.Checked = True
-            End If
-            If rbA6Fl.Checked = True Then
-                rbA6F.Checked = True
-            End If
-            If rbA7Fl.Checked = True Then
-                rbA7F.Checked = True
-            End If
-            If rbA8Fl.Checked = True Then
-                rbA8F.Checked = True
-            End If
+		If chkLearning.Checked = False Then
+			If rbA1Fl.Checked = True Then
+				rbA1F.Checked = True
+			End If
+			If rbA2Fl.Checked = True Then
+				rbA2F.Checked = True
+			End If
+			If rbA3Fl.Checked = True Then
+				rbA3F.Checked = True
+			End If
+			If rbA4Fl.Checked = True Then
+				rbA4F.Checked = True
+			End If
+			If rbA5Fl.Checked = True Then
+				rbA5F.Checked = True
+			End If
+			If rbA6Fl.Checked = True Then
+				rbA6F.Checked = True
+			End If
+			If rbA7Fl.Checked = True Then
+				rbA7F.Checked = True
+			End If
+			If rbA8Fl.Checked = True Then
+				rbA8F.Checked = True
+			End If
 
-        End If
+		End If
 
-    End Sub
+	End Sub
+
+	Private Sub GetVisualValue()
+		Dim Data(3) As Byte
+		Dim tmp As Byte
+
+		'A0
+		If rbA1L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA1Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA1F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA1H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(0) = tmp
+
+		'A1
+		If rbA2L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA2Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA2F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA2H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(0) = (tmp << 2) Or Data(0)
+
+		'A2
+		If rbA3L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA3Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA3F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA3H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(0) = (tmp << 4) Or Data(0)
+
+		'A3
+		If rbA4L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA4Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA4F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA4H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(0) = (tmp << 6) Or Data(0)
+
+		'A4
+		If rbA5L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA5Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA5F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA5H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(1) = tmp Or Data(1)
+
+		'A5
+		If rbA6L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA6Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA6F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA6H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(1) = (tmp << 2) Or Data(1)
+
+		'A6
+		If rbA7L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA7Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA7F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA7H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(1) = (tmp << 4) Or Data(1)
+
+		'A7
+		If rbA8L.Checked = True Then        'low
+			tmp = &B0
+		ElseIf rbA8Fl.Checked = True Then   'learning float
+			tmp = &B1
+		ElseIf rbA8F.Checked = True Then    'float
+			tmp = &B10
+		ElseIf rbA8H.Checked = True Then    'high
+			tmp = &B11
+		End If
+
+		Data(1) = (tmp << 6) Or Data(1)
+
+		lbHexVisualSend.Text = "0x " & "00 " & Hex(Data(1)).PadLeft(2, "0") & " " & Hex(Data(0)).PadLeft(2, "0")
+
+	End Sub
+
+	Private Sub btnVisualSend_Click(sender As Object, e As EventArgs) Handles btnVisualSend.Click
+		GetVisualValue()
+	End Sub
 End Class
 
 
