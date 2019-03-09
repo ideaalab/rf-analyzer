@@ -778,6 +778,46 @@ Public Class frmMain
         txtComm.Text = Sent & vbCrLf & vbCrLf & txtComm.Text
         '----------------------------------------
     End Sub
+
+    Private Sub chkLearning_CheckedChanged(sender As Object, e As EventArgs) Handles chkLearning.CheckedChanged
+        rbA1Fl.Enabled = chkLearning.Checked
+        rbA2Fl.Enabled = chkLearning.Checked
+        rbA3Fl.Enabled = chkLearning.Checked
+        rbA4Fl.Enabled = chkLearning.Checked
+        rbA5Fl.Enabled = chkLearning.Checked
+        rbA6Fl.Enabled = chkLearning.Checked
+        rbA7Fl.Enabled = chkLearning.Checked
+        rbA8Fl.Enabled = chkLearning.Checked
+
+        If chkLearning.Checked = False Then
+            If rbA1Fl.Checked = True Then
+                rbA1F.Checked = True
+            End If
+            If rbA2Fl.Checked = True Then
+                rbA2F.Checked = True
+            End If
+            If rbA3Fl.Checked = True Then
+                rbA3F.Checked = True
+            End If
+            If rbA4Fl.Checked = True Then
+                rbA4F.Checked = True
+            End If
+            If rbA5Fl.Checked = True Then
+                rbA5F.Checked = True
+            End If
+            If rbA6Fl.Checked = True Then
+                rbA6F.Checked = True
+            End If
+            If rbA7Fl.Checked = True Then
+                rbA7F.Checked = True
+            End If
+            If rbA8Fl.Checked = True Then
+                rbA8F.Checked = True
+            End If
+
+        End If
+
+    End Sub
 End Class
 
 

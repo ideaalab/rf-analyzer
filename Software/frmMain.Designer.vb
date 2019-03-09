@@ -82,51 +82,61 @@ Partial Class frmMain
         Me.rb6CH = New System.Windows.Forms.RadioButton()
         Me.rb4CH = New System.Windows.Forms.RadioButton()
         Me.grpVisualSend = New System.Windows.Forms.GroupBox()
+        Me.chkLearning = New System.Windows.Forms.CheckBox()
+        Me.Label20 = New System.Windows.Forms.Label()
         Me.Button2 = New System.Windows.Forms.Button()
         Me.chkD7 = New System.Windows.Forms.CheckBox()
         Me.pnl8 = New System.Windows.Forms.Panel()
+        Me.rbA8Fl = New System.Windows.Forms.RadioButton()
         Me.Label15 = New System.Windows.Forms.Label()
         Me.rbA8L = New System.Windows.Forms.RadioButton()
         Me.rbA8F = New System.Windows.Forms.RadioButton()
         Me.rbA8H = New System.Windows.Forms.RadioButton()
         Me.chkD6 = New System.Windows.Forms.CheckBox()
         Me.pnl7 = New System.Windows.Forms.Panel()
+        Me.rbA7Fl = New System.Windows.Forms.RadioButton()
         Me.Label14 = New System.Windows.Forms.Label()
         Me.rbA7L = New System.Windows.Forms.RadioButton()
         Me.rbA7F = New System.Windows.Forms.RadioButton()
         Me.rbA7H = New System.Windows.Forms.RadioButton()
         Me.chkD5 = New System.Windows.Forms.CheckBox()
         Me.pnl6 = New System.Windows.Forms.Panel()
+        Me.rbA6Fl = New System.Windows.Forms.RadioButton()
         Me.Label13 = New System.Windows.Forms.Label()
         Me.rbA6L = New System.Windows.Forms.RadioButton()
         Me.rbA6F = New System.Windows.Forms.RadioButton()
         Me.rbA6H = New System.Windows.Forms.RadioButton()
         Me.chkD4 = New System.Windows.Forms.CheckBox()
         Me.pnl5 = New System.Windows.Forms.Panel()
+        Me.rbA5Fl = New System.Windows.Forms.RadioButton()
         Me.Label12 = New System.Windows.Forms.Label()
         Me.rbA5L = New System.Windows.Forms.RadioButton()
         Me.rbA5F = New System.Windows.Forms.RadioButton()
         Me.rbA5H = New System.Windows.Forms.RadioButton()
         Me.chkD3 = New System.Windows.Forms.CheckBox()
         Me.pnl4 = New System.Windows.Forms.Panel()
+        Me.rbA4Fl = New System.Windows.Forms.RadioButton()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.rbA4L = New System.Windows.Forms.RadioButton()
         Me.rbA4F = New System.Windows.Forms.RadioButton()
         Me.rbA4H = New System.Windows.Forms.RadioButton()
         Me.chkD2 = New System.Windows.Forms.CheckBox()
         Me.pnl3 = New System.Windows.Forms.Panel()
+        Me.rbA3Fl = New System.Windows.Forms.RadioButton()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.rbA3L = New System.Windows.Forms.RadioButton()
         Me.rbA3F = New System.Windows.Forms.RadioButton()
         Me.rbA3H = New System.Windows.Forms.RadioButton()
         Me.chkD1 = New System.Windows.Forms.CheckBox()
         Me.pnl2 = New System.Windows.Forms.Panel()
+        Me.rbA2Fl = New System.Windows.Forms.RadioButton()
         Me.Label9 = New System.Windows.Forms.Label()
         Me.rbA2L = New System.Windows.Forms.RadioButton()
         Me.rbA2F = New System.Windows.Forms.RadioButton()
         Me.rbA2H = New System.Windows.Forms.RadioButton()
         Me.chkD0 = New System.Windows.Forms.CheckBox()
         Me.pnl1 = New System.Windows.Forms.Panel()
+        Me.rbA1Fl = New System.Windows.Forms.RadioButton()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.rbA1L = New System.Windows.Forms.RadioButton()
         Me.rbA1F = New System.Windows.Forms.RadioButton()
@@ -140,13 +150,13 @@ Partial Class frmMain
         Me.btnHexClear = New System.Windows.Forms.Button()
         Me.btnHexSend = New System.Windows.Forms.Button()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.rd64mS = New System.Windows.Forms.RadioButton()
-        Me.rd48mS = New System.Windows.Forms.RadioButton()
-        Me.rd16mS = New System.Windows.Forms.RadioButton()
-        Me.rd32mS = New System.Windows.Forms.RadioButton()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.txtNumPulses = New System.Windows.Forms.NumericUpDown()
         Me.Label19 = New System.Windows.Forms.Label()
+        Me.txtNumPulses = New System.Windows.Forms.NumericUpDown()
+        Me.Label18 = New System.Windows.Forms.Label()
+        Me.rd32mS = New System.Windows.Forms.RadioButton()
+        Me.rd16mS = New System.Windows.Forms.RadioButton()
+        Me.rd48mS = New System.Windows.Forms.RadioButton()
+        Me.rd64mS = New System.Windows.Forms.RadioButton()
         Me.grpButtons.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         Me.grpCommunications.SuspendLayout()
@@ -802,6 +812,8 @@ Partial Class frmMain
         '
         'grpVisualSend
         '
+        Me.grpVisualSend.Controls.Add(Me.chkLearning)
+        Me.grpVisualSend.Controls.Add(Me.Label20)
         Me.grpVisualSend.Controls.Add(Me.Button2)
         Me.grpVisualSend.Controls.Add(Me.chkD7)
         Me.grpVisualSend.Controls.Add(Me.pnl8)
@@ -822,16 +834,35 @@ Partial Class frmMain
         Me.grpVisualSend.Controls.Add(Me.Label7)
         Me.grpVisualSend.Controls.Add(Me.Label6)
         Me.grpVisualSend.Controls.Add(Me.Label5)
-        Me.grpVisualSend.Location = New System.Drawing.Point(447, 172)
+        Me.grpVisualSend.Location = New System.Drawing.Point(449, 117)
         Me.grpVisualSend.Name = "grpVisualSend"
-        Me.grpVisualSend.Size = New System.Drawing.Size(239, 208)
+        Me.grpVisualSend.Size = New System.Drawing.Size(239, 263)
         Me.grpVisualSend.TabIndex = 54
         Me.grpVisualSend.TabStop = False
         Me.grpVisualSend.Text = "Visual Send"
         '
+        'chkLearning
+        '
+        Me.chkLearning.AutoSize = True
+        Me.chkLearning.Location = New System.Drawing.Point(85, 21)
+        Me.chkLearning.Name = "chkLearning"
+        Me.chkLearning.Size = New System.Drawing.Size(95, 17)
+        Me.chkLearning.TabIndex = 65
+        Me.chkLearning.Text = "Learning Code"
+        Me.chkLearning.UseVisualStyleBackColor = True
+        '
+        'Label20
+        '
+        Me.Label20.AutoSize = True
+        Me.Label20.Location = New System.Drawing.Point(16, 159)
+        Me.Label20.Name = "Label20"
+        Me.Label20.Size = New System.Drawing.Size(13, 13)
+        Me.Label20.TabIndex = 64
+        Me.Label20.Text = "L"
+        '
         'Button2
         '
-        Me.Button2.Location = New System.Drawing.Point(166, 140)
+        Me.Button2.Location = New System.Drawing.Point(167, 194)
         Me.Button2.Name = "Button2"
         Me.Button2.Size = New System.Drawing.Size(54, 52)
         Me.Button2.TabIndex = 63
@@ -844,7 +875,7 @@ Partial Class frmMain
         Me.chkD7.AutoSize = True
         Me.chkD7.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD7.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD7.Location = New System.Drawing.Point(129, 169)
+        Me.chkD7.Location = New System.Drawing.Point(130, 223)
         Me.chkD7.Name = "chkD7"
         Me.chkD7.Size = New System.Drawing.Size(31, 23)
         Me.chkD7.TabIndex = 62
@@ -853,14 +884,26 @@ Partial Class frmMain
         '
         'pnl8
         '
+        Me.pnl8.Controls.Add(Me.rbA8Fl)
         Me.pnl8.Controls.Add(Me.Label15)
         Me.pnl8.Controls.Add(Me.rbA8L)
         Me.pnl8.Controls.Add(Me.rbA8F)
         Me.pnl8.Controls.Add(Me.rbA8H)
-        Me.pnl8.Location = New System.Drawing.Point(203, 25)
+        Me.pnl8.Location = New System.Drawing.Point(205, 53)
         Me.pnl8.Name = "pnl8"
-        Me.pnl8.Size = New System.Drawing.Size(18, 100)
+        Me.pnl8.Size = New System.Drawing.Size(18, 124)
         Me.pnl8.TabIndex = 4
+        '
+        'rbA8Fl
+        '
+        Me.rbA8Fl.AutoSize = True
+        Me.rbA8Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA8Fl.Enabled = False
+        Me.rbA8Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA8Fl.Name = "rbA8Fl"
+        Me.rbA8Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA8Fl.TabIndex = 5
+        Me.rbA8Fl.UseVisualStyleBackColor = False
         '
         'Label15
         '
@@ -874,7 +917,7 @@ Partial Class frmMain
         'rbA8L
         '
         Me.rbA8L.AutoSize = True
-        Me.rbA8L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA8L.Location = New System.Drawing.Point(3, 106)
         Me.rbA8L.Name = "rbA8L"
         Me.rbA8L.Size = New System.Drawing.Size(14, 13)
         Me.rbA8L.TabIndex = 2
@@ -906,7 +949,7 @@ Partial Class frmMain
         Me.chkD6.AutoSize = True
         Me.chkD6.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD6.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD6.Location = New System.Drawing.Point(92, 169)
+        Me.chkD6.Location = New System.Drawing.Point(93, 223)
         Me.chkD6.Name = "chkD6"
         Me.chkD6.Size = New System.Drawing.Size(31, 23)
         Me.chkD6.TabIndex = 61
@@ -915,14 +958,26 @@ Partial Class frmMain
         '
         'pnl7
         '
+        Me.pnl7.Controls.Add(Me.rbA7Fl)
         Me.pnl7.Controls.Add(Me.Label14)
         Me.pnl7.Controls.Add(Me.rbA7L)
         Me.pnl7.Controls.Add(Me.rbA7F)
         Me.pnl7.Controls.Add(Me.rbA7H)
-        Me.pnl7.Location = New System.Drawing.Point(179, 25)
+        Me.pnl7.Location = New System.Drawing.Point(181, 53)
         Me.pnl7.Name = "pnl7"
-        Me.pnl7.Size = New System.Drawing.Size(18, 100)
+        Me.pnl7.Size = New System.Drawing.Size(18, 124)
         Me.pnl7.TabIndex = 4
+        '
+        'rbA7Fl
+        '
+        Me.rbA7Fl.AutoSize = True
+        Me.rbA7Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA7Fl.Enabled = False
+        Me.rbA7Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA7Fl.Name = "rbA7Fl"
+        Me.rbA7Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA7Fl.TabIndex = 5
+        Me.rbA7Fl.UseVisualStyleBackColor = False
         '
         'Label14
         '
@@ -936,7 +991,7 @@ Partial Class frmMain
         'rbA7L
         '
         Me.rbA7L.AutoSize = True
-        Me.rbA7L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA7L.Location = New System.Drawing.Point(3, 106)
         Me.rbA7L.Name = "rbA7L"
         Me.rbA7L.Size = New System.Drawing.Size(14, 13)
         Me.rbA7L.TabIndex = 2
@@ -968,7 +1023,7 @@ Partial Class frmMain
         Me.chkD5.AutoSize = True
         Me.chkD5.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD5.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD5.Location = New System.Drawing.Point(55, 169)
+        Me.chkD5.Location = New System.Drawing.Point(56, 223)
         Me.chkD5.Name = "chkD5"
         Me.chkD5.Size = New System.Drawing.Size(31, 23)
         Me.chkD5.TabIndex = 60
@@ -977,14 +1032,26 @@ Partial Class frmMain
         '
         'pnl6
         '
+        Me.pnl6.Controls.Add(Me.rbA6Fl)
         Me.pnl6.Controls.Add(Me.Label13)
         Me.pnl6.Controls.Add(Me.rbA6L)
         Me.pnl6.Controls.Add(Me.rbA6F)
         Me.pnl6.Controls.Add(Me.rbA6H)
-        Me.pnl6.Location = New System.Drawing.Point(155, 25)
+        Me.pnl6.Location = New System.Drawing.Point(157, 53)
         Me.pnl6.Name = "pnl6"
-        Me.pnl6.Size = New System.Drawing.Size(18, 100)
+        Me.pnl6.Size = New System.Drawing.Size(18, 124)
         Me.pnl6.TabIndex = 4
+        '
+        'rbA6Fl
+        '
+        Me.rbA6Fl.AutoSize = True
+        Me.rbA6Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA6Fl.Enabled = False
+        Me.rbA6Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA6Fl.Name = "rbA6Fl"
+        Me.rbA6Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA6Fl.TabIndex = 5
+        Me.rbA6Fl.UseVisualStyleBackColor = False
         '
         'Label13
         '
@@ -998,7 +1065,7 @@ Partial Class frmMain
         'rbA6L
         '
         Me.rbA6L.AutoSize = True
-        Me.rbA6L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA6L.Location = New System.Drawing.Point(3, 106)
         Me.rbA6L.Name = "rbA6L"
         Me.rbA6L.Size = New System.Drawing.Size(14, 13)
         Me.rbA6L.TabIndex = 2
@@ -1030,7 +1097,7 @@ Partial Class frmMain
         Me.chkD4.AutoSize = True
         Me.chkD4.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD4.Location = New System.Drawing.Point(18, 169)
+        Me.chkD4.Location = New System.Drawing.Point(19, 223)
         Me.chkD4.Name = "chkD4"
         Me.chkD4.Size = New System.Drawing.Size(31, 23)
         Me.chkD4.TabIndex = 59
@@ -1039,14 +1106,26 @@ Partial Class frmMain
         '
         'pnl5
         '
+        Me.pnl5.Controls.Add(Me.rbA5Fl)
         Me.pnl5.Controls.Add(Me.Label12)
         Me.pnl5.Controls.Add(Me.rbA5L)
         Me.pnl5.Controls.Add(Me.rbA5F)
         Me.pnl5.Controls.Add(Me.rbA5H)
-        Me.pnl5.Location = New System.Drawing.Point(131, 25)
+        Me.pnl5.Location = New System.Drawing.Point(133, 53)
         Me.pnl5.Name = "pnl5"
-        Me.pnl5.Size = New System.Drawing.Size(18, 100)
+        Me.pnl5.Size = New System.Drawing.Size(18, 124)
         Me.pnl5.TabIndex = 4
+        '
+        'rbA5Fl
+        '
+        Me.rbA5Fl.AutoSize = True
+        Me.rbA5Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA5Fl.Enabled = False
+        Me.rbA5Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA5Fl.Name = "rbA5Fl"
+        Me.rbA5Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA5Fl.TabIndex = 5
+        Me.rbA5Fl.UseVisualStyleBackColor = False
         '
         'Label12
         '
@@ -1060,7 +1139,7 @@ Partial Class frmMain
         'rbA5L
         '
         Me.rbA5L.AutoSize = True
-        Me.rbA5L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA5L.Location = New System.Drawing.Point(3, 106)
         Me.rbA5L.Name = "rbA5L"
         Me.rbA5L.Size = New System.Drawing.Size(14, 13)
         Me.rbA5L.TabIndex = 2
@@ -1092,7 +1171,7 @@ Partial Class frmMain
         Me.chkD3.AutoSize = True
         Me.chkD3.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD3.Location = New System.Drawing.Point(129, 140)
+        Me.chkD3.Location = New System.Drawing.Point(130, 194)
         Me.chkD3.Name = "chkD3"
         Me.chkD3.Size = New System.Drawing.Size(31, 23)
         Me.chkD3.TabIndex = 58
@@ -1101,14 +1180,26 @@ Partial Class frmMain
         '
         'pnl4
         '
+        Me.pnl4.Controls.Add(Me.rbA4Fl)
         Me.pnl4.Controls.Add(Me.Label11)
         Me.pnl4.Controls.Add(Me.rbA4L)
         Me.pnl4.Controls.Add(Me.rbA4F)
         Me.pnl4.Controls.Add(Me.rbA4H)
-        Me.pnl4.Location = New System.Drawing.Point(107, 25)
+        Me.pnl4.Location = New System.Drawing.Point(109, 53)
         Me.pnl4.Name = "pnl4"
-        Me.pnl4.Size = New System.Drawing.Size(18, 100)
+        Me.pnl4.Size = New System.Drawing.Size(18, 124)
         Me.pnl4.TabIndex = 4
+        '
+        'rbA4Fl
+        '
+        Me.rbA4Fl.AutoSize = True
+        Me.rbA4Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA4Fl.Enabled = False
+        Me.rbA4Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA4Fl.Name = "rbA4Fl"
+        Me.rbA4Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA4Fl.TabIndex = 5
+        Me.rbA4Fl.UseVisualStyleBackColor = False
         '
         'Label11
         '
@@ -1122,7 +1213,7 @@ Partial Class frmMain
         'rbA4L
         '
         Me.rbA4L.AutoSize = True
-        Me.rbA4L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA4L.Location = New System.Drawing.Point(3, 106)
         Me.rbA4L.Name = "rbA4L"
         Me.rbA4L.Size = New System.Drawing.Size(14, 13)
         Me.rbA4L.TabIndex = 2
@@ -1154,7 +1245,7 @@ Partial Class frmMain
         Me.chkD2.AutoSize = True
         Me.chkD2.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD2.Location = New System.Drawing.Point(92, 140)
+        Me.chkD2.Location = New System.Drawing.Point(93, 194)
         Me.chkD2.Name = "chkD2"
         Me.chkD2.Size = New System.Drawing.Size(31, 23)
         Me.chkD2.TabIndex = 57
@@ -1163,14 +1254,26 @@ Partial Class frmMain
         '
         'pnl3
         '
+        Me.pnl3.Controls.Add(Me.rbA3Fl)
         Me.pnl3.Controls.Add(Me.Label10)
         Me.pnl3.Controls.Add(Me.rbA3L)
         Me.pnl3.Controls.Add(Me.rbA3F)
         Me.pnl3.Controls.Add(Me.rbA3H)
-        Me.pnl3.Location = New System.Drawing.Point(83, 25)
+        Me.pnl3.Location = New System.Drawing.Point(85, 53)
         Me.pnl3.Name = "pnl3"
-        Me.pnl3.Size = New System.Drawing.Size(18, 100)
+        Me.pnl3.Size = New System.Drawing.Size(18, 124)
         Me.pnl3.TabIndex = 4
+        '
+        'rbA3Fl
+        '
+        Me.rbA3Fl.AutoSize = True
+        Me.rbA3Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA3Fl.Enabled = False
+        Me.rbA3Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA3Fl.Name = "rbA3Fl"
+        Me.rbA3Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA3Fl.TabIndex = 5
+        Me.rbA3Fl.UseVisualStyleBackColor = False
         '
         'Label10
         '
@@ -1184,7 +1287,7 @@ Partial Class frmMain
         'rbA3L
         '
         Me.rbA3L.AutoSize = True
-        Me.rbA3L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA3L.Location = New System.Drawing.Point(3, 106)
         Me.rbA3L.Name = "rbA3L"
         Me.rbA3L.Size = New System.Drawing.Size(14, 13)
         Me.rbA3L.TabIndex = 2
@@ -1216,7 +1319,7 @@ Partial Class frmMain
         Me.chkD1.AutoSize = True
         Me.chkD1.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD1.Location = New System.Drawing.Point(55, 140)
+        Me.chkD1.Location = New System.Drawing.Point(56, 194)
         Me.chkD1.Name = "chkD1"
         Me.chkD1.Size = New System.Drawing.Size(31, 23)
         Me.chkD1.TabIndex = 56
@@ -1225,14 +1328,26 @@ Partial Class frmMain
         '
         'pnl2
         '
+        Me.pnl2.Controls.Add(Me.rbA2Fl)
         Me.pnl2.Controls.Add(Me.Label9)
         Me.pnl2.Controls.Add(Me.rbA2L)
         Me.pnl2.Controls.Add(Me.rbA2F)
         Me.pnl2.Controls.Add(Me.rbA2H)
-        Me.pnl2.Location = New System.Drawing.Point(59, 25)
+        Me.pnl2.Location = New System.Drawing.Point(61, 53)
         Me.pnl2.Name = "pnl2"
-        Me.pnl2.Size = New System.Drawing.Size(18, 100)
+        Me.pnl2.Size = New System.Drawing.Size(18, 124)
         Me.pnl2.TabIndex = 4
+        '
+        'rbA2Fl
+        '
+        Me.rbA2Fl.AutoSize = True
+        Me.rbA2Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA2Fl.Enabled = False
+        Me.rbA2Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA2Fl.Name = "rbA2Fl"
+        Me.rbA2Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA2Fl.TabIndex = 5
+        Me.rbA2Fl.UseVisualStyleBackColor = False
         '
         'Label9
         '
@@ -1246,7 +1361,7 @@ Partial Class frmMain
         'rbA2L
         '
         Me.rbA2L.AutoSize = True
-        Me.rbA2L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA2L.Location = New System.Drawing.Point(3, 106)
         Me.rbA2L.Name = "rbA2L"
         Me.rbA2L.Size = New System.Drawing.Size(14, 13)
         Me.rbA2L.TabIndex = 2
@@ -1278,7 +1393,7 @@ Partial Class frmMain
         Me.chkD0.AutoSize = True
         Me.chkD0.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
         Me.chkD0.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.chkD0.Location = New System.Drawing.Point(18, 140)
+        Me.chkD0.Location = New System.Drawing.Point(19, 194)
         Me.chkD0.Name = "chkD0"
         Me.chkD0.Size = New System.Drawing.Size(31, 23)
         Me.chkD0.TabIndex = 55
@@ -1287,14 +1402,26 @@ Partial Class frmMain
         '
         'pnl1
         '
+        Me.pnl1.Controls.Add(Me.rbA1Fl)
         Me.pnl1.Controls.Add(Me.Label8)
         Me.pnl1.Controls.Add(Me.rbA1L)
         Me.pnl1.Controls.Add(Me.rbA1F)
         Me.pnl1.Controls.Add(Me.rbA1H)
-        Me.pnl1.Location = New System.Drawing.Point(35, 25)
+        Me.pnl1.Location = New System.Drawing.Point(37, 53)
         Me.pnl1.Name = "pnl1"
-        Me.pnl1.Size = New System.Drawing.Size(18, 100)
+        Me.pnl1.Size = New System.Drawing.Size(18, 124)
         Me.pnl1.TabIndex = 3
+        '
+        'rbA1Fl
+        '
+        Me.rbA1Fl.AutoSize = True
+        Me.rbA1Fl.BackColor = System.Drawing.SystemColors.Control
+        Me.rbA1Fl.Enabled = False
+        Me.rbA1Fl.Location = New System.Drawing.Point(3, 78)
+        Me.rbA1Fl.Name = "rbA1Fl"
+        Me.rbA1Fl.Size = New System.Drawing.Size(14, 13)
+        Me.rbA1Fl.TabIndex = 4
+        Me.rbA1Fl.UseVisualStyleBackColor = False
         '
         'Label8
         '
@@ -1308,7 +1435,7 @@ Partial Class frmMain
         'rbA1L
         '
         Me.rbA1L.AutoSize = True
-        Me.rbA1L.Location = New System.Drawing.Point(3, 78)
+        Me.rbA1L.Location = New System.Drawing.Point(3, 106)
         Me.rbA1L.Name = "rbA1L"
         Me.rbA1L.Size = New System.Drawing.Size(14, 13)
         Me.rbA1L.TabIndex = 2
@@ -1337,7 +1464,7 @@ Partial Class frmMain
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Location = New System.Drawing.Point(14, 75)
+        Me.Label7.Location = New System.Drawing.Point(16, 103)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(13, 13)
         Me.Label7.TabIndex = 2
@@ -1346,16 +1473,17 @@ Partial Class frmMain
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Location = New System.Drawing.Point(14, 103)
+        Me.Label6.ForeColor = System.Drawing.Color.Red
+        Me.Label6.Location = New System.Drawing.Point(16, 131)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(13, 13)
+        Me.Label6.Size = New System.Drawing.Size(14, 13)
         Me.Label6.TabIndex = 1
-        Me.Label6.Text = "L"
+        Me.Label6.Text = "●"
         '
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(14, 47)
+        Me.Label5.Location = New System.Drawing.Point(16, 75)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(15, 13)
         Me.Label5.TabIndex = 0
@@ -1427,43 +1555,38 @@ Partial Class frmMain
         Me.GroupBox1.Controls.Add(Me.rd64mS)
         Me.GroupBox1.Location = New System.Drawing.Point(449, 12)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(238, 154)
+        Me.GroupBox1.Size = New System.Drawing.Size(238, 99)
         Me.GroupBox1.TabIndex = 67
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Send Data Config"
         '
-        'rd64mS
+        'Label19
         '
-        Me.rd64mS.AutoSize = True
-        Me.rd64mS.Enabled = False
-        Me.rd64mS.Location = New System.Drawing.Point(80, 67)
-        Me.rd64mS.Name = "rd64mS"
-        Me.rd64mS.Size = New System.Drawing.Size(52, 17)
-        Me.rd64mS.TabIndex = 69
-        Me.rd64mS.TabStop = True
-        Me.rd64mS.Text = "64mS"
-        Me.rd64mS.UseVisualStyleBackColor = True
+        Me.Label19.AutoSize = True
+        Me.Label19.Location = New System.Drawing.Point(154, 24)
+        Me.Label19.Name = "Label19"
+        Me.Label19.Size = New System.Drawing.Size(58, 13)
+        Me.Label19.TabIndex = 75
+        Me.Label19.Text = "No. Pulses"
         '
-        'rd48mS
+        'txtNumPulses
         '
-        Me.rd48mS.AutoSize = True
-        Me.rd48mS.Location = New System.Drawing.Point(12, 67)
-        Me.rd48mS.Name = "rd48mS"
-        Me.rd48mS.Size = New System.Drawing.Size(52, 17)
-        Me.rd48mS.TabIndex = 70
-        Me.rd48mS.Text = "48mS"
-        Me.rd48mS.UseVisualStyleBackColor = True
+        Me.txtNumPulses.Location = New System.Drawing.Point(157, 54)
+        Me.txtNumPulses.Maximum = New Decimal(New Integer() {255, 0, 0, 0})
+        Me.txtNumPulses.Name = "txtNumPulses"
+        Me.txtNumPulses.Size = New System.Drawing.Size(55, 20)
+        Me.txtNumPulses.TabIndex = 74
+        Me.txtNumPulses.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        Me.txtNumPulses.Value = New Decimal(New Integer() {10, 0, 0, 0})
         '
-        'rd16mS
+        'Label18
         '
-        Me.rd16mS.AutoSize = True
-        Me.rd16mS.Location = New System.Drawing.Point(12, 44)
-        Me.rd16mS.Name = "rd16mS"
-        Me.rd16mS.Size = New System.Drawing.Size(52, 17)
-        Me.rd16mS.TabIndex = 71
-        Me.rd16mS.TabStop = True
-        Me.rd16mS.Text = "16mS"
-        Me.rd16mS.UseVisualStyleBackColor = True
+        Me.Label18.AutoSize = True
+        Me.Label18.Location = New System.Drawing.Point(34, 24)
+        Me.Label18.Name = "Label18"
+        Me.Label18.Size = New System.Drawing.Size(76, 13)
+        Me.Label18.TabIndex = 73
+        Me.Label18.Text = "Pulse Duration"
         '
         'rd32mS
         '
@@ -1477,33 +1600,37 @@ Partial Class frmMain
         Me.rd32mS.Text = "32mS"
         Me.rd32mS.UseVisualStyleBackColor = True
         '
-        'Label18
+        'rd16mS
         '
-        Me.Label18.AutoSize = True
-        Me.Label18.Location = New System.Drawing.Point(34, 24)
-        Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(76, 13)
-        Me.Label18.TabIndex = 73
-        Me.Label18.Text = "Pulse Duration"
+        Me.rd16mS.AutoSize = True
+        Me.rd16mS.Location = New System.Drawing.Point(12, 44)
+        Me.rd16mS.Name = "rd16mS"
+        Me.rd16mS.Size = New System.Drawing.Size(52, 17)
+        Me.rd16mS.TabIndex = 71
+        Me.rd16mS.TabStop = True
+        Me.rd16mS.Text = "16mS"
+        Me.rd16mS.UseVisualStyleBackColor = True
         '
-        'txtNumPulses
+        'rd48mS
         '
-        Me.txtNumPulses.Location = New System.Drawing.Point(157, 54)
-        Me.txtNumPulses.Maximum = New Decimal(New Integer() {255, 0, 0, 0})
-        Me.txtNumPulses.Name = "txtNumPulses"
-        Me.txtNumPulses.Size = New System.Drawing.Size(55, 20)
-        Me.txtNumPulses.TabIndex = 74
-        Me.txtNumPulses.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
-        Me.txtNumPulses.Value = New Decimal(New Integer() {10, 0, 0, 0})
+        Me.rd48mS.AutoSize = True
+        Me.rd48mS.Location = New System.Drawing.Point(12, 67)
+        Me.rd48mS.Name = "rd48mS"
+        Me.rd48mS.Size = New System.Drawing.Size(52, 17)
+        Me.rd48mS.TabIndex = 70
+        Me.rd48mS.Text = "48mS"
+        Me.rd48mS.UseVisualStyleBackColor = True
         '
-        'Label19
+        'rd64mS
         '
-        Me.Label19.AutoSize = True
-        Me.Label19.Location = New System.Drawing.Point(154, 24)
-        Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(58, 13)
-        Me.Label19.TabIndex = 75
-        Me.Label19.Text = "No. Pulses"
+        Me.rd64mS.AutoSize = True
+        Me.rd64mS.Location = New System.Drawing.Point(80, 67)
+        Me.rd64mS.Name = "rd64mS"
+        Me.rd64mS.Size = New System.Drawing.Size(52, 17)
+        Me.rd64mS.TabIndex = 69
+        Me.rd64mS.TabStop = True
+        Me.rd64mS.Text = "64mS"
+        Me.rd64mS.UseVisualStyleBackColor = True
         '
         'frmMain
         '
@@ -1688,4 +1815,14 @@ Partial Class frmMain
     Friend WithEvents rd16mS As RadioButton
     Friend WithEvents rd48mS As RadioButton
     Friend WithEvents rd64mS As RadioButton
+    Friend WithEvents rbA1Fl As RadioButton
+    Friend WithEvents Label20 As Label
+    Friend WithEvents rbA8Fl As RadioButton
+    Friend WithEvents rbA7Fl As RadioButton
+    Friend WithEvents rbA6Fl As RadioButton
+    Friend WithEvents rbA5Fl As RadioButton
+    Friend WithEvents rbA4Fl As RadioButton
+    Friend WithEvents rbA3Fl As RadioButton
+    Friend WithEvents rbA2Fl As RadioButton
+    Friend WithEvents chkLearning As CheckBox
 End Class
