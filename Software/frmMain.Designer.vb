@@ -62,6 +62,8 @@ Partial Class frmMain
 		Me.lbBtn = New System.Windows.Forms.Label()
 		Me.lbAddr = New System.Windows.Forms.Label()
 		Me.grpAddress = New System.Windows.Forms.GroupBox()
+		Me.lbAddr10 = New System.Windows.Forms.Label()
+		Me.lbAddr9 = New System.Windows.Forms.Label()
 		Me.lbAddrH = New System.Windows.Forms.Label()
 		Me.lbAddrL = New System.Windows.Forms.Label()
 		Me.chkInvPins = New System.Windows.Forms.CheckBox()
@@ -82,6 +84,20 @@ Partial Class frmMain
 		Me.rb6CH = New System.Windows.Forms.RadioButton()
 		Me.rb4CH = New System.Windows.Forms.RadioButton()
 		Me.grpVisualSend = New System.Windows.Forms.GroupBox()
+		Me.pnl10 = New System.Windows.Forms.Panel()
+		Me.RadioButton5 = New System.Windows.Forms.RadioButton()
+		Me.Label28 = New System.Windows.Forms.Label()
+		Me.RadioButton6 = New System.Windows.Forms.RadioButton()
+		Me.RadioButton7 = New System.Windows.Forms.RadioButton()
+		Me.RadioButton8 = New System.Windows.Forms.RadioButton()
+		Me.pnl9 = New System.Windows.Forms.Panel()
+		Me.RadioButton1 = New System.Windows.Forms.RadioButton()
+		Me.Label22 = New System.Windows.Forms.Label()
+		Me.RadioButton2 = New System.Windows.Forms.RadioButton()
+		Me.RadioButton3 = New System.Windows.Forms.RadioButton()
+		Me.RadioButton4 = New System.Windows.Forms.RadioButton()
+		Me.lbHexVisualSend = New System.Windows.Forms.Label()
+		Me.Label21 = New System.Windows.Forms.Label()
 		Me.chkLearning = New System.Windows.Forms.CheckBox()
 		Me.Label20 = New System.Windows.Forms.Label()
 		Me.btnVisualSend = New System.Windows.Forms.Button()
@@ -157,8 +173,6 @@ Partial Class frmMain
 		Me.rd16mS = New System.Windows.Forms.RadioButton()
 		Me.rd48mS = New System.Windows.Forms.RadioButton()
 		Me.rd64mS = New System.Windows.Forms.RadioButton()
-		Me.Label21 = New System.Windows.Forms.Label()
-		Me.lbHexVisualSend = New System.Windows.Forms.Label()
 		Me.grpButtons.SuspendLayout()
 		Me.GroupBox2.SuspendLayout()
 		Me.grpCommunications.SuspendLayout()
@@ -167,6 +181,8 @@ Partial Class frmMain
 		Me.grpTiming.SuspendLayout()
 		Me.grpChannels.SuspendLayout()
 		Me.grpVisualSend.SuspendLayout()
+		Me.pnl10.SuspendLayout()
+		Me.pnl9.SuspendLayout()
 		Me.pnl8.SuspendLayout()
 		Me.pnl7.SuspendLayout()
 		Me.pnl6.SuspendLayout()
@@ -594,6 +610,8 @@ Partial Class frmMain
 		'
 		'grpAddress
 		'
+		Me.grpAddress.Controls.Add(Me.lbAddr10)
+		Me.grpAddress.Controls.Add(Me.lbAddr9)
 		Me.grpAddress.Controls.Add(Me.lbAddrH)
 		Me.grpAddress.Controls.Add(Me.lbAddrL)
 		Me.grpAddress.Controls.Add(Me.chkInvPins)
@@ -612,6 +630,26 @@ Partial Class frmMain
 		Me.grpAddress.TabIndex = 53
 		Me.grpAddress.TabStop = False
 		Me.grpAddress.Text = "Address"
+		'
+		'lbAddr10
+		'
+		Me.lbAddr10.Anchor = System.Windows.Forms.AnchorStyles.None
+		Me.lbAddr10.Location = New System.Drawing.Point(123, 20)
+		Me.lbAddr10.Name = "lbAddr10"
+		Me.lbAddr10.Size = New System.Drawing.Size(20, 16)
+		Me.lbAddr10.TabIndex = 11
+		Me.lbAddr10.Text = "10"
+		Me.lbAddr10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+		'
+		'lbAddr9
+		'
+		Me.lbAddr9.Anchor = System.Windows.Forms.AnchorStyles.None
+		Me.lbAddr9.Location = New System.Drawing.Point(111, 20)
+		Me.lbAddr9.Name = "lbAddr9"
+		Me.lbAddr9.Size = New System.Drawing.Size(10, 16)
+		Me.lbAddr9.TabIndex = 10
+		Me.lbAddr9.Text = "9"
+		Me.lbAddr9.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
 		'
 		'lbAddrH
 		'
@@ -684,7 +722,7 @@ Partial Class frmMain
 		'
 		Me.lbTBS.AutoSize = True
 		Me.lbTBS.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.lbTBS.Location = New System.Drawing.Point(301, 50)
+		Me.lbTBS.Location = New System.Drawing.Point(326, 52)
 		Me.lbTBS.Name = "lbTBS"
 		Me.lbTBS.Size = New System.Drawing.Size(40, 17)
 		Me.lbTBS.TabIndex = 52
@@ -814,6 +852,8 @@ Partial Class frmMain
 		'
 		'grpVisualSend
 		'
+		Me.grpVisualSend.Controls.Add(Me.pnl10)
+		Me.grpVisualSend.Controls.Add(Me.pnl9)
 		Me.grpVisualSend.Controls.Add(Me.lbHexVisualSend)
 		Me.grpVisualSend.Controls.Add(Me.Label21)
 		Me.grpVisualSend.Controls.Add(Me.chkLearning)
@@ -840,10 +880,148 @@ Partial Class frmMain
 		Me.grpVisualSend.Controls.Add(Me.Label5)
 		Me.grpVisualSend.Location = New System.Drawing.Point(449, 117)
 		Me.grpVisualSend.Name = "grpVisualSend"
-		Me.grpVisualSend.Size = New System.Drawing.Size(239, 263)
+		Me.grpVisualSend.Size = New System.Drawing.Size(237, 263)
 		Me.grpVisualSend.TabIndex = 54
 		Me.grpVisualSend.TabStop = False
 		Me.grpVisualSend.Text = "Visual Send"
+		'
+		'pnl10
+		'
+		Me.pnl10.Controls.Add(Me.RadioButton5)
+		Me.pnl10.Controls.Add(Me.Label28)
+		Me.pnl10.Controls.Add(Me.RadioButton6)
+		Me.pnl10.Controls.Add(Me.RadioButton7)
+		Me.pnl10.Controls.Add(Me.RadioButton8)
+		Me.pnl10.Location = New System.Drawing.Point(212, 53)
+		Me.pnl10.Name = "pnl10"
+		Me.pnl10.Size = New System.Drawing.Size(18, 124)
+		Me.pnl10.TabIndex = 6
+		'
+		'RadioButton5
+		'
+		Me.RadioButton5.AutoSize = True
+		Me.RadioButton5.BackColor = System.Drawing.SystemColors.Control
+		Me.RadioButton5.Location = New System.Drawing.Point(3, 78)
+		Me.RadioButton5.Name = "RadioButton5"
+		Me.RadioButton5.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton5.TabIndex = 5
+		Me.RadioButton5.UseVisualStyleBackColor = False
+		'
+		'Label28
+		'
+		Me.Label28.AutoSize = True
+		Me.Label28.Location = New System.Drawing.Point(-1, 3)
+		Me.Label28.Name = "Label28"
+		Me.Label28.Size = New System.Drawing.Size(19, 13)
+		Me.Label28.TabIndex = 3
+		Me.Label28.Text = "10"
+		'
+		'RadioButton6
+		'
+		Me.RadioButton6.AutoSize = True
+		Me.RadioButton6.Location = New System.Drawing.Point(3, 106)
+		Me.RadioButton6.Name = "RadioButton6"
+		Me.RadioButton6.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton6.TabIndex = 2
+		Me.RadioButton6.UseVisualStyleBackColor = True
+		'
+		'RadioButton7
+		'
+		Me.RadioButton7.AutoSize = True
+		Me.RadioButton7.Checked = True
+		Me.RadioButton7.Location = New System.Drawing.Point(3, 50)
+		Me.RadioButton7.Name = "RadioButton7"
+		Me.RadioButton7.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton7.TabIndex = 1
+		Me.RadioButton7.TabStop = True
+		Me.RadioButton7.UseVisualStyleBackColor = True
+		'
+		'RadioButton8
+		'
+		Me.RadioButton8.AutoSize = True
+		Me.RadioButton8.Location = New System.Drawing.Point(3, 22)
+		Me.RadioButton8.Name = "RadioButton8"
+		Me.RadioButton8.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton8.TabIndex = 0
+		Me.RadioButton8.UseVisualStyleBackColor = True
+		'
+		'pnl9
+		'
+		Me.pnl9.Controls.Add(Me.RadioButton1)
+		Me.pnl9.Controls.Add(Me.Label22)
+		Me.pnl9.Controls.Add(Me.RadioButton2)
+		Me.pnl9.Controls.Add(Me.RadioButton3)
+		Me.pnl9.Controls.Add(Me.RadioButton4)
+		Me.pnl9.Location = New System.Drawing.Point(191, 53)
+		Me.pnl9.Name = "pnl9"
+		Me.pnl9.Size = New System.Drawing.Size(18, 124)
+		Me.pnl9.TabIndex = 6
+		'
+		'RadioButton1
+		'
+		Me.RadioButton1.AutoSize = True
+		Me.RadioButton1.BackColor = System.Drawing.SystemColors.Control
+		Me.RadioButton1.Location = New System.Drawing.Point(3, 78)
+		Me.RadioButton1.Name = "RadioButton1"
+		Me.RadioButton1.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton1.TabIndex = 5
+		Me.RadioButton1.UseVisualStyleBackColor = False
+		'
+		'Label22
+		'
+		Me.Label22.AutoSize = True
+		Me.Label22.Location = New System.Drawing.Point(3, 3)
+		Me.Label22.Name = "Label22"
+		Me.Label22.Size = New System.Drawing.Size(13, 13)
+		Me.Label22.TabIndex = 3
+		Me.Label22.Text = "9"
+		'
+		'RadioButton2
+		'
+		Me.RadioButton2.AutoSize = True
+		Me.RadioButton2.Location = New System.Drawing.Point(3, 106)
+		Me.RadioButton2.Name = "RadioButton2"
+		Me.RadioButton2.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton2.TabIndex = 2
+		Me.RadioButton2.UseVisualStyleBackColor = True
+		'
+		'RadioButton3
+		'
+		Me.RadioButton3.AutoSize = True
+		Me.RadioButton3.Checked = True
+		Me.RadioButton3.Location = New System.Drawing.Point(3, 50)
+		Me.RadioButton3.Name = "RadioButton3"
+		Me.RadioButton3.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton3.TabIndex = 1
+		Me.RadioButton3.TabStop = True
+		Me.RadioButton3.UseVisualStyleBackColor = True
+		'
+		'RadioButton4
+		'
+		Me.RadioButton4.AutoSize = True
+		Me.RadioButton4.Location = New System.Drawing.Point(3, 22)
+		Me.RadioButton4.Name = "RadioButton4"
+		Me.RadioButton4.Size = New System.Drawing.Size(14, 13)
+		Me.RadioButton4.TabIndex = 0
+		Me.RadioButton4.UseVisualStyleBackColor = True
+		'
+		'lbHexVisualSend
+		'
+		Me.lbHexVisualSend.AutoSize = True
+		Me.lbHexVisualSend.Location = New System.Drawing.Point(143, 33)
+		Me.lbHexVisualSend.Name = "lbHexVisualSend"
+		Me.lbHexVisualSend.Size = New System.Drawing.Size(63, 13)
+		Me.lbHexVisualSend.TabIndex = 67
+		Me.lbHexVisualSend.Text = "0x 00 00 00"
+		'
+		'Label21
+		'
+		Me.Label21.AutoSize = True
+		Me.Label21.Location = New System.Drawing.Point(153, 16)
+		Me.Label21.Name = "Label21"
+		Me.Label21.Size = New System.Drawing.Size(59, 13)
+		Me.Label21.TabIndex = 66
+		Me.Label21.Text = "Hex Value:"
 		'
 		'chkLearning
 		'
@@ -858,7 +1036,7 @@ Partial Class frmMain
 		'Label20
 		'
 		Me.Label20.AutoSize = True
-		Me.Label20.Location = New System.Drawing.Point(16, 159)
+		Me.Label20.Location = New System.Drawing.Point(6, 159)
 		Me.Label20.Name = "Label20"
 		Me.Label20.Size = New System.Drawing.Size(13, 13)
 		Me.Label20.TabIndex = 64
@@ -893,7 +1071,7 @@ Partial Class frmMain
 		Me.pnl8.Controls.Add(Me.rbA8L)
 		Me.pnl8.Controls.Add(Me.rbA8F)
 		Me.pnl8.Controls.Add(Me.rbA8H)
-		Me.pnl8.Location = New System.Drawing.Point(205, 53)
+		Me.pnl8.Location = New System.Drawing.Point(170, 53)
 		Me.pnl8.Name = "pnl8"
 		Me.pnl8.Size = New System.Drawing.Size(18, 124)
 		Me.pnl8.TabIndex = 4
@@ -967,7 +1145,7 @@ Partial Class frmMain
 		Me.pnl7.Controls.Add(Me.rbA7L)
 		Me.pnl7.Controls.Add(Me.rbA7F)
 		Me.pnl7.Controls.Add(Me.rbA7H)
-		Me.pnl7.Location = New System.Drawing.Point(181, 53)
+		Me.pnl7.Location = New System.Drawing.Point(149, 53)
 		Me.pnl7.Name = "pnl7"
 		Me.pnl7.Size = New System.Drawing.Size(18, 124)
 		Me.pnl7.TabIndex = 4
@@ -1041,7 +1219,7 @@ Partial Class frmMain
 		Me.pnl6.Controls.Add(Me.rbA6L)
 		Me.pnl6.Controls.Add(Me.rbA6F)
 		Me.pnl6.Controls.Add(Me.rbA6H)
-		Me.pnl6.Location = New System.Drawing.Point(157, 53)
+		Me.pnl6.Location = New System.Drawing.Point(128, 53)
 		Me.pnl6.Name = "pnl6"
 		Me.pnl6.Size = New System.Drawing.Size(18, 124)
 		Me.pnl6.TabIndex = 4
@@ -1115,7 +1293,7 @@ Partial Class frmMain
 		Me.pnl5.Controls.Add(Me.rbA5L)
 		Me.pnl5.Controls.Add(Me.rbA5F)
 		Me.pnl5.Controls.Add(Me.rbA5H)
-		Me.pnl5.Location = New System.Drawing.Point(133, 53)
+		Me.pnl5.Location = New System.Drawing.Point(107, 53)
 		Me.pnl5.Name = "pnl5"
 		Me.pnl5.Size = New System.Drawing.Size(18, 124)
 		Me.pnl5.TabIndex = 4
@@ -1189,7 +1367,7 @@ Partial Class frmMain
 		Me.pnl4.Controls.Add(Me.rbA4L)
 		Me.pnl4.Controls.Add(Me.rbA4F)
 		Me.pnl4.Controls.Add(Me.rbA4H)
-		Me.pnl4.Location = New System.Drawing.Point(109, 53)
+		Me.pnl4.Location = New System.Drawing.Point(86, 53)
 		Me.pnl4.Name = "pnl4"
 		Me.pnl4.Size = New System.Drawing.Size(18, 124)
 		Me.pnl4.TabIndex = 4
@@ -1263,7 +1441,7 @@ Partial Class frmMain
 		Me.pnl3.Controls.Add(Me.rbA3L)
 		Me.pnl3.Controls.Add(Me.rbA3F)
 		Me.pnl3.Controls.Add(Me.rbA3H)
-		Me.pnl3.Location = New System.Drawing.Point(85, 53)
+		Me.pnl3.Location = New System.Drawing.Point(65, 53)
 		Me.pnl3.Name = "pnl3"
 		Me.pnl3.Size = New System.Drawing.Size(18, 124)
 		Me.pnl3.TabIndex = 4
@@ -1337,7 +1515,7 @@ Partial Class frmMain
 		Me.pnl2.Controls.Add(Me.rbA2L)
 		Me.pnl2.Controls.Add(Me.rbA2F)
 		Me.pnl2.Controls.Add(Me.rbA2H)
-		Me.pnl2.Location = New System.Drawing.Point(61, 53)
+		Me.pnl2.Location = New System.Drawing.Point(44, 53)
 		Me.pnl2.Name = "pnl2"
 		Me.pnl2.Size = New System.Drawing.Size(18, 124)
 		Me.pnl2.TabIndex = 4
@@ -1411,7 +1589,7 @@ Partial Class frmMain
 		Me.pnl1.Controls.Add(Me.rbA1L)
 		Me.pnl1.Controls.Add(Me.rbA1F)
 		Me.pnl1.Controls.Add(Me.rbA1H)
-		Me.pnl1.Location = New System.Drawing.Point(37, 53)
+		Me.pnl1.Location = New System.Drawing.Point(23, 53)
 		Me.pnl1.Name = "pnl1"
 		Me.pnl1.Size = New System.Drawing.Size(18, 124)
 		Me.pnl1.TabIndex = 3
@@ -1468,7 +1646,7 @@ Partial Class frmMain
 		'Label7
 		'
 		Me.Label7.AutoSize = True
-		Me.Label7.Location = New System.Drawing.Point(16, 103)
+		Me.Label7.Location = New System.Drawing.Point(6, 103)
 		Me.Label7.Name = "Label7"
 		Me.Label7.Size = New System.Drawing.Size(13, 13)
 		Me.Label7.TabIndex = 2
@@ -1478,7 +1656,7 @@ Partial Class frmMain
 		'
 		Me.Label6.AutoSize = True
 		Me.Label6.ForeColor = System.Drawing.Color.Red
-		Me.Label6.Location = New System.Drawing.Point(16, 131)
+		Me.Label6.Location = New System.Drawing.Point(6, 131)
 		Me.Label6.Name = "Label6"
 		Me.Label6.Size = New System.Drawing.Size(14, 13)
 		Me.Label6.TabIndex = 1
@@ -1487,7 +1665,7 @@ Partial Class frmMain
 		'Label5
 		'
 		Me.Label5.AutoSize = True
-		Me.Label5.Location = New System.Drawing.Point(16, 75)
+		Me.Label5.Location = New System.Drawing.Point(6, 75)
 		Me.Label5.Name = "Label5"
 		Me.Label5.Size = New System.Drawing.Size(15, 13)
 		Me.Label5.TabIndex = 0
@@ -1636,29 +1814,11 @@ Partial Class frmMain
 		Me.rd64mS.Text = "64mS"
 		Me.rd64mS.UseVisualStyleBackColor = True
 		'
-		'Label21
-		'
-		Me.Label21.AutoSize = True
-		Me.Label21.Location = New System.Drawing.Point(153, 16)
-		Me.Label21.Name = "Label21"
-		Me.Label21.Size = New System.Drawing.Size(59, 13)
-		Me.Label21.TabIndex = 66
-		Me.Label21.Text = "Hex Value:"
-		'
-		'lbHexVisualSend
-		'
-		Me.lbHexVisualSend.AutoSize = True
-		Me.lbHexVisualSend.Location = New System.Drawing.Point(149, 33)
-		Me.lbHexVisualSend.Name = "lbHexVisualSend"
-		Me.lbHexVisualSend.Size = New System.Drawing.Size(63, 13)
-		Me.lbHexVisualSend.TabIndex = 67
-		Me.lbHexVisualSend.Text = "0x 00 00 00"
-		'
 		'frmMain
 		'
 		Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
 		Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-		Me.ClientSize = New System.Drawing.Size(699, 576)
+		Me.ClientSize = New System.Drawing.Size(700, 576)
 		Me.Controls.Add(Me.grpCfg)
 		Me.Controls.Add(Me.grpHexSend)
 		Me.Controls.Add(Me.grpVisualSend)
@@ -1689,6 +1849,10 @@ Partial Class frmMain
 		Me.grpChannels.PerformLayout()
 		Me.grpVisualSend.ResumeLayout(False)
 		Me.grpVisualSend.PerformLayout()
+		Me.pnl10.ResumeLayout(False)
+		Me.pnl10.PerformLayout()
+		Me.pnl9.ResumeLayout(False)
+		Me.pnl9.PerformLayout()
 		Me.pnl8.ResumeLayout(False)
 		Me.pnl8.PerformLayout()
 		Me.pnl7.ResumeLayout(False)
@@ -1849,4 +2013,18 @@ Partial Class frmMain
     Friend WithEvents chkLearning As CheckBox
 	Friend WithEvents lbHexVisualSend As Label
 	Friend WithEvents Label21 As Label
+	Friend WithEvents pnl10 As Panel
+	Friend WithEvents RadioButton5 As RadioButton
+	Friend WithEvents Label28 As Label
+	Friend WithEvents RadioButton6 As RadioButton
+	Friend WithEvents RadioButton7 As RadioButton
+	Friend WithEvents RadioButton8 As RadioButton
+	Friend WithEvents pnl9 As Panel
+	Friend WithEvents RadioButton1 As RadioButton
+	Friend WithEvents Label22 As Label
+	Friend WithEvents RadioButton2 As RadioButton
+	Friend WithEvents RadioButton3 As RadioButton
+	Friend WithEvents RadioButton4 As RadioButton
+	Friend WithEvents lbAddr10 As Label
+	Friend WithEvents lbAddr9 As Label
 End Class

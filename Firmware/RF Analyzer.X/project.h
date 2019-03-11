@@ -25,8 +25,8 @@
 #define TX_BUFF_LEN		7
 
 //config comunicacion
-#use rs232(baud=19200, UART1)
-//#use rs232(baud=115200, UART1)
+//#use rs232(baud=19200, UART1)
+#use rs232(baud=115200, UART1)
 
 #priority ext,timer1
 
