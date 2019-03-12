@@ -96,57 +96,11 @@ Public Class frmMain
 	End Sub
 
 	Private Sub Com_DataReceived(ByVal sender As Object, ByVal e As System.IO.Ports.SerialDataReceivedEventArgs) Handles Com.DataReceived
-		'Static Recibido As Byte         'valor recibido ahora
-		'Static Anterior As Byte         'valor recibido antes
-		'Static flagHeaderOK As Boolean  'flag indica si se recibio el header
-		'Static RxLen As Integer         'bytes recibidos
 		Dim x As Integer
 
 		'--- Leer datos ---
 		Try
 			While Com.BytesToRead > 0
-				'Anterior = Recibido
-				'Recibido = Com.ReadByte
-				'Debug.Print(Recibido)
-
-				'If flagHeaderOK = True Then         'ya recibio el header
-				'	If RxLen = 2 Then               'si se lee el 3º byte
-				'		RxBuff(0) = HEADER1         'coloca el header en las dos primeras...
-				'		RxBuff(1) = HEADER2         '...posiciones del buffer
-				'		RxBuff(2) = Recibido
-				'	Else
-				'		RxBuff(RxLen) = Recibido    'coloca byte recibido en el siguiente espacio del buffer
-				'	End If
-
-				'	If RxLen = RX_BUFF_SIZE Then   'si el byte recibido es el ultimo
-				'		Dim Received As String
-				'		'------ imprime en el textbox -----------
-				'		Received = "Received: "
-
-				'		For x As Integer = 0 To (RX_BUFF_SIZE - 1) Step 1
-				'			Received = Received & "0x" & Hex(RxBuff(x)).PadLeft(2, "0"c) & " "
-				'		Next
-
-				'		txtComm.Text = Received & vbCrLf & vbCrLf & txtComm.Text
-				'		'----------------------------------------
-
-				'		Call DecodeData()
-
-				'		'resetea la recepcion
-				'		RxLen = 0
-				'		flagHeaderOK = False
-
-				'		'Analizar(RxBuff, Me)           'analiza buffer
-				'	Else
-				'		RxLen = RxLen + 1   'suma una posicion a la recepcion
-				'	End If
-				'End If
-
-				'If (Anterior = HEADER1) And (Recibido = HEADER2) Then
-				'	flagHeaderOK = True
-				'	RxLen = 2
-				'End If
-
 				'move all bytes one position down
 				For x = 0 To (RX_BUFF_SIZE - 1) Step 1
 					RxBuff(x) = RxBuff(x + 1)
@@ -404,20 +358,20 @@ Public Class frmMain
 			lbAddr.Text = "0b " & Convert.ToString(AddressHi, 2).PadLeft(4, "0"c) & " " & Convert.ToString(AddressMi, 2).PadLeft(8, "0"c) & " " & Convert.ToString(AddressLo, 2).PadLeft(8, "0"c)
 			'hex part
 			lbAddr.Text = lbAddr.Text & " (0x " & Hex(AddressHi) & " " & Hex(AddressMi).PadLeft(2, "0"c) & " " & Hex(AddressLo).PadLeft(2, "0"c) & ")"
+
+			'if its learning, can only be 4ch remote
+			rb4CH.Checked = True
 		End If
 
-		'SHOW FIXED CODE ADDRESS -----------------
-		grpAddr_Paint(Nothing, Nothing)
+		'SHOW CODE ADDRESS -----------------------
+		grpAddress.Invalidate() 'redraw this area
 
 		'SHOW TIMING -----------------------------
 		Dim TotTime As Integer = (CInt(RxBuff(5)) << 24) Or (CInt(RxBuff(6)) << 16) Or (CInt(RxBuff(7)) << 8) Or RxBuff(8)
 		Dim TBS As Integer = (CInt(RxBuff(9)) << 24) Or (CInt(RxBuff(10)) << 16) Or (CInt(RxBuff(11)) << 8) Or RxBuff(12)
 
-		'lbTotTime.Text = TotTime.ToString("N0") & " uS / " & (TotTime.ToString / 1000).ToString("N2") & " mS"
 		lbTotTime.Text = (TotTime.ToString / 1000).ToString("N2") & " mS"
-		'lbBitTime.Text = (TotTime / 32).ToString("N0") & " uS / " & (TotTime.ToString / 32 / 1000).ToString("N2") & " mS"
 		lbBitTime.Text = (TotTime / 32).ToString("N0") & " uS"
-		'lbSyncTime.Text = (TotTime / 32 * 8).ToString("N0") & " uS / " & (TotTime.ToString / 32 * 8 / 1000).ToString("N2") & " mS"
 		lbSyncTime.Text = (TotTime.ToString / 32 * 8 / 1000).ToString("N2") & " mS"
 		lbTBS.Text = (TBS.ToString / 1000).ToString("N2") & " mS"
 
@@ -430,7 +384,7 @@ Public Class frmMain
 	End Sub
 
 	Private Sub grpAddr_Paint(ByVal sender As Object, ByVal e As System.Windows.Forms.PaintEventArgs) Handles grpAddress.Paint
-		Dim CountTo As Integer = IIf(Learning = False, 7, 9)    'count up to 7 or 9, used on the FOR loops
+		Dim CountTo As Integer = IIf(Learning = True, 9, IIf(rb6CH.Checked = True, 5, 7))    'count up to 5, 7 or 9, used on the FOR loops
 
 		'drawing constants
 		Const GrpCeroX As Integer = 5
@@ -450,16 +404,17 @@ Public Class frmMain
 		Dim LbWidth As Integer = lbAddr1.Width
 
 		'drawing tools
-		Dim myGraphic As System.Drawing.Graphics = Me.grpAddress.CreateGraphics()
+		'Dim myGraphic As System.Drawing.Graphics = Me.grpAddress.CreateGraphics()
+		Dim myGraphic As Graphics = e.Graphics
 		Dim ClearBrush As New SolidBrush(Color.FromKnownColor(KnownColor.Control))
 		Dim GrayBrush As New SolidBrush(Color.DarkGray)
 		Dim RedBrush As New SolidBrush(Color.Red)
 
-		'draw red box inside group
+		'draw red box inside group, just to check the used space
 		'myGraphic.DrawRectangle(Pens.Red, GrpCeroX, GrpCeroY, MaxX, MaxY)
 
 		'clean groupbox
-		myGraphic.FillRectangle(ClearBrush, GrpCeroX, GrpCeroY, MaxX, MaxY)
+		'myGraphic.FillRectangle(ClearBrush, GrpCeroX, GrpCeroY, MaxX, MaxY)
 
 		'position pin labels
 		lbAddr9.Visible = Learning
@@ -474,7 +429,7 @@ Public Class frmMain
 			lbAddr6.Location = New Point(CeroX + SqWidth * 5 + SepX * 5, CeroY - LbHeight)
 			lbAddr7.Location = New Point(CeroX + SqWidth * 6 + SepX * 6 + SqWidth / 2 - lbAddr7.Width / 2, CeroY - LbHeight)
 			lbAddr8.Location = New Point(CeroX + SqWidth * 7 + SepX * 7 + SqWidth / 2 - lbAddr8.Width / 2, CeroY - LbHeight)
-			If (Learning = True) Then
+			If Learning = True Then
 				lbAddr9.Location = New Point(CeroX + SqWidth * 8 + SepX * 8 + SqWidth / 2 - lbAddr9.Width / 2, CeroY - LbHeight)
 				lbAddr10.Location = New Point(CeroX + SqWidth * 9 + SepX * 9 + SqWidth / 2 - lbAddr10.Width / 2, CeroY - LbHeight)
 			End If
@@ -533,15 +488,7 @@ Public Class frmMain
 				WorkingPairCounter = PairCounter
 			End If
 
-			'choose byte
-			'If WorkingPairCounter < 4 Then
-			'	BitPair = ((RxBuff(4) >> (WorkingPairCounter * 2)) And 3)
-			'ElseIf WorkingPairCounter < 8 Then
-			'	BitPair = ((RxBuff(3) >> (WorkingPairCounter - 4) * 2) And 3)
-			'Else
-			'	BitPair = ((RxBuff(2) >> (WorkingPairCounter - 8) * 2) And 3)
-			'End If
-
+			'choose bit pair from appropiate byte
 			If WorkingPairCounter < 4 Then
 				BitPair = (AddressLo >> (WorkingPairCounter * 2)) And 3
 			ElseIf WorkingPairCounter < 8 Then
@@ -575,14 +522,6 @@ Public Class frmMain
 		If rb6CH.Checked = True Then
 			lbAddr7.Visible = False
 			lbAddr8.Visible = False
-
-			'erase pin 7 and 8 from drawing
-			If chkInvPins.Checked = False Then
-				myGraphic.FillRectangle(ClearBrush, CeroX + (6 * SqWidth + 6 * SepX), CeroY, (2 * SqWidth + 1 * SepX), (3 * SqHeight + 2 * SepY))
-			Else
-				myGraphic.FillRectangle(ClearBrush, CeroX, CeroY, (2 * SqWidth + 1 * SepX), (3 * SqHeight + 2 * SepY))
-			End If
-
 		Else
 			lbAddr7.Visible = True
 			lbAddr8.Visible = True
@@ -592,11 +531,11 @@ Public Class frmMain
 	End Sub
 
 	Private Sub chkInvHL_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles chkInvHL.CheckedChanged
-		grpAddr_Paint(Nothing, Nothing)
+		grpAddress.Invalidate()
 	End Sub
 
 	Private Sub chkInvPins_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles chkInvPins.CheckedChanged
-		grpAddr_Paint(Nothing, Nothing)
+		grpAddress.Invalidate()
 	End Sub
 
 	Private Sub rbChannels_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb4CH.CheckedChanged, rb6CH.CheckedChanged, rb8CH.CheckedChanged
@@ -681,98 +620,6 @@ Public Class frmMain
 
 		GetVisualValue()
 	End Sub
-
-	'Private Sub rb4CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb4CH.CheckedChanged
-	'	'change color of receiving buttons
-	'	btnD4.BackColor = Color.FromKnownColor(KnownColor.Control)
-	'	btnD5.BackColor = Color.FromKnownColor(KnownColor.Control)
-	'	btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
-	'	btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
-
-	'	'uncheck buttons
-	'	chkD4.Checked = False
-	'	chkD5.Checked = False
-	'	chkD6.Checked = False
-	'	chkD7.Checked = False
-
-	'	'enable corresponding sending buttons
-	'	chkD4.Enabled = False
-	'	chkD5.Enabled = False
-	'	chkD6.Enabled = False
-	'	chkD7.Enabled = False
-
-	'	'enable address bits 7 and 8
-	'	pnl7.Enabled = True
-	'	pnl8.Enabled = True
-
-	'	'enable visual send checkbox
-	'	chkLearning.Enabled = True
-
-	'	If rb4CH.Checked = True Then
-	'		DecodeData()
-	'	End If
-
-	'	GetVisualValue()
-	'End Sub
-
-	'Private Sub rb6CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb6CH.CheckedChanged
-	'	'change color of receiving buttons
-	'	btnD4.BackColor = Color.White
-	'	btnD5.BackColor = Color.White
-	'	btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
-	'	btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
-
-	'	'uncheck buttons
-	'	chkD6.Checked = False
-	'	chkD7.Checked = False
-
-	'	'disable address bits 7 and 8
-	'	pnl7.Enabled = False
-	'	pnl8.Enabled = False
-
-	'	'enable corresponding sending buttons
-	'	chkD4.Enabled = True
-	'	chkD5.Enabled = True
-	'	chkD6.Enabled = False
-	'	chkD7.Enabled = False
-
-	'	'disable visual send checkbox
-	'	chkLearning.Enabled = False
-	'	chkLearning.Checked = False
-
-	'	If rb6CH.Checked = True Then
-	'		DecodeData()
-	'	End If
-	'End Sub
-
-	'Private Sub rb8CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb8CH.CheckedChanged
-	'	'change color of receiving buttons
-	'	btnD4.BackColor = Color.White
-	'	btnD5.BackColor = Color.White
-	'	btnD6.BackColor = Color.White
-	'	btnD7.BackColor = Color.White
-
-	'	'enable corresponding sending buttons
-	'	chkD4.Enabled = True
-	'	chkD5.Enabled = True
-	'	chkD6.Enabled = True
-	'	chkD7.Enabled = True
-
-	'	'enable address bits 7 and 8
-	'	pnl7.Enabled = True
-	'	pnl8.Enabled = True
-
-	'	'disable visual send checkbox
-	'	chkLearning.Enabled = False
-	'	chkLearning.Checked = False
-
-	'	If rb8CH.Checked = True Then
-	'		chk8CHinv.Enabled = True
-	'		DecodeData()
-	'	Else
-	'		chk8CHinv.Enabled = False
-	'	End If
-	'End Sub
 
 	Private Sub chk8CHinv_CheckedChanged(sender As Object, e As EventArgs) Handles chk8CHinv.CheckedChanged
 		DecodeData()
@@ -1048,7 +895,7 @@ Public Class frmMain
 			tmp = IIf(chkD4.Checked = True, &B11000000, 0)      'D4
 			tmp = tmp + IIf(chkD5.Checked = True, &B110000, 0)  'D5
 
-			Data(1) = (tmp << 4) Or Data(1)
+			Data(1) = tmp Or Data(1)
 		End If
 
 		'learning remote has A8 and A9 address
