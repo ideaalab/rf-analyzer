@@ -85,17 +85,17 @@ Partial Class frmMain
 		Me.rb4CH = New System.Windows.Forms.RadioButton()
 		Me.grpVisualSend = New System.Windows.Forms.GroupBox()
 		Me.pnl10 = New System.Windows.Forms.Panel()
-		Me.RadioButton5 = New System.Windows.Forms.RadioButton()
+		Me.rbA10Fl = New System.Windows.Forms.RadioButton()
 		Me.Label28 = New System.Windows.Forms.Label()
-		Me.RadioButton6 = New System.Windows.Forms.RadioButton()
-		Me.RadioButton7 = New System.Windows.Forms.RadioButton()
-		Me.RadioButton8 = New System.Windows.Forms.RadioButton()
+		Me.rbA10L = New System.Windows.Forms.RadioButton()
+		Me.rbA10F = New System.Windows.Forms.RadioButton()
+		Me.rbA10H = New System.Windows.Forms.RadioButton()
 		Me.pnl9 = New System.Windows.Forms.Panel()
-		Me.RadioButton1 = New System.Windows.Forms.RadioButton()
+		Me.rbA9Fl = New System.Windows.Forms.RadioButton()
 		Me.Label22 = New System.Windows.Forms.Label()
-		Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-		Me.RadioButton3 = New System.Windows.Forms.RadioButton()
-		Me.RadioButton4 = New System.Windows.Forms.RadioButton()
+		Me.rbA9L = New System.Windows.Forms.RadioButton()
+		Me.rbA9F = New System.Windows.Forms.RadioButton()
+		Me.rbA9H = New System.Windows.Forms.RadioButton()
 		Me.lbHexVisualSend = New System.Windows.Forms.Label()
 		Me.Label21 = New System.Windows.Forms.Label()
 		Me.chkLearning = New System.Windows.Forms.CheckBox()
@@ -887,25 +887,26 @@ Partial Class frmMain
 		'
 		'pnl10
 		'
-		Me.pnl10.Controls.Add(Me.RadioButton5)
+		Me.pnl10.Controls.Add(Me.rbA10Fl)
 		Me.pnl10.Controls.Add(Me.Label28)
-		Me.pnl10.Controls.Add(Me.RadioButton6)
-		Me.pnl10.Controls.Add(Me.RadioButton7)
-		Me.pnl10.Controls.Add(Me.RadioButton8)
+		Me.pnl10.Controls.Add(Me.rbA10L)
+		Me.pnl10.Controls.Add(Me.rbA10F)
+		Me.pnl10.Controls.Add(Me.rbA10H)
+		Me.pnl10.Enabled = False
 		Me.pnl10.Location = New System.Drawing.Point(212, 53)
 		Me.pnl10.Name = "pnl10"
 		Me.pnl10.Size = New System.Drawing.Size(18, 124)
 		Me.pnl10.TabIndex = 6
 		'
-		'RadioButton5
+		'rbA10Fl
 		'
-		Me.RadioButton5.AutoSize = True
-		Me.RadioButton5.BackColor = System.Drawing.SystemColors.Control
-		Me.RadioButton5.Location = New System.Drawing.Point(3, 78)
-		Me.RadioButton5.Name = "RadioButton5"
-		Me.RadioButton5.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton5.TabIndex = 5
-		Me.RadioButton5.UseVisualStyleBackColor = False
+		Me.rbA10Fl.AutoSize = True
+		Me.rbA10Fl.BackColor = System.Drawing.SystemColors.Control
+		Me.rbA10Fl.Location = New System.Drawing.Point(3, 78)
+		Me.rbA10Fl.Name = "rbA10Fl"
+		Me.rbA10Fl.Size = New System.Drawing.Size(14, 13)
+		Me.rbA10Fl.TabIndex = 5
+		Me.rbA10Fl.UseVisualStyleBackColor = False
 		'
 		'Label28
 		'
@@ -916,56 +917,57 @@ Partial Class frmMain
 		Me.Label28.TabIndex = 3
 		Me.Label28.Text = "10"
 		'
-		'RadioButton6
+		'rbA10L
 		'
-		Me.RadioButton6.AutoSize = True
-		Me.RadioButton6.Location = New System.Drawing.Point(3, 106)
-		Me.RadioButton6.Name = "RadioButton6"
-		Me.RadioButton6.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton6.TabIndex = 2
-		Me.RadioButton6.UseVisualStyleBackColor = True
+		Me.rbA10L.AutoSize = True
+		Me.rbA10L.Location = New System.Drawing.Point(3, 106)
+		Me.rbA10L.Name = "rbA10L"
+		Me.rbA10L.Size = New System.Drawing.Size(14, 13)
+		Me.rbA10L.TabIndex = 2
+		Me.rbA10L.UseVisualStyleBackColor = True
 		'
-		'RadioButton7
+		'rbA10F
 		'
-		Me.RadioButton7.AutoSize = True
-		Me.RadioButton7.Checked = True
-		Me.RadioButton7.Location = New System.Drawing.Point(3, 50)
-		Me.RadioButton7.Name = "RadioButton7"
-		Me.RadioButton7.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton7.TabIndex = 1
-		Me.RadioButton7.TabStop = True
-		Me.RadioButton7.UseVisualStyleBackColor = True
+		Me.rbA10F.AutoSize = True
+		Me.rbA10F.Checked = True
+		Me.rbA10F.Location = New System.Drawing.Point(3, 50)
+		Me.rbA10F.Name = "rbA10F"
+		Me.rbA10F.Size = New System.Drawing.Size(14, 13)
+		Me.rbA10F.TabIndex = 1
+		Me.rbA10F.TabStop = True
+		Me.rbA10F.UseVisualStyleBackColor = True
 		'
-		'RadioButton8
+		'rbA10H
 		'
-		Me.RadioButton8.AutoSize = True
-		Me.RadioButton8.Location = New System.Drawing.Point(3, 22)
-		Me.RadioButton8.Name = "RadioButton8"
-		Me.RadioButton8.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton8.TabIndex = 0
-		Me.RadioButton8.UseVisualStyleBackColor = True
+		Me.rbA10H.AutoSize = True
+		Me.rbA10H.Location = New System.Drawing.Point(3, 22)
+		Me.rbA10H.Name = "rbA10H"
+		Me.rbA10H.Size = New System.Drawing.Size(14, 13)
+		Me.rbA10H.TabIndex = 0
+		Me.rbA10H.UseVisualStyleBackColor = True
 		'
 		'pnl9
 		'
-		Me.pnl9.Controls.Add(Me.RadioButton1)
+		Me.pnl9.Controls.Add(Me.rbA9Fl)
 		Me.pnl9.Controls.Add(Me.Label22)
-		Me.pnl9.Controls.Add(Me.RadioButton2)
-		Me.pnl9.Controls.Add(Me.RadioButton3)
-		Me.pnl9.Controls.Add(Me.RadioButton4)
+		Me.pnl9.Controls.Add(Me.rbA9L)
+		Me.pnl9.Controls.Add(Me.rbA9F)
+		Me.pnl9.Controls.Add(Me.rbA9H)
+		Me.pnl9.Enabled = False
 		Me.pnl9.Location = New System.Drawing.Point(191, 53)
 		Me.pnl9.Name = "pnl9"
 		Me.pnl9.Size = New System.Drawing.Size(18, 124)
 		Me.pnl9.TabIndex = 6
 		'
-		'RadioButton1
+		'rbA9Fl
 		'
-		Me.RadioButton1.AutoSize = True
-		Me.RadioButton1.BackColor = System.Drawing.SystemColors.Control
-		Me.RadioButton1.Location = New System.Drawing.Point(3, 78)
-		Me.RadioButton1.Name = "RadioButton1"
-		Me.RadioButton1.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton1.TabIndex = 5
-		Me.RadioButton1.UseVisualStyleBackColor = False
+		Me.rbA9Fl.AutoSize = True
+		Me.rbA9Fl.BackColor = System.Drawing.SystemColors.Control
+		Me.rbA9Fl.Location = New System.Drawing.Point(3, 78)
+		Me.rbA9Fl.Name = "rbA9Fl"
+		Me.rbA9Fl.Size = New System.Drawing.Size(14, 13)
+		Me.rbA9Fl.TabIndex = 5
+		Me.rbA9Fl.UseVisualStyleBackColor = False
 		'
 		'Label22
 		'
@@ -976,39 +978,39 @@ Partial Class frmMain
 		Me.Label22.TabIndex = 3
 		Me.Label22.Text = "9"
 		'
-		'RadioButton2
+		'rbA9L
 		'
-		Me.RadioButton2.AutoSize = True
-		Me.RadioButton2.Location = New System.Drawing.Point(3, 106)
-		Me.RadioButton2.Name = "RadioButton2"
-		Me.RadioButton2.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton2.TabIndex = 2
-		Me.RadioButton2.UseVisualStyleBackColor = True
+		Me.rbA9L.AutoSize = True
+		Me.rbA9L.Location = New System.Drawing.Point(3, 106)
+		Me.rbA9L.Name = "rbA9L"
+		Me.rbA9L.Size = New System.Drawing.Size(14, 13)
+		Me.rbA9L.TabIndex = 2
+		Me.rbA9L.UseVisualStyleBackColor = True
 		'
-		'RadioButton3
+		'rbA9F
 		'
-		Me.RadioButton3.AutoSize = True
-		Me.RadioButton3.Checked = True
-		Me.RadioButton3.Location = New System.Drawing.Point(3, 50)
-		Me.RadioButton3.Name = "RadioButton3"
-		Me.RadioButton3.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton3.TabIndex = 1
-		Me.RadioButton3.TabStop = True
-		Me.RadioButton3.UseVisualStyleBackColor = True
+		Me.rbA9F.AutoSize = True
+		Me.rbA9F.Checked = True
+		Me.rbA9F.Location = New System.Drawing.Point(3, 50)
+		Me.rbA9F.Name = "rbA9F"
+		Me.rbA9F.Size = New System.Drawing.Size(14, 13)
+		Me.rbA9F.TabIndex = 1
+		Me.rbA9F.TabStop = True
+		Me.rbA9F.UseVisualStyleBackColor = True
 		'
-		'RadioButton4
+		'rbA9H
 		'
-		Me.RadioButton4.AutoSize = True
-		Me.RadioButton4.Location = New System.Drawing.Point(3, 22)
-		Me.RadioButton4.Name = "RadioButton4"
-		Me.RadioButton4.Size = New System.Drawing.Size(14, 13)
-		Me.RadioButton4.TabIndex = 0
-		Me.RadioButton4.UseVisualStyleBackColor = True
+		Me.rbA9H.AutoSize = True
+		Me.rbA9H.Location = New System.Drawing.Point(3, 22)
+		Me.rbA9H.Name = "rbA9H"
+		Me.rbA9H.Size = New System.Drawing.Size(14, 13)
+		Me.rbA9H.TabIndex = 0
+		Me.rbA9H.UseVisualStyleBackColor = True
 		'
 		'lbHexVisualSend
 		'
 		Me.lbHexVisualSend.AutoSize = True
-		Me.lbHexVisualSend.Location = New System.Drawing.Point(143, 33)
+		Me.lbHexVisualSend.Location = New System.Drawing.Point(150, 33)
 		Me.lbHexVisualSend.Name = "lbHexVisualSend"
 		Me.lbHexVisualSend.Size = New System.Drawing.Size(63, 13)
 		Me.lbHexVisualSend.TabIndex = 67
@@ -2014,17 +2016,17 @@ Partial Class frmMain
 	Friend WithEvents lbHexVisualSend As Label
 	Friend WithEvents Label21 As Label
 	Friend WithEvents pnl10 As Panel
-	Friend WithEvents RadioButton5 As RadioButton
+	Friend WithEvents rbA10Fl As RadioButton
 	Friend WithEvents Label28 As Label
-	Friend WithEvents RadioButton6 As RadioButton
-	Friend WithEvents RadioButton7 As RadioButton
-	Friend WithEvents RadioButton8 As RadioButton
+	Friend WithEvents rbA10L As RadioButton
+	Friend WithEvents rbA10F As RadioButton
+	Friend WithEvents rbA10H As RadioButton
 	Friend WithEvents pnl9 As Panel
-	Friend WithEvents RadioButton1 As RadioButton
+	Friend WithEvents rbA9Fl As RadioButton
 	Friend WithEvents Label22 As Label
-	Friend WithEvents RadioButton2 As RadioButton
-	Friend WithEvents RadioButton3 As RadioButton
-	Friend WithEvents RadioButton4 As RadioButton
+	Friend WithEvents rbA9L As RadioButton
+	Friend WithEvents rbA9F As RadioButton
+	Friend WithEvents rbA9H As RadioButton
 	Friend WithEvents lbAddr10 As Label
 	Friend WithEvents lbAddr9 As Label
 End Class

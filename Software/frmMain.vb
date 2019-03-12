@@ -11,6 +11,7 @@ Public Class frmMain
 	Private Sub frmMain_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
 		Puertos()
 		Activar()
+		GetVisualValue()
 
 		Call btnAbrir_Click(Nothing, Nothing)
 
@@ -89,110 +90,88 @@ Public Class frmMain
 
 	End Sub
 
-	' Private Sub btnSend_Click(ByVal sender As System.Object, ByVal e As System.EventArgs)
-	'Dim TxBuff(numParam.Value + 6) As Byte
-	'Dim Parameters(numParam.Value - 1) As String
-	'Dim Resta As Byte = 0
-
-	'   Parameters = txtParam.Text.Split(".")
-
-	'    TxBuff(0) = HEADER1                     'header
-	'    TxBuff(1) = HEADER2                     'header
-	'    TxBuff(2) = Val(txtLength.Text)         'lenght
-	'    TxBuff(3) = &H4                         'modo
-	'    TxBuff(4) = 0                           'comando
-	'    TxBuff(5) = Val(txtCommand.Text)        'comando
-
-	'   Resta = &H100 - TxBuff(2)   'resta lenght
-	'   Resta = Resta - &H4         'resta modo
-	'   Resta = Resta - TxBuff(5)   'resta command
-
-	'For x As Integer = 0 To numParam.Value - 1 Step 1
-	'   TxBuff(x + 6) = Val(Parameters(x))  'parametro
-	'  Resta = Resta - Hex(Val(Parameters(x)))  'resta parametro
-	'Next
-
-	'    TxBuff(numParam.Value + 6) = Resta And &HFF  'checksum
-	'    txtChksum.Text = "0x" & Hex(TxBuff(numParam.Value + 6))
-
-	'------ envia e imprime en el textbox -----------
-	'    txtComm.Text = txtComm.Text & "Enviado ---> "
-
-	'    For y As Integer = 0 To TxBuff.Length - 1 Step 1
-	'        Com.Write(TxBuff, y, 1)
-	'        txtComm.Text = txtComm.Text & "0x" & Hex(TxBuff(y)) & " "
-	'    Next
-
-	'    txtComm.Text = txtComm.Text & vbCrLf
-	'------------------------------------------------
-
-
-	'End Sub
-
 	Private Sub btnLimpiar_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnLimpiar.Click
 		txtComm.Text = ""
 
 	End Sub
 
 	Private Sub Com_DataReceived(ByVal sender As Object, ByVal e As System.IO.Ports.SerialDataReceivedEventArgs) Handles Com.DataReceived
-		Static Recibido As Byte         'valor recibido ahora
-		Static Anterior As Byte         'valor recibido antes
-		Static flagHeaderOK As Boolean  'flag indica si se recibio el header
-		Static RxLen As Integer         'bytes recibidos
+		'Static Recibido As Byte         'valor recibido ahora
+		'Static Anterior As Byte         'valor recibido antes
+		'Static flagHeaderOK As Boolean  'flag indica si se recibio el header
+		'Static RxLen As Integer         'bytes recibidos
+		Dim x As Integer
 
 		'--- Leer datos ---
 		Try
 			While Com.BytesToRead > 0
-				'If Timer2.Enabled = True Then
-				'If Contar = True And ContTiempo < 50 Then
-				'    Com.DiscardInBuffer()
-				'    Exit Sub
-				'Else
-				'    Contar = False
-				'    ContTiempo = 0
+				'Anterior = Recibido
+				'Recibido = Com.ReadByte
+				'Debug.Print(Recibido)
+
+				'If flagHeaderOK = True Then         'ya recibio el header
+				'	If RxLen = 2 Then               'si se lee el 3º byte
+				'		RxBuff(0) = HEADER1         'coloca el header en las dos primeras...
+				'		RxBuff(1) = HEADER2         '...posiciones del buffer
+				'		RxBuff(2) = Recibido
+				'	Else
+				'		RxBuff(RxLen) = Recibido    'coloca byte recibido en el siguiente espacio del buffer
+				'	End If
+
+				'	If RxLen = RX_BUFF_SIZE Then   'si el byte recibido es el ultimo
+				'		Dim Received As String
+				'		'------ imprime en el textbox -----------
+				'		Received = "Received: "
+
+				'		For x As Integer = 0 To (RX_BUFF_SIZE - 1) Step 1
+				'			Received = Received & "0x" & Hex(RxBuff(x)).PadLeft(2, "0"c) & " "
+				'		Next
+
+				'		txtComm.Text = Received & vbCrLf & vbCrLf & txtComm.Text
+				'		'----------------------------------------
+
+				'		Call DecodeData()
+
+				'		'resetea la recepcion
+				'		RxLen = 0
+				'		flagHeaderOK = False
+
+				'		'Analizar(RxBuff, Me)           'analiza buffer
+				'	Else
+				'		RxLen = RxLen + 1   'suma una posicion a la recepcion
+				'	End If
 				'End If
 
-				Anterior = Recibido
-				Recibido = Com.ReadByte
-				Debug.Print(Recibido)
+				'If (Anterior = HEADER1) And (Recibido = HEADER2) Then
+				'	flagHeaderOK = True
+				'	RxLen = 2
+				'End If
 
-				If flagHeaderOK = True Then         'ya recibio el header
-					If RxLen = 2 Then               'si se lee el 3º byte
-						RxBuff(0) = HEADER1         'coloca el header en las dos primeras...
-						RxBuff(1) = HEADER2         '...posiciones del buffer
-						RxBuff(2) = Recibido
-					Else
-						RxBuff(RxLen) = Recibido    'coloca byte recibido en el siguiente espacio del buffer
-					End If
+				'move all bytes one position down
+				For x = 0 To (RX_BUFF_SIZE - 1) Step 1
+					RxBuff(x) = RxBuff(x + 1)
+				Next
 
-					If RxLen = RX_BUFF_SIZE Then   'si el byte recibido es el ultimo
-						Dim Received As String
-						'------ imprime en el textbox -----------
-						Received = "Received: "
+				'save received byte on last position
+				RxBuff(RX_BUFF_SIZE - 1) = Com.ReadByte
+				Debug.Print("0x" & Hex(RxBuff(RX_BUFF_SIZE - 1)).PadLeft(2, "0"))   'show received on console
 
-						For x As Integer = 0 To (RX_BUFF_SIZE - 1) Step 1
-							Received = Received & "0x" & Hex(RxBuff(x)).PadLeft(2, "0"c) & " "
-						Next
+				'if first two bytes match header then decode data
+				If (RxBuff(0) = HEADER1) And (RxBuff(1) = HEADER2) Then
+					Dim Received As String
+					'------ print on textbox -----------
+					Received = "Received: "
 
-						txtComm.Text = Received & vbCrLf & vbCrLf & txtComm.Text
-						'----------------------------------------
+					For x = 0 To (RX_BUFF_SIZE - 1) Step 1
+						Received = Received & "0x" & Hex(RxBuff(x)).PadLeft(2, "0"c) & " "
+					Next
 
-						Call DecodeData()
+					txtComm.Text = Received & vbCrLf & vbCrLf & txtComm.Text
+					'-----------------------------------
 
-						'resetea la recepcion
-						RxLen = 0
-						flagHeaderOK = False
-
-						'Analizar(RxBuff, Me)           'analiza buffer
-					Else
-						RxLen = RxLen + 1   'suma una posicion a la recepcion
-					End If
+					Call DecodeData()
 				End If
 
-				If (Anterior = HEADER1) And (Recibido = HEADER2) Then
-					flagHeaderOK = True
-					RxLen = 2
-				End If
 			End While
 
 		Catch ex As TimeoutException
@@ -248,17 +227,17 @@ Public Class frmMain
 		Dim State As Integer
 
 		'reset values
-		If rb8CH.Checked = True Then
-			btnD7.BackColor = Color.White
-			btnD6.BackColor = Color.White
-			btnD5.BackColor = Color.White
-			btnD4.BackColor = Color.White
-		End If
+		'If rb8CH.Checked = True Then
+		btnD7.BackColor = Color.White
+		btnD6.BackColor = Color.White
+		btnD5.BackColor = Color.White
+		btnD4.BackColor = Color.White
+		'End If
 
-		If rb6CH.Checked = True Then
-			btnD5.BackColor = Color.White
-			btnD4.BackColor = Color.White
-		End If
+		'If rb6CH.Checked = True Then
+		'	btnD5.BackColor = Color.White
+		'	btnD4.BackColor = Color.White
+		'End If
 
 		btnD3.BackColor = Color.White
 		btnD2.BackColor = Color.White
@@ -620,106 +599,192 @@ Public Class frmMain
 		grpAddr_Paint(Nothing, Nothing)
 	End Sub
 
-	Private Sub rb4CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb4CH.CheckedChanged
-		'change color of receiving buttons
-		btnD4.BackColor = Color.FromKnownColor(KnownColor.Control)
-		btnD5.BackColor = Color.FromKnownColor(KnownColor.Control)
-		btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
-		btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
-
-		'uncheck buttons
-		chkD4.Checked = False
-		chkD5.Checked = False
-		chkD6.Checked = False
-		chkD7.Checked = False
-
-		'enable corresponding sending buttons
-		chkD4.Enabled = False
-		chkD5.Enabled = False
-		chkD6.Enabled = False
-		chkD7.Enabled = False
-
-		'enable address bits 7 and 8
-		pnl7.Enabled = True
-		pnl8.Enabled = True
-
-		'enable visual send checkbox
-		chkLearning.Enabled = True
-
+	Private Sub rbChannels_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb4CH.CheckedChanged, rb6CH.CheckedChanged, rb8CH.CheckedChanged
 		If rb4CH.Checked = True Then
+			'change color of receiving buttons
+			btnD4.BackColor = Color.FromKnownColor(KnownColor.Control)
+			btnD5.BackColor = Color.FromKnownColor(KnownColor.Control)
+			btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
+			btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
+
+			'uncheck sending buttons D4, D5, D6 and D7
+			chkD4.Checked = False
+			chkD5.Checked = False
+			chkD6.Checked = False
+			chkD7.Checked = False
+
+			'disable corresponding sending buttons
+			chkD4.Enabled = False
+			chkD5.Enabled = False
+			chkD6.Enabled = False
+			chkD7.Enabled = False
+
+			'enable address bits 7 and 8
+			pnl7.Enabled = True
+			pnl8.Enabled = True
+
+			'enable visual send learning checkbox
+			chkLearning.Enabled = True
+
+		ElseIf rb6CH.Checked = True Then
+			'change color of receiving buttons
+			btnD4.BackColor = Color.White
+			btnD5.BackColor = Color.White
+			btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
+			btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
+
+			'uncheck sending buttons D6 and D7
+			chkD6.Checked = False
+			chkD7.Checked = False
+
+			'enable corresponding sending buttons
+			chkD4.Enabled = True
+			chkD5.Enabled = True
+			chkD6.Enabled = False
+			chkD7.Enabled = False
+
+			'disable address bits 7 and 8
+			pnl7.Enabled = False
+			pnl8.Enabled = False
+
+			'disable visual send learning checkbox
+			chkLearning.Enabled = False
+			chkLearning.Checked = False
+
+		ElseIf rb8CH.Checked = True Then
+			'change color of receiving buttons
+			btnD4.BackColor = Color.White
+			btnD5.BackColor = Color.White
+			btnD6.BackColor = Color.White
+			btnD7.BackColor = Color.White
+
+			'enable corresponding sending buttons
+			chkD4.Enabled = True
+			chkD5.Enabled = True
+			chkD6.Enabled = True
+			chkD7.Enabled = True
+
+			'enable address bits 7 and 8
+			pnl7.Enabled = True
+			pnl8.Enabled = True
+
+			'disable visual send learning checkbox
+			chkLearning.Enabled = False
+			chkLearning.Checked = False
+		End If
+
+		chk8CHinv.Enabled = rb8CH.Checked
+
+		If sender.Checked = True Then
 			DecodeData()
 		End If
 
+		GetVisualValue()
 	End Sub
 
-	Private Sub rb6CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb6CH.CheckedChanged
-		'change color of receiving buttons
-		btnD4.BackColor = Color.White
-		btnD5.BackColor = Color.White
-		btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
-		btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
+	'Private Sub rb4CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb4CH.CheckedChanged
+	'	'change color of receiving buttons
+	'	btnD4.BackColor = Color.FromKnownColor(KnownColor.Control)
+	'	btnD5.BackColor = Color.FromKnownColor(KnownColor.Control)
+	'	btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
+	'	btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
 
-		'uncheck buttons
-		chkD6.Checked = False
-		chkD7.Checked = False
+	'	'uncheck buttons
+	'	chkD4.Checked = False
+	'	chkD5.Checked = False
+	'	chkD6.Checked = False
+	'	chkD7.Checked = False
 
-		'disable address bits 7 and 8
-		pnl7.Enabled = False
-		pnl8.Enabled = False
+	'	'enable corresponding sending buttons
+	'	chkD4.Enabled = False
+	'	chkD5.Enabled = False
+	'	chkD6.Enabled = False
+	'	chkD7.Enabled = False
 
-		'enable corresponding sending buttons
-		chkD4.Enabled = True
-		chkD5.Enabled = True
-		chkD6.Enabled = False
-		chkD7.Enabled = False
+	'	'enable address bits 7 and 8
+	'	pnl7.Enabled = True
+	'	pnl8.Enabled = True
 
-		'disable visual send checkbox
-		chkLearning.Enabled = False
-		chkLearning.Checked = False
+	'	'enable visual send checkbox
+	'	chkLearning.Enabled = True
 
-		If rb6CH.Checked = True Then
-			DecodeData()
-		End If
-	End Sub
+	'	If rb4CH.Checked = True Then
+	'		DecodeData()
+	'	End If
 
-	Private Sub rb8CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb8CH.CheckedChanged
-		'change color of receiving buttons
-		btnD4.BackColor = Color.White
-		btnD5.BackColor = Color.White
-		btnD6.BackColor = Color.White
-		btnD7.BackColor = Color.White
+	'	GetVisualValue()
+	'End Sub
 
-		'enable corresponding sending buttons
-		chkD4.Enabled = True
-		chkD5.Enabled = True
-		chkD6.Enabled = True
-		chkD7.Enabled = True
+	'Private Sub rb6CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb6CH.CheckedChanged
+	'	'change color of receiving buttons
+	'	btnD4.BackColor = Color.White
+	'	btnD5.BackColor = Color.White
+	'	btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
+	'	btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
 
-		'enable address bits 7 and 8
-		pnl7.Enabled = True
-		pnl8.Enabled = True
+	'	'uncheck buttons
+	'	chkD6.Checked = False
+	'	chkD7.Checked = False
 
-		'disable visual send checkbox
-		chkLearning.Enabled = False
-		chkLearning.Checked = False
+	'	'disable address bits 7 and 8
+	'	pnl7.Enabled = False
+	'	pnl8.Enabled = False
 
-		If rb8CH.Checked = True Then
-			chk8CHinv.Enabled = True
-			DecodeData()
-		Else
-			chk8CHinv.Enabled = False
-		End If
-	End Sub
+	'	'enable corresponding sending buttons
+	'	chkD4.Enabled = True
+	'	chkD5.Enabled = True
+	'	chkD6.Enabled = False
+	'	chkD7.Enabled = False
+
+	'	'disable visual send checkbox
+	'	chkLearning.Enabled = False
+	'	chkLearning.Checked = False
+
+	'	If rb6CH.Checked = True Then
+	'		DecodeData()
+	'	End If
+	'End Sub
+
+	'Private Sub rb8CH_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb8CH.CheckedChanged
+	'	'change color of receiving buttons
+	'	btnD4.BackColor = Color.White
+	'	btnD5.BackColor = Color.White
+	'	btnD6.BackColor = Color.White
+	'	btnD7.BackColor = Color.White
+
+	'	'enable corresponding sending buttons
+	'	chkD4.Enabled = True
+	'	chkD5.Enabled = True
+	'	chkD6.Enabled = True
+	'	chkD7.Enabled = True
+
+	'	'enable address bits 7 and 8
+	'	pnl7.Enabled = True
+	'	pnl8.Enabled = True
+
+	'	'disable visual send checkbox
+	'	chkLearning.Enabled = False
+	'	chkLearning.Checked = False
+
+	'	If rb8CH.Checked = True Then
+	'		chk8CHinv.Enabled = True
+	'		DecodeData()
+	'	Else
+	'		chk8CHinv.Enabled = False
+	'	End If
+	'End Sub
 
 	Private Sub chk8CHinv_CheckedChanged(sender As Object, e As EventArgs) Handles chk8CHinv.CheckedChanged
 		DecodeData()
+		GetVisualValue()
 	End Sub
 
 	Private Sub txtHexSend_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtHexSend.KeyPress
+		'only allow hex characters
 		If (e.KeyChar >= "0") And (e.KeyChar <= "9") Then
 			'allowed, nothing to do
 		ElseIf (e.KeyChar >= "a") And (e.KeyChar <= "f") Then
-			e.KeyChar = Char.ToUpper(e.KeyChar)
+			e.KeyChar = Char.ToUpper(e.KeyChar) 'convert to upper case
 		ElseIf (e.KeyChar >= "A") And (e.KeyChar <= "F") Then
 			'allowed, nothing to do
 		ElseIf e.KeyChar = Convert.ToChar(Keys.Back) Then
@@ -774,29 +839,29 @@ Public Class frmMain
 	Private Sub btnHexSend_Click(sender As Object, e As EventArgs) Handles btnHexSend.Click
 		Dim s As String = txtHexSend.Text
 		Dim Sent As String
-		Dim PulsLen As Byte ' = Convert.ToByte(txtTXOscClk.Text)
+		Dim PulsLen As Byte
 
-		' remove any spaces from, e.g. "A0 20 34 34"
+		'remove any spaces from, e.g. "A0 20 34 34"
 		s = s.Replace(" "c, "")
 
-		' make sure we have an even number of digits
+		'make sure we have an even number of digits
 		If (s.Length And 1) = 1 Then
 			Throw New FormatException("Odd string length when even string length is required.")
 		End If
 
-		' calculate the length of the byte array and dim an array to that
+		'calculate the length of the byte array and dim an array to that
 		Dim nBytes = s.Length \ 2
 		Dim txBuff(TX_BUFF_SIZE) As Byte
 
-		txBuff(0) = HEADER1         'coloca el header en las dos primeras...
-		txBuff(1) = HEADER2         '...posiciones del buffer
+		txBuff(0) = HEADER1         'place header on the first...
+		txBuff(1) = HEADER2         '...two possitions
 
-		' pick out every two bytes and convert them from hex representation
+		'pick out every two bytes and convert them from hex representation
 		For i = 0 To nBytes - 1
 			txBuff(i + 2) = Convert.ToByte(s.Substring(i * 2, 2), 16)
 		Next
 
-		'txBuff(5) = PulsLenght
+		'choose PulseLenght according to user selection
 		If rd16mS.Checked = True Then
 			PulsLen = 16
 		ElseIf rd32mS.Checked = True Then
@@ -807,12 +872,12 @@ Public Class frmMain
 			PulsLen = 64
 		End If
 
-		txBuff(5) = PulsLen
-		txBuff(6) = txtNumPulses.Value
+		txBuff(5) = PulsLen             'store the pulse length
+		txBuff(6) = txtNumPulses.Value  'store the number of pulses
 
-		Com.Write(txBuff, 0, TX_BUFF_SIZE)
+		Com.Write(txBuff, 0, TX_BUFF_SIZE)  'send trough COM
 
-		'------ imprime en el textbox -----------
+		'------ print on textbox -----------
 		Sent = "Sent: "
 
 		For x As Integer = 0 To (TX_BUFF_SIZE - 1) Step 1
@@ -820,10 +885,11 @@ Public Class frmMain
 		Next
 
 		txtComm.Text = Sent & vbCrLf & vbCrLf & txtComm.Text
-		'----------------------------------------
+		'-----------------------------------
 	End Sub
 
 	Private Sub chkLearning_CheckedChanged(sender As Object, e As EventArgs) Handles chkLearning.CheckedChanged
+		'enable or disable the learning floating option (red dot) in the radio buttons
 		rbA1Fl.Enabled = chkLearning.Checked
 		rbA2Fl.Enabled = chkLearning.Checked
 		rbA3Fl.Enabled = chkLearning.Checked
@@ -833,9 +899,11 @@ Public Class frmMain
 		rbA7Fl.Enabled = chkLearning.Checked
 		rbA8Fl.Enabled = chkLearning.Checked
 
+		'enable or disable the 9 and 10th address possitions
 		pnl9.Enabled = chkLearning.Checked
 		pnl10.Enabled = chkLearning.Checked
 
+		'if any of the radio buttons is in the red dot possion, and learning is unchecked, then change rb to fixed learning option
 		If chkLearning.Checked = False Then
 			If rbA1Fl.Checked = True Then
 				rbA1F.Checked = True
@@ -861,9 +929,9 @@ Public Class frmMain
 			If rbA8Fl.Checked = True Then
 				rbA8F.Checked = True
 			End If
-
 		End If
 
+		GetVisualValue()
 	End Sub
 
 	Private Sub GetVisualValue()
@@ -948,38 +1016,147 @@ Public Class frmMain
 
 		Data(1) = (tmp << 2) Or Data(1)
 
-		'A6
-		If rbA7L.Checked = True Then        'low
-			tmp = &B0
-		ElseIf rbA7Fl.Checked = True Then   'learning float
-			tmp = &B1
-		ElseIf rbA7F.Checked = True Then    'float
-			tmp = &B10
-		ElseIf rbA7H.Checked = True Then    'high
-			tmp = &B11
+		'for 6ch we dont need A6 and A7
+		If rb6CH.Checked = False Then
+			'A6
+			If rbA7L.Checked = True Then        'low
+				tmp = &B0
+			ElseIf rbA7Fl.Checked = True Then   'learning float
+				tmp = &B1
+			ElseIf rbA7F.Checked = True Then    'float
+				tmp = &B10
+			ElseIf rbA7H.Checked = True Then    'high
+				tmp = &B11
+			End If
+
+			Data(1) = (tmp << 4) Or Data(1)
+
+			'A7
+			If rbA8L.Checked = True Then        'low
+				tmp = &B0
+			ElseIf rbA8Fl.Checked = True Then   'learning float
+				tmp = &B1
+			ElseIf rbA8F.Checked = True Then    'float
+				tmp = &B10
+			ElseIf rbA8H.Checked = True Then    'high
+				tmp = &B11
+			End If
+
+			Data(1) = (tmp << 6) Or Data(1)
+
+		Else    'for 6ch we use D4 and D5
+			tmp = IIf(chkD4.Checked = True, &B11000000, 0)      'D4
+			tmp = tmp + IIf(chkD5.Checked = True, &B110000, 0)  'D5
+
+			Data(1) = (tmp << 4) Or Data(1)
 		End If
 
-		Data(1) = (tmp << 4) Or Data(1)
+		'learning remote has A8 and A9 address
+		If chkLearning.Checked = True Then
+			'A8
+			If rbA9L.Checked = True Then        'low
+				tmp = &B0
+			ElseIf rbA9Fl.Checked = True Then   'learning float
+				tmp = &B1
+			ElseIf rbA9F.Checked = True Then    'float
+				tmp = &B10
+			ElseIf rbA9H.Checked = True Then    'high
+				tmp = &B11
+			End If
 
-		'A7
-		If rbA8L.Checked = True Then        'low
-			tmp = &B0
-		ElseIf rbA8Fl.Checked = True Then   'learning float
-			tmp = &B1
-		ElseIf rbA8F.Checked = True Then    'float
-			tmp = &B10
-		ElseIf rbA8H.Checked = True Then    'high
-			tmp = &B11
+			Data(2) = tmp Or Data(2)
+
+			'A9
+			If rbA10L.Checked = True Then       'low
+				tmp = &B0
+			ElseIf rbA10Fl.Checked = True Then       'learning float
+				tmp = &B1
+			ElseIf rbA10F.Checked = True Then   'float
+				tmp = &B10
+			ElseIf rbA10H.Checked = True Then   'high
+				tmp = &B11
+			End If
+
+			Data(2) = (tmp << 2) Or Data(2)
+
+			'buttons
+			tmp = IIf(chkD0.Checked = True, 1, 0)       'D0
+			tmp = tmp + IIf(chkD1.Checked = True, 2, 0) 'D1
+			tmp = tmp + IIf(chkD2.Checked = True, 4, 0) 'D2
+			tmp = tmp + IIf(chkD3.Checked = True, 8, 0) 'D3
+
+			Data(2) = (tmp << 4) Or Data(2)
+		Else
+			'4ch and 6ch buttons
+			If rb8CH.Checked = False Then
+				tmp = IIf(chkD0.Checked = True, &B11000000, 0)      'D0
+				tmp = tmp + IIf(chkD1.Checked = True, &B110000, 0)  'D1
+				tmp = tmp + IIf(chkD2.Checked = True, &B1100, 0)    'D2
+				tmp = tmp + IIf(chkD3.Checked = True, &B11, 0)      'D3
+
+			Else
+				'non inverted 8ch
+				If chk8CHinv.Checked = False Then
+					tmp = IIf(chkD7.Checked = True, &B11, 0)            'D7
+					tmp = IIf(chkD6.Checked = True, &B1100, tmp)        'D6
+					tmp = IIf(chkD5.Checked = True, &B1111, tmp)        'D5
+					tmp = IIf(chkD4.Checked = True, &B110000, tmp)      'D4
+					tmp = IIf(chkD3.Checked = True, &B110011, tmp)      'D3
+					tmp = IIf(chkD2.Checked = True, &B111100, tmp)      'D2
+					tmp = IIf(chkD1.Checked = True, &B111111, tmp)      'D1
+					tmp = IIf(chkD0.Checked = True, &B11000000, tmp)    'D0
+				Else    'inverted 8ch
+					tmp = IIf(chkD0.Checked = True, &B11, 0)            'D0
+					tmp = IIf(chkD1.Checked = True, &B1100, tmp)        'D1
+					tmp = IIf(chkD2.Checked = True, &B1111, tmp)        'D2
+					tmp = IIf(chkD3.Checked = True, &B110000, tmp)      'D3
+					tmp = IIf(chkD4.Checked = True, &B110011, tmp)      'D4
+					tmp = IIf(chkD5.Checked = True, &B111100, tmp)      'D5
+					tmp = IIf(chkD6.Checked = True, &B111111, tmp)      'D6
+					tmp = IIf(chkD7.Checked = True, &B11000000, tmp)    'D7
+				End If
+
+			End If
+
+			Data(2) = tmp
 		End If
 
-		Data(1) = (tmp << 6) Or Data(1)
-
-		lbHexVisualSend.Text = "0x " & "00 " & Hex(Data(1)).PadLeft(2, "0") & " " & Hex(Data(0)).PadLeft(2, "0")
+		lbHexVisualSend.Text = "0x " & Hex(Data(2)).PadLeft(2, "0") & " " & Hex(Data(1)).PadLeft(2, "0") & " " & Hex(Data(0)).PadLeft(2, "0")
 
 	End Sub
 
 	Private Sub btnVisualSend_Click(sender As Object, e As EventArgs) Handles btnVisualSend.Click
 		GetVisualValue()
+	End Sub
+
+	Private Sub chkButtons_Click(sender As Object, e As EventArgs) Handles chkD0.Click, chkD1.Click, chkD2.Click, chkD3.Click, chkD4.Click, chkD5.Click, chkD6.Click, chkD7.Click
+		'8ch only allow one button at a time
+		If rb8CH.Checked = True Then
+			Dim state As Boolean = sender.checked   'save new state
+
+			'uncheck all buttons
+			chkD0.Checked = False
+			chkD1.Checked = False
+			chkD2.Checked = False
+			chkD3.Checked = False
+			chkD4.Checked = False
+			chkD5.Checked = False
+			chkD6.Checked = False
+			chkD7.Checked = False
+
+			sender.checked = state  'restore state
+		End If
+
+		GetVisualValue()    'show hex value
+	End Sub
+
+	Private Sub rbAddr(sender As Object, e As EventArgs) Handles rbA1H.Click, rbA2H.Click, rbA3H.Click, rbA4H.Click, rbA5H.Click, rbA6H.Click, rbA7H.Click, rbA8H.Click, rbA9H.Click, rbA10H.Click,
+																	rbA1F.Click, rbA2F.Click, rbA3F.Click, rbA4F.Click, rbA5F.Click, rbA6F.Click, rbA7F.Click, rbA8F.Click, rbA9F.Click, rbA10F.Click,
+																	rbA1Fl.Click, rbA2Fl.Click, rbA3Fl.Click, rbA4Fl.Click, rbA5Fl.Click, rbA6Fl.Click, rbA7Fl.Click, rbA8Fl.Click, rbA9Fl.Click, rbA10Fl.Click,
+																	rbA1L.Click, rbA2L.Click, rbA3L.Click, rbA4L.Click, rbA5L.Click, rbA6L.Click, rbA7L.Click, rbA8L.Click, rbA9L.Click, rbA10L.Click
+
+
+		GetVisualValue()    'show hex value
 	End Sub
 End Class
 
