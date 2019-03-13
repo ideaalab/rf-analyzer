@@ -47,9 +47,7 @@ Public Class frmMain
 			Com.ReadTimeout = 1000
 			Com.Open()
 
-			'descarta el buffer
-			Com.DiscardInBuffer()
-			'Com.ReadLine()
+			Com.DiscardInBuffer()   'discard buffer
 
 		Catch ex As TimeoutException
 			Debug.Print("Timeout Exception")
@@ -63,14 +61,14 @@ Public Class frmMain
 			MsgBox("No se pudo abrir el puerto.", MsgBoxStyle.Exclamation)
 		End Try
 
-		Call Activar()  'habilita o deshabilita los controles segun haya abierto el puerto o no
+		Call Activar()  'enable or disable controls whether if the port was open
 
 	End Sub
 
 	Private Sub btnCerrar_Click() Handles btnCerrar.Click
 		Com.Close()
-		Call Activar()  'desactiva todos los controles
-		Call Puertos()  'vuelve a mirar los puertos disponibles
+		Call Activar()  'disable all controls
+		Call Puertos()  'check for available ports
 	End Sub
 
 	Private Sub Activar()
@@ -98,7 +96,7 @@ Public Class frmMain
 	Private Sub Com_DataReceived(ByVal sender As Object, ByVal e As System.IO.Ports.SerialDataReceivedEventArgs) Handles Com.DataReceived
 		Dim x As Integer
 
-		'--- Leer datos ---
+		'--- read COM port ---
 		Try
 			While Com.BytesToRead > 0
 				'move all bytes one position down
@@ -147,7 +145,7 @@ Public Class frmMain
 		Buttons = RxBuff(2) >> 4    'only to check if its a learning remote
 		ButtonsLo = RxBuff(3) >> 4  'only for 6ch remotes
 
-		'check if its a learning o fixed code remote
+		'check if its a learning o fixed code remote --> we should change this, a fixed remote can bypass this condition!
 		If (Buttons = 1) Or (Buttons = 2) Or (Buttons = 4) Or (Buttons = 8) Then
 			Learning = True
 			lbCode.Text = "Learning (4 bits buttons / 20 bits address)"
@@ -181,18 +179,10 @@ Public Class frmMain
 		Dim State As Integer
 
 		'reset values
-		'If rb8CH.Checked = True Then
 		btnD7.BackColor = Color.White
 		btnD6.BackColor = Color.White
 		btnD5.BackColor = Color.White
 		btnD4.BackColor = Color.White
-		'End If
-
-		'If rb6CH.Checked = True Then
-		'	btnD5.BackColor = Color.White
-		'	btnD4.BackColor = Color.White
-		'End If
-
 		btnD3.BackColor = Color.White
 		btnD2.BackColor = Color.White
 		btnD1.BackColor = Color.White
@@ -209,27 +199,27 @@ Public Class frmMain
 
 					Select Case Index
 						Case 0
-							If State = &B10 Then
+							If State = &B10 Then        'float
 								btnD3.BackColor = Color.Gray
-							ElseIf State = &B11 Then
+							ElseIf State = &B11 Then    'high
 								btnD3.BackColor = Color.Green
 							End If
 						Case 2
-							If State = &B10 Then
+							If State = &B10 Then        'float
 								btnD2.BackColor = Color.Gray
-							ElseIf State = &B11 Then
+							ElseIf State = &B11 Then    'high
 								btnD2.BackColor = Color.Green
 							End If
 						Case 4
-							If State = &B10 Then
+							If State = &B10 Then        'float
 								btnD1.BackColor = Color.Gray
-							ElseIf State = &B11 Then
+							ElseIf State = &B11 Then    'high
 								btnD1.BackColor = Color.Green
 							End If
 						Case 6
-							If State = &B10 Then
+							If State = &B10 Then        'float
 								btnD0.BackColor = Color.Gray
-							ElseIf State = &B11 Then
+							ElseIf State = &B11 Then    'high
 								btnD0.BackColor = Color.Green
 							End If
 					End Select
@@ -246,23 +236,22 @@ Public Class frmMain
 
 						Select Case Index
 							Case 0
-								If State = &B10 Then
+								If State = &B10 Then        'float
 									btnD5.BackColor = Color.Gray
-								ElseIf State = &B11 Then
+								ElseIf State = &B11 Then    'high
 									btnD5.BackColor = Color.Green
 								End If
 							Case 2
-								If State = &B10 Then
+								If State = &B10 Then        'float
 									btnD4.BackColor = Color.Gray
-								ElseIf State = &B11 Then
+								ElseIf State = &B11 Then    'high
 									btnD4.BackColor = Color.Green
 								End If
 						End Select
 					Next
 				End If
 
-				'show visual representation of 8ch buttons
-			Else
+			Else    'show visual representation of 8ch buttons
 				Dim Val8Ch = 0
 
 				lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(8, "0"c) & " (0x " & Hex(Buttons).PadLeft(2, "0"c) & ")"
@@ -270,7 +259,7 @@ Public Class frmMain
 				For Index As Byte = 0 To 6 Step 2
 					State = (Buttons >> Index) And 3
 
-					If State = 3 Then
+					If State = &B11 Then
 						If chk8CHinv.Checked = False Then
 
 							Select Case Index
@@ -340,7 +329,7 @@ Public Class frmMain
 		If rb6CH.Checked = False Then
 			AddressMi = RxBuff(3)
 		Else
-			AddressMi = RxBuff(3) And 15
+			AddressMi = RxBuff(3) And 15    'address of 6ch only use lower part of mid byte
 		End If
 
 		AddressLo = RxBuff(4)
@@ -544,91 +533,80 @@ Public Class frmMain
 	End Sub
 
 	Private Sub rbChannels_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb4CH.CheckedChanged, rb6CH.CheckedChanged, rb8CH.CheckedChanged
-		If rb4CH.Checked = True Then
-			'change color of receiving buttons
-			'btnD4.BackColor = Color.FromKnownColor(KnownColor.Control)
-			'btnD5.BackColor = Color.FromKnownColor(KnownColor.Control)
-			'btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
-			'btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
-			btnD4.Visible = False
-			btnD5.Visible = False
-			btnD6.Visible = False
-			btnD7.Visible = False
-
-			'uncheck sending buttons D4, D5, D6 and D7
-			'chkD4.Checked = False
-			'chkD5.Checked = False
-			'chkD6.Checked = False
-			'chkD7.Checked = False
-
-			'disable corresponding sending buttons
-			chkD4.Visible = False
-			chkD5.Visible = False
-			chkD6.Visible = False
-			chkD7.Visible = False
-
-			'enable address bits 7 and 8
-			pnl7.Enabled = True
-			pnl8.Enabled = True
-
-			'enable visual send learning checkbox
-			chkLearning.Enabled = True
-
-		ElseIf rb6CH.Checked = True Then
-			'visible receiving buttons
-			btnD4.Visible = True
-			btnD5.Visible = True
-			btnD6.Visible = False
-			btnD7.Visible = False
-
-			'visible sending buttons
-			chkD4.Visible = True
-			chkD5.Visible = True
-			chkD6.Visible = False
-			chkD7.Visible = False
-
-			'disable address bits 7 and 8
-			pnl7.Enabled = False
-			pnl8.Enabled = False
-
-			'disable visual send learning checkbox
-			chkLearning.Enabled = False
-			chkLearning.Checked = False
-
-		ElseIf rb8CH.Checked = True Then
-			'visible receiving buttons
-			btnD4.Visible = True
-			btnD5.Visible = True
-			btnD6.Visible = True
-			btnD7.Visible = True
-
-			'visible sending buttons
-			chkD4.Visible = True
-			chkD5.Visible = True
-			chkD6.Visible = True
-			chkD7.Visible = True
-
-			'enable address bits 7 and 8
-			pnl7.Enabled = True
-			pnl8.Enabled = True
-
-			'disable visual send learning checkbox
-			chkLearning.Enabled = False
-			chkLearning.Checked = False
-		End If
-
-		ThreeStateButtons()
-
-		chk8CHinv.Enabled = rb8CH.Checked
-
 		If sender.Checked = True Then
+			If rb4CH.Checked = True Then
+				'invisible receiving buttons D4-D7
+				btnD4.Visible = False
+				btnD5.Visible = False
+				btnD6.Visible = False
+				btnD7.Visible = False
+
+				'invisible sending buttons D4-D7
+				chkD4.Visible = False
+				chkD5.Visible = False
+				chkD6.Visible = False
+				chkD7.Visible = False
+
+				'enable address bits 7 and 8
+				pnl7.Enabled = True
+				pnl8.Enabled = True
+
+				'enable visual send learning checkbox
+				chkLearning.Enabled = True
+
+			ElseIf rb6CH.Checked = True Then
+				'visible receiving buttons
+				btnD4.Visible = True
+				btnD5.Visible = True
+				btnD6.Visible = False
+				btnD7.Visible = False
+
+				'visible sending buttons
+				chkD4.Visible = True
+				chkD5.Visible = True
+				chkD6.Visible = False
+				chkD7.Visible = False
+
+				'disable address bits 7 and 8
+				pnl7.Enabled = False
+				pnl8.Enabled = False
+
+				'disable visual send learning checkbox
+				chkLearning.Enabled = False
+				chkLearning.Checked = False
+
+			ElseIf rb8CH.Checked = True Then
+				'visible receiving buttons
+				btnD4.Visible = True
+				btnD5.Visible = True
+				btnD6.Visible = True
+				btnD7.Visible = True
+
+				'visible sending buttons
+				chkD4.Visible = True
+				chkD5.Visible = True
+				chkD6.Visible = True
+				chkD7.Visible = True
+
+				'enable address bits 7 and 8
+				pnl7.Enabled = True
+				pnl8.Enabled = True
+
+				'disable visual send learning checkbox
+				chkLearning.Enabled = False
+				chkLearning.Checked = False
+			End If
+
+			ThreeStateButtons()
+			chk8CHinv.Enabled = rb8CH.Checked
+
 			DecodeData()
+			GetVisualValue()
 		End If
 
-		GetVisualValue()
 	End Sub
 
-	Private Sub chk8CHinv_CheckedChanged(sender As Object, e As EventArgs) Handles chk8CHinv.CheckedChanged
+	Private Sub chk8CHinv_Click(sender As Object, e As EventArgs) Handles chk8CHinv.Click
 		DecodeData()
 		GetVisualValue()
 	End Sub
@@ -652,12 +630,7 @@ Public Class frmMain
 		txtHexSend.Text = txtHexSend.Text.Replace(" ", "")  'remove spaces
 
 		Dim AddZeros As Byte = 6 - txtHexSend.Text.Length
-		'Dim x As Byte = 0
 
-		'For x = 0 To AddZeros - 1 Step 1
-		'    txtHexSend.Text = txtHexSend.Text.Insert(0, "0")
-		'    'txtHexSend.Text = "0" & txtHexSend.Text
-		'Next x
 		Select Case AddZeros
 			Case 1
 				txtHexSend.Text = txtHexSend.Text.Insert(0, "0")
@@ -687,7 +660,6 @@ Public Class frmMain
 	Private Sub btnHexClear_Click(sender As Object, e As EventArgs) Handles btnHexClear.Click
 		txtHexSend.Text = ""
 		txtHexSend.Focus()
-
 	End Sub
 
 	Private Sub btnHexSend_Click(sender As Object, e As EventArgs) Handles btnHexSend.Click
@@ -761,7 +733,6 @@ Public Class frmMain
 	End Sub
 
 	Private Sub GetVisualValue()
-		'Dim Data(3) As Byte
 		Dim tmp As Byte
 
 		VisualDataTx(0) = 0
