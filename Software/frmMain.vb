@@ -200,65 +200,69 @@ Public Class frmMain
 
 
 		If Learning = False Then '--- decode fixed code button ---
-			'show visual representation of 4ch buttons
-			If rb4CH.Checked = True Then
-				lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(8, "0"c) & " (0x " & Hex(Buttons).PadLeft(2, "0"c) & ")"
+			'show visual representation of 4 and 6ch buttons
+			If rb4CH.Checked = True Or rb6CH.Checked = True Then
 
+				'high byte
 				For Index As Byte = 0 To 6 Step 2
 					State = (Buttons >> Index) And 3
 
-					If State = 3 Then
-						Select Case Index
-							Case 0
+					Select Case Index
+						Case 0
+							If State = &B10 Then
+								btnD3.BackColor = Color.Gray
+							ElseIf State = &B11 Then
 								btnD3.BackColor = Color.Green
-							Case 2
+							End If
+						Case 2
+							If State = &B10 Then
+								btnD2.BackColor = Color.Gray
+							ElseIf State = &B11 Then
 								btnD2.BackColor = Color.Green
-							Case 4
+							End If
+						Case 4
+							If State = &B10 Then
+								btnD1.BackColor = Color.Gray
+							ElseIf State = &B11 Then
 								btnD1.BackColor = Color.Green
-							Case 6
+							End If
+						Case 6
+							If State = &B10 Then
+								btnD0.BackColor = Color.Gray
+							ElseIf State = &B11 Then
 								btnD0.BackColor = Color.Green
-						End Select
-					End If
+							End If
+					End Select
 				Next
-			End If
 
-			'show visual representation of 6ch buttons
-			If rb6CH.Checked = True Then
-				lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(8, "0"c) & " " & Convert.ToString(ButtonsLo, 2).PadLeft(4, "0"c) & " (0x " & Hex(Buttons).PadLeft(2, "0"c) & " " & Hex(ButtonsLo).PadLeft(1, "0"c) & ")"
+				If rb4CH.Checked = True Then
+					lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(8, "0"c) & " (0x " & Hex(Buttons).PadLeft(2, "0"c) & ")"
+				Else
+					lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(8, "0"c) & " " & Convert.ToString(ButtonsLo, 2).PadLeft(4, "0"c) & " (0x " & Hex(Buttons).PadLeft(2, "0"c) & " " & Hex(ButtonsLo).PadLeft(1, "0"c) & ")"
 
-				For Index As Byte = 0 To 6 Step 2
-					State = (Buttons >> Index) And 3
+					'4 MSb of mid byte
+					For Index As Byte = 0 To 2 Step 2
+						State = (ButtonsLo >> Index) And 3
 
-					If State = 3 Then
 						Select Case Index
 							Case 0
-								btnD3.BackColor = Color.Green
+								If State = &B10 Then
+									btnD5.BackColor = Color.Gray
+								ElseIf State = &B11 Then
+									btnD5.BackColor = Color.Green
+								End If
 							Case 2
-								btnD2.BackColor = Color.Green
-							Case 4
-								btnD1.BackColor = Color.Green
-							Case 6
-								btnD0.BackColor = Color.Green
+								If State = &B10 Then
+									btnD4.BackColor = Color.Gray
+								ElseIf State = &B11 Then
+									btnD4.BackColor = Color.Green
+								End If
 						End Select
-					End If
-				Next
+					Next
+				End If
 
-				For Index As Byte = 0 To 2 Step 2
-					State = (ButtonsLo >> Index) And 3
-
-					If State = 3 Then
-						Select Case Index
-							Case 0
-								btnD5.BackColor = Color.Green
-							Case 2
-								btnD4.BackColor = Color.Green
-						End Select
-					End If
-				Next
-			End If
-
-			'show visual representation of 8ch buttons
-			If rb8CH.Checked = True Then
+				'show visual representation of 8ch buttons
+			Else
 				Dim Val8Ch = 0
 
 				lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(8, "0"c) & " (0x " & Hex(Buttons).PadLeft(2, "0"c) & ")"
@@ -314,6 +318,7 @@ Public Class frmMain
 						btnD7.BackColor = Color.Green
 				End Select
 			End If
+
 		Else '--- decode learning code buttons ---
 			lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(4, "0"c) & " (0x " & Hex(Buttons) & ")"
 
@@ -541,22 +546,26 @@ Public Class frmMain
 	Private Sub rbChannels_CheckedChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles rb4CH.CheckedChanged, rb6CH.CheckedChanged, rb8CH.CheckedChanged
 		If rb4CH.Checked = True Then
 			'change color of receiving buttons
-			btnD4.BackColor = Color.FromKnownColor(KnownColor.Control)
-			btnD5.BackColor = Color.FromKnownColor(KnownColor.Control)
-			btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
-			btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
+			'btnD4.BackColor = Color.FromKnownColor(KnownColor.Control)
+			'btnD5.BackColor = Color.FromKnownColor(KnownColor.Control)
+			'btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
+			'btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
+			btnD4.Visible = False
+			btnD5.Visible = False
+			btnD6.Visible = False
+			btnD7.Visible = False
 
 			'uncheck sending buttons D4, D5, D6 and D7
-			chkD4.Checked = False
-			chkD5.Checked = False
-			chkD6.Checked = False
-			chkD7.Checked = False
+			'chkD4.Checked = False
+			'chkD5.Checked = False
+			'chkD6.Checked = False
+			'chkD7.Checked = False
 
 			'disable corresponding sending buttons
-			chkD4.Enabled = False
-			chkD5.Enabled = False
-			chkD6.Enabled = False
-			chkD7.Enabled = False
+			chkD4.Visible = False
+			chkD5.Visible = False
+			chkD6.Visible = False
+			chkD7.Visible = False
 
 			'enable address bits 7 and 8
 			pnl7.Enabled = True
@@ -566,21 +575,17 @@ Public Class frmMain
 			chkLearning.Enabled = True
 
 		ElseIf rb6CH.Checked = True Then
-			'change color of receiving buttons
-			btnD4.BackColor = Color.White
-			btnD5.BackColor = Color.White
-			btnD6.BackColor = Color.FromKnownColor(KnownColor.Control)
-			btnD7.BackColor = Color.FromKnownColor(KnownColor.Control)
+			'visible receiving buttons
+			btnD4.Visible = True
+			btnD5.Visible = True
+			btnD6.Visible = False
+			btnD7.Visible = False
 
-			'uncheck sending buttons D6 and D7
-			chkD6.Checked = False
-			chkD7.Checked = False
-
-			'enable corresponding sending buttons
-			chkD4.Enabled = True
-			chkD5.Enabled = True
-			chkD6.Enabled = False
-			chkD7.Enabled = False
+			'visible sending buttons
+			chkD4.Visible = True
+			chkD5.Visible = True
+			chkD6.Visible = False
+			chkD7.Visible = False
 
 			'disable address bits 7 and 8
 			pnl7.Enabled = False
@@ -591,17 +596,17 @@ Public Class frmMain
 			chkLearning.Checked = False
 
 		ElseIf rb8CH.Checked = True Then
-			'change color of receiving buttons
-			btnD4.BackColor = Color.White
-			btnD5.BackColor = Color.White
-			btnD6.BackColor = Color.White
-			btnD7.BackColor = Color.White
+			'visible receiving buttons
+			btnD4.Visible = True
+			btnD5.Visible = True
+			btnD6.Visible = True
+			btnD7.Visible = True
 
-			'enable corresponding sending buttons
-			chkD4.Enabled = True
-			chkD5.Enabled = True
-			chkD6.Enabled = True
-			chkD7.Enabled = True
+			'visible sending buttons
+			chkD4.Visible = True
+			chkD5.Visible = True
+			chkD6.Visible = True
+			chkD7.Visible = True
 
 			'enable address bits 7 and 8
 			pnl7.Enabled = True
@@ -611,6 +616,8 @@ Public Class frmMain
 			chkLearning.Enabled = False
 			chkLearning.Checked = False
 		End If
+
+		ThreeStateButtons()
 
 		chk8CHinv.Enabled = rb8CH.Checked
 
@@ -685,8 +692,6 @@ Public Class frmMain
 
 	Private Sub btnHexSend_Click(sender As Object, e As EventArgs) Handles btnHexSend.Click
 		Dim s As String = txtHexSend.Text
-		Dim Sent As String
-		Dim PulsLen As Byte
 
 		'remove any spaces from, e.g. "A0 20 34 34"
 		s = s.Replace(" "c, "")
@@ -698,41 +703,13 @@ Public Class frmMain
 
 		'calculate the length of the byte array and dim an array to that
 		Dim nBytes = s.Length \ 2
-		Dim txBuff(TX_BUFF_SIZE) As Byte
-
-		txBuff(0) = HEADER1         'place header on the first...
-		txBuff(1) = HEADER2         '...two possitions
 
 		'pick out every two bytes and convert them from hex representation
 		For i = 0 To nBytes - 1
-			txBuff(i + 2) = Convert.ToByte(s.Substring(i * 2, 2), 16)
+			HexDataTx(i) = Convert.ToByte(s.Substring(i * 2, 2), 16)
 		Next
 
-		'choose PulseLenght according to user selection
-		If rd16mS.Checked = True Then
-			PulsLen = 16
-		ElseIf rd32mS.Checked = True Then
-			PulsLen = 32
-		ElseIf rd48mS.Checked = True Then
-			PulsLen = 48
-		ElseIf rd64mS.Checked = True Then
-			PulsLen = 64
-		End If
-
-		txBuff(5) = PulsLen             'store the pulse length
-		txBuff(6) = txtNumPulses.Value  'store the number of pulses
-
-		Com.Write(txBuff, 0, TX_BUFF_SIZE)  'send trough COM
-
-		'------ print on textbox -----------
-		Sent = "Sent: "
-
-		For x As Integer = 0 To (TX_BUFF_SIZE - 1) Step 1
-			Sent = Sent & "0x" & Hex(txBuff(x)).PadLeft(2, "0"c) & " "
-		Next
-
-		txtComm.Text = Sent & vbCrLf & vbCrLf & txtComm.Text
-		'-----------------------------------
+		TxSend(HexDataTx)
 	End Sub
 
 	Private Sub chkLearning_CheckedChanged(sender As Object, e As EventArgs) Handles chkLearning.CheckedChanged
@@ -778,12 +755,18 @@ Public Class frmMain
 			End If
 		End If
 
-		GetVisualValue()
+		ThreeStateButtons() 'enable or disable tristate
+
+		GetVisualValue()    'show hex value
 	End Sub
 
 	Private Sub GetVisualValue()
-		Dim Data(3) As Byte
+		'Dim Data(3) As Byte
 		Dim tmp As Byte
+
+		VisualDataTx(0) = 0
+		VisualDataTx(1) = 0
+		VisualDataTx(2) = 0
 
 		'A0
 		If rbA1L.Checked = True Then        'low
@@ -796,7 +779,7 @@ Public Class frmMain
 			tmp = &B11
 		End If
 
-		Data(0) = tmp
+		VisualDataTx(0) = tmp
 
 		'A1
 		If rbA2L.Checked = True Then        'low
@@ -809,7 +792,7 @@ Public Class frmMain
 			tmp = &B11
 		End If
 
-		Data(0) = (tmp << 2) Or Data(0)
+		VisualDataTx(0) = (tmp << 2) Or VisualDataTx(0)
 
 		'A2
 		If rbA3L.Checked = True Then        'low
@@ -822,7 +805,7 @@ Public Class frmMain
 			tmp = &B11
 		End If
 
-		Data(0) = (tmp << 4) Or Data(0)
+		VisualDataTx(0) = (tmp << 4) Or VisualDataTx(0)
 
 		'A3
 		If rbA4L.Checked = True Then        'low
@@ -835,7 +818,7 @@ Public Class frmMain
 			tmp = &B11
 		End If
 
-		Data(0) = (tmp << 6) Or Data(0)
+		VisualDataTx(0) = (tmp << 6) Or VisualDataTx(0)
 
 		'A4
 		If rbA5L.Checked = True Then        'low
@@ -848,7 +831,7 @@ Public Class frmMain
 			tmp = &B11
 		End If
 
-		Data(1) = tmp Or Data(1)
+		VisualDataTx(1) = tmp Or VisualDataTx(1)
 
 		'A5
 		If rbA6L.Checked = True Then        'low
@@ -861,7 +844,7 @@ Public Class frmMain
 			tmp = &B11
 		End If
 
-		Data(1) = (tmp << 2) Or Data(1)
+		VisualDataTx(1) = (tmp << 2) Or VisualDataTx(1)
 
 		'for 6ch we dont need A6 and A7
 		If rb6CH.Checked = False Then
@@ -876,7 +859,7 @@ Public Class frmMain
 				tmp = &B11
 			End If
 
-			Data(1) = (tmp << 4) Or Data(1)
+			VisualDataTx(1) = (tmp << 4) Or VisualDataTx(1)
 
 			'A7
 			If rbA8L.Checked = True Then        'low
@@ -889,13 +872,28 @@ Public Class frmMain
 				tmp = &B11
 			End If
 
-			Data(1) = (tmp << 6) Or Data(1)
+			VisualDataTx(1) = (tmp << 6) Or VisualDataTx(1)
 
 		Else    'for 6ch we use D4 and D5
-			tmp = IIf(chkD4.Checked = True, &B11000000, 0)      'D4
-			tmp = tmp + IIf(chkD5.Checked = True, &B110000, 0)  'D5
+			'D4
+			If chkD4.CheckState = CheckState.Checked Then
+				tmp = &B11000000
+			ElseIf chkD4.CheckState = CheckState.Indeterminate Then
+				tmp = &B10000000
+			ElseIf chkD4.CheckState = CheckState.Unchecked Then
+				tmp = &B0
+			End If
 
-			Data(1) = tmp Or Data(1)
+			'D5
+			If chkD5.CheckState = CheckState.Checked Then
+				tmp = tmp + &B110000
+			ElseIf chkD5.CheckState = CheckState.Indeterminate Then
+				tmp = tmp + &B100000
+			ElseIf chkD5.CheckState = CheckState.Unchecked Then
+				tmp = tmp + &B0
+			End If
+
+			VisualDataTx(1) = tmp Or VisualDataTx(1)
 		End If
 
 		'learning remote has A8 and A9 address
@@ -911,7 +909,7 @@ Public Class frmMain
 				tmp = &B11
 			End If
 
-			Data(2) = tmp Or Data(2)
+			VisualDataTx(2) = tmp Or VisualDataTx(2)
 
 			'A9
 			If rbA10L.Checked = True Then       'low
@@ -924,7 +922,7 @@ Public Class frmMain
 				tmp = &B11
 			End If
 
-			Data(2) = (tmp << 2) Or Data(2)
+			VisualDataTx(2) = (tmp << 2) Or VisualDataTx(2)
 
 			'buttons
 			tmp = IIf(chkD0.Checked = True, 1, 0)       'D0
@@ -932,14 +930,45 @@ Public Class frmMain
 			tmp = tmp + IIf(chkD2.Checked = True, 4, 0) 'D2
 			tmp = tmp + IIf(chkD3.Checked = True, 8, 0) 'D3
 
-			Data(2) = (tmp << 4) Or Data(2)
+			VisualDataTx(2) = (tmp << 4) Or VisualDataTx(2)
 		Else
-			'4ch and 6ch buttons
+			'4ch and 6ch buttons (not learning)
 			If rb8CH.Checked = False Then
-				tmp = IIf(chkD0.Checked = True, &B11000000, 0)      'D0
-				tmp = tmp + IIf(chkD1.Checked = True, &B110000, 0)  'D1
-				tmp = tmp + IIf(chkD2.Checked = True, &B1100, 0)    'D2
-				tmp = tmp + IIf(chkD3.Checked = True, &B11, 0)      'D3
+				'D0
+				If chkD0.CheckState = CheckState.Checked Then
+					tmp = &B11000000
+				ElseIf chkD0.CheckState = CheckState.Indeterminate Then
+					tmp = &B10000000
+				ElseIf chkD0.CheckState = CheckState.Unchecked Then
+					tmp = &B0
+				End If
+
+				'D1
+				If chkD1.CheckState = CheckState.Checked Then
+					tmp = tmp + &B110000
+				ElseIf chkD1.CheckState = CheckState.Indeterminate Then
+					tmp = tmp + &B100000
+				ElseIf chkD1.CheckState = CheckState.Unchecked Then
+					tmp = tmp + &B0
+				End If
+
+				'D2
+				If chkD2.CheckState = CheckState.Checked Then
+					tmp = tmp + &B1100
+				ElseIf chkD2.CheckState = CheckState.Indeterminate Then
+					tmp = tmp + &B1000
+				ElseIf chkD2.CheckState = CheckState.Unchecked Then
+					tmp = tmp + &B0
+				End If
+
+				'D3
+				If chkD3.CheckState = CheckState.Checked Then
+					tmp = tmp + &B11
+				ElseIf chkD3.CheckState = CheckState.Indeterminate Then
+					tmp = tmp + &B10
+				ElseIf chkD3.CheckState = CheckState.Unchecked Then
+					tmp = tmp + &B0
+				End If
 
 			Else
 				'non inverted 8ch
@@ -965,15 +994,15 @@ Public Class frmMain
 
 			End If
 
-			Data(2) = tmp
+			VisualDataTx(2) = tmp
 		End If
 
-		lbHexVisualSend.Text = "0x " & Hex(Data(2)).PadLeft(2, "0") & " " & Hex(Data(1)).PadLeft(2, "0") & " " & Hex(Data(0)).PadLeft(2, "0")
+		lbHexVisualSend.Text = "0x " & Hex(VisualDataTx(2)).PadLeft(2, "0") & " " & Hex(VisualDataTx(1)).PadLeft(2, "0") & " " & Hex(VisualDataTx(0)).PadLeft(2, "0")
 
 	End Sub
 
 	Private Sub btnVisualSend_Click(sender As Object, e As EventArgs) Handles btnVisualSend.Click
-		GetVisualValue()
+		TxSend(VisualDataTx)
 	End Sub
 
 	Private Sub chkButtons_Click(sender As Object, e As EventArgs) Handles chkD0.Click, chkD1.Click, chkD2.Click, chkD3.Click, chkD4.Click, chkD5.Click, chkD6.Click, chkD7.Click
@@ -994,6 +1023,12 @@ Public Class frmMain
 			sender.checked = state  'restore state
 		End If
 
+		If sender.CheckState = CheckState.Checked Then
+			sender.FlatAppearance.CheckedBackColor = Color.Green
+		ElseIf sender.Checkstate = CheckState.Indeterminate Then
+			sender.FlatAppearance.CheckedBackColor = Color.Gray
+		End If
+
 		GetVisualValue()    'show hex value
 	End Sub
 
@@ -1004,6 +1039,35 @@ Public Class frmMain
 
 
 		GetVisualValue()    'show hex value
+	End Sub
+
+	Private Sub ThreeStateButtons()
+		'enable or disable tristate
+		If rb8CH.Checked = False And chkLearning.Checked = False Then
+			chkD0.ThreeState = True
+			chkD1.ThreeState = True
+			chkD2.ThreeState = True
+			chkD3.ThreeState = True
+			chkD4.ThreeState = True
+			chkD5.ThreeState = True
+
+		Else
+			chkD0.ThreeState = False
+			chkD1.ThreeState = False
+			chkD2.ThreeState = False
+			chkD3.ThreeState = False
+			chkD4.ThreeState = False
+			chkD5.ThreeState = False
+
+			chkD0.CheckState = IIf(chkD0.CheckState = CheckState.Indeterminate, CheckState.Unchecked, chkD0.CheckState)
+			chkD1.CheckState = IIf(chkD1.CheckState = CheckState.Indeterminate, CheckState.Unchecked, chkD1.CheckState)
+			chkD2.CheckState = IIf(chkD2.CheckState = CheckState.Indeterminate, CheckState.Unchecked, chkD2.CheckState)
+			chkD3.CheckState = IIf(chkD3.CheckState = CheckState.Indeterminate, CheckState.Unchecked, chkD3.CheckState)
+			chkD4.CheckState = IIf(chkD4.CheckState = CheckState.Indeterminate, CheckState.Unchecked, chkD4.CheckState)
+			chkD5.CheckState = IIf(chkD5.CheckState = CheckState.Indeterminate, CheckState.Unchecked, chkD5.CheckState)
+
+		End If
+
 	End Sub
 End Class
 

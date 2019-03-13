@@ -1057,6 +1057,7 @@ Partial Class frmMain
 		'
 		Me.chkD7.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD7.AutoSize = True
+		Me.chkD7.BackColor = System.Drawing.Color.White
 		Me.chkD7.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD7.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD7.Location = New System.Drawing.Point(130, 223)
@@ -1064,7 +1065,7 @@ Partial Class frmMain
 		Me.chkD7.Size = New System.Drawing.Size(31, 23)
 		Me.chkD7.TabIndex = 62
 		Me.chkD7.Text = "D7"
-		Me.chkD7.UseVisualStyleBackColor = True
+		Me.chkD7.UseVisualStyleBackColor = False
 		'
 		'pnl8
 		'
@@ -1131,6 +1132,7 @@ Partial Class frmMain
 		'
 		Me.chkD6.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD6.AutoSize = True
+		Me.chkD6.BackColor = System.Drawing.Color.White
 		Me.chkD6.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD6.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD6.Location = New System.Drawing.Point(93, 223)
@@ -1138,7 +1140,7 @@ Partial Class frmMain
 		Me.chkD6.Size = New System.Drawing.Size(31, 23)
 		Me.chkD6.TabIndex = 61
 		Me.chkD6.Text = "D6"
-		Me.chkD6.UseVisualStyleBackColor = True
+		Me.chkD6.UseVisualStyleBackColor = False
 		'
 		'pnl7
 		'
@@ -1205,6 +1207,7 @@ Partial Class frmMain
 		'
 		Me.chkD5.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD5.AutoSize = True
+		Me.chkD5.BackColor = System.Drawing.Color.White
 		Me.chkD5.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD5.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD5.Location = New System.Drawing.Point(56, 223)
@@ -1212,7 +1215,7 @@ Partial Class frmMain
 		Me.chkD5.Size = New System.Drawing.Size(31, 23)
 		Me.chkD5.TabIndex = 60
 		Me.chkD5.Text = "D5"
-		Me.chkD5.UseVisualStyleBackColor = True
+		Me.chkD5.UseVisualStyleBackColor = False
 		'
 		'pnl6
 		'
@@ -1279,6 +1282,7 @@ Partial Class frmMain
 		'
 		Me.chkD4.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD4.AutoSize = True
+		Me.chkD4.BackColor = System.Drawing.Color.White
 		Me.chkD4.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD4.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD4.Location = New System.Drawing.Point(19, 223)
@@ -1286,7 +1290,7 @@ Partial Class frmMain
 		Me.chkD4.Size = New System.Drawing.Size(31, 23)
 		Me.chkD4.TabIndex = 59
 		Me.chkD4.Text = "D4"
-		Me.chkD4.UseVisualStyleBackColor = True
+		Me.chkD4.UseVisualStyleBackColor = False
 		'
 		'pnl5
 		'
@@ -1353,6 +1357,7 @@ Partial Class frmMain
 		'
 		Me.chkD3.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD3.AutoSize = True
+		Me.chkD3.BackColor = System.Drawing.Color.White
 		Me.chkD3.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD3.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD3.Location = New System.Drawing.Point(130, 194)
@@ -1360,7 +1365,7 @@ Partial Class frmMain
 		Me.chkD3.Size = New System.Drawing.Size(31, 23)
 		Me.chkD3.TabIndex = 58
 		Me.chkD3.Text = "D3"
-		Me.chkD3.UseVisualStyleBackColor = True
+		Me.chkD3.UseVisualStyleBackColor = False
 		'
 		'pnl4
 		'
@@ -1427,6 +1432,7 @@ Partial Class frmMain
 		'
 		Me.chkD2.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD2.AutoSize = True
+		Me.chkD2.BackColor = System.Drawing.Color.White
 		Me.chkD2.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD2.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD2.Location = New System.Drawing.Point(93, 194)
@@ -1434,7 +1440,7 @@ Partial Class frmMain
 		Me.chkD2.Size = New System.Drawing.Size(31, 23)
 		Me.chkD2.TabIndex = 57
 		Me.chkD2.Text = "D2"
-		Me.chkD2.UseVisualStyleBackColor = True
+		Me.chkD2.UseVisualStyleBackColor = False
 		'
 		'pnl3
 		'
@@ -1501,6 +1507,7 @@ Partial Class frmMain
 		'
 		Me.chkD1.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD1.AutoSize = True
+		Me.chkD1.BackColor = System.Drawing.Color.White
 		Me.chkD1.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD1.Location = New System.Drawing.Point(56, 194)
@@ -1508,7 +1515,7 @@ Partial Class frmMain
 		Me.chkD1.Size = New System.Drawing.Size(31, 23)
 		Me.chkD1.TabIndex = 56
 		Me.chkD1.Text = "D1"
-		Me.chkD1.UseVisualStyleBackColor = True
+		Me.chkD1.UseVisualStyleBackColor = False
 		'
 		'pnl2
 		'
@@ -1575,6 +1582,7 @@ Partial Class frmMain
 		'
 		Me.chkD0.Appearance = System.Windows.Forms.Appearance.Button
 		Me.chkD0.AutoSize = True
+		Me.chkD0.BackColor = System.Drawing.Color.White
 		Me.chkD0.FlatAppearance.CheckedBackColor = System.Drawing.Color.FromArgb(CType(CType(0, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(0, Byte), Integer))
 		Me.chkD0.FlatStyle = System.Windows.Forms.FlatStyle.Flat
 		Me.chkD0.Location = New System.Drawing.Point(19, 194)
@@ -1582,7 +1590,8 @@ Partial Class frmMain
 		Me.chkD0.Size = New System.Drawing.Size(31, 23)
 		Me.chkD0.TabIndex = 55
 		Me.chkD0.Text = "D0"
-		Me.chkD0.UseVisualStyleBackColor = True
+		Me.chkD0.ThreeState = True
+		Me.chkD0.UseVisualStyleBackColor = False
 		'
 		'pnl1
 		'
