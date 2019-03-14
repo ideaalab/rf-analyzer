@@ -173,6 +173,7 @@ Partial Class frmMain
 		Me.rd16mS = New System.Windows.Forms.RadioButton()
 		Me.rd48mS = New System.Windows.Forms.RadioButton()
 		Me.rd64mS = New System.Windows.Forms.RadioButton()
+		Me.lbCode2 = New System.Windows.Forms.Label()
 		Me.grpButtons.SuspendLayout()
 		Me.GroupBox2.SuspendLayout()
 		Me.grpCommunications.SuspendLayout()
@@ -501,6 +502,7 @@ Partial Class frmMain
 		'
 		'grpData
 		'
+		Me.grpData.Controls.Add(Me.lbCode2)
 		Me.grpData.Controls.Add(Me.lbOrder)
 		Me.grpData.Controls.Add(Me.lbPattern)
 		Me.grpData.Controls.Add(Me.Label26)
@@ -551,12 +553,12 @@ Partial Class frmMain
 		'lbCode
 		'
 		Me.lbCode.AutoSize = True
-		Me.lbCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.lbCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
 		Me.lbCode.Location = New System.Drawing.Point(76, 105)
 		Me.lbCode.Name = "lbCode"
-		Me.lbCode.Size = New System.Drawing.Size(249, 17)
+		Me.lbCode.Size = New System.Drawing.Size(46, 17)
 		Me.lbCode.TabIndex = 48
-		Me.lbCode.Text = "Fixed (8 bits buttons / 16 bits address)"
+		Me.lbCode.Text = "Fixed"
 		'
 		'Label23
 		'
@@ -1825,6 +1827,16 @@ Partial Class frmMain
 		Me.rd64mS.Text = "64mS"
 		Me.rd64mS.UseVisualStyleBackColor = True
 		'
+		'lbCode2
+		'
+		Me.lbCode2.AutoSize = True
+		Me.lbCode2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.lbCode2.Location = New System.Drawing.Point(122, 105)
+		Me.lbCode2.Name = "lbCode2"
+		Me.lbCode2.Size = New System.Drawing.Size(212, 17)
+		Me.lbCode2.TabIndex = 52
+		Me.lbCode2.Text = "(8 bits buttons / 16 bits address)"
+		'
 		'frmMain
 		'
 		Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -2038,4 +2050,5 @@ Partial Class frmMain
 	Friend WithEvents rbA9H As RadioButton
 	Friend WithEvents lbAddr10 As Label
 	Friend WithEvents lbAddr9 As Label
+	Friend WithEvents lbCode2 As Label
 End Class

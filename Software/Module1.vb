@@ -4,6 +4,11 @@ Module Module1
 	Public Const HEADER1 As Byte = &HFF     'header of TX and RX
 	Public Const HEADER2 As Byte = &H55
 
+	Public Const HIGH As Byte = &B11
+	Public Const FIXED_FLOAT As Byte = &B10
+	Public Const LEARNING_FLOAT As Byte = &B1
+	Public Const LOW As Byte = &B0
+
 	Public Const RX_BUFF_SIZE As Byte = 13  'RX buffer size
 	Public Const TX_BUFF_SIZE As Byte = 7   'TX buffer size
 

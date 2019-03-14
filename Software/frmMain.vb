@@ -140,43 +140,66 @@ Public Class frmMain
 	End Sub
 
 	Private Sub DecodeData()
+		Dim State As Integer
+
+		'show reecived data in bit and hex format
 		lbRcvDat.Text = "0b " & Convert.ToString(RxBuff(2), 2).PadLeft(8, "0"c) & " " & Convert.ToString(RxBuff(3), 2).PadLeft(8, "0"c) & " " & Convert.ToString(RxBuff(4), 2).PadLeft(8, "0"c) & " (0x " & Hex(RxBuff(2)).PadLeft(2, "0"c) & " " & Hex(RxBuff(3)).PadLeft(2, "0"c) & " " & Hex(RxBuff(4)).PadLeft(2, "0"c) & ")"
 
-		Buttons = RxBuff(2) >> 4    'only to check if its a learning remote
-		ButtonsLo = RxBuff(3) >> 4  'only for 6ch remotes
+		Learning = False
 
-		'check if its a learning o fixed code remote --> we should change this, a fixed remote can bypass this condition!
-		If (Buttons = 1) Or (Buttons = 2) Or (Buttons = 4) Or (Buttons = 8) Then
-			Learning = True
-			lbCode.Text = "Learning (4 bits buttons / 20 bits address)"
+		'check if any bit pair is &B01, as only learning code remotes use this pair
+		For ByteNum As Byte = 0 To 2 Step 1
+			For Index As Byte = 0 To 6 Step 2
+				State = (RxBuff(ByteNum + 2) >> Index) And 3
+
+				If State = LEARNING_FLOAT Then
+					Learning = True
+					Exit For
+				End If
+			Next
+
+			If Learning = True Then
+				Exit For
+			End If
+		Next
+
+		If Learning = True Then
+			Buttons = RxBuff(2) >> 4
+
 			lbOrder.Text = "     | Btn |              Address              |"
 			lbPattern.Text = "D3 ~ D0 / A19 ~ A0 <- LSB sent first"
-
+			lbCode.Text = "Learning"
+			lbCode2.Text = "(4 bits buttons / 20 bits address)"
 		Else
-			Learning = False
+			Buttons = RxBuff(2)
+
+			lbCode.Text = "Fixed"
 
 			If rb4CH.Checked = True Then
-				lbPattern.Text = "D0 ~ D3 / A7 ~ A0 <- LSB sent first"
-				lbCode.Text = "Fixed (8 bits buttons / 16 bits address)"
 				lbOrder.Text = "     |     Btn     |          Address          |"
+				lbPattern.Text = "D0 ~ D3 / A7 ~ A0 <- LSB sent first"
+				lbCode2.Text = "(8 bits buttons / 16 bits address)"
 			End If
 
 			If rb6CH.Checked = True Then
-				lbPattern.Text = "D0 ~ D5 / A5 ~ A0 <- LSB sent first"
-				lbCode.Text = "Fixed (12 bits buttons / 12 bits address)"
 				lbOrder.Text = "     |         Btn          |     Address      |"
+				lbPattern.Text = "D0 ~ D5 / A5 ~ A0 <- LSB sent first"
+				lbCode2.Text = "(12 bits buttons / 12 bits address)"
+
+				ButtonsLo = RxBuff(3) >> 4
 			End If
 
 			If rb8CH.Checked = True Then
-				lbPattern.Text = "Data / A7 ~ A0 <- LSB sent first"
-				lbCode.Text = "Fixed (8 bits buttons / 16 bits address)"
 				lbOrder.Text = "     |     Btn     |          Address          |"
+				lbPattern.Text = "Data / A7 ~ A0 <- LSB sent first"
+				lbCode2.Text = "(8 bits buttons / 16 bits address)"
 			End If
-			Buttons = RxBuff(2)
+
 		End If
 
+		lbCode2.Left = lbCode.Left + lbCode.Width
+
 		'BUTTON DECODING -------------------------
-		Dim State As Integer
 
 		'reset values
 		btnD7.BackColor = Color.White
@@ -199,27 +222,27 @@ Public Class frmMain
 
 					Select Case Index
 						Case 0
-							If State = &B10 Then        'float
+							If State = FIXED_FLOAT Then        'float
 								btnD3.BackColor = Color.Gray
-							ElseIf State = &B11 Then    'high
+							ElseIf State = HIGH Then    'high
 								btnD3.BackColor = Color.Green
 							End If
 						Case 2
-							If State = &B10 Then        'float
+							If State = FIXED_FLOAT Then        'float
 								btnD2.BackColor = Color.Gray
-							ElseIf State = &B11 Then    'high
+							ElseIf State = HIGH Then    'high
 								btnD2.BackColor = Color.Green
 							End If
 						Case 4
-							If State = &B10 Then        'float
+							If State = FIXED_FLOAT Then        'float
 								btnD1.BackColor = Color.Gray
-							ElseIf State = &B11 Then    'high
+							ElseIf State = HIGH Then    'high
 								btnD1.BackColor = Color.Green
 							End If
 						Case 6
-							If State = &B10 Then        'float
+							If State = FIXED_FLOAT Then        'float
 								btnD0.BackColor = Color.Gray
-							ElseIf State = &B11 Then    'high
+							ElseIf State = HIGH Then    'high
 								btnD0.BackColor = Color.Green
 							End If
 					End Select
@@ -236,15 +259,15 @@ Public Class frmMain
 
 						Select Case Index
 							Case 0
-								If State = &B10 Then        'float
+								If State = FIXED_FLOAT Then        'float
 									btnD5.BackColor = Color.Gray
-								ElseIf State = &B11 Then    'high
+								ElseIf State = HIGH Then    'high
 									btnD5.BackColor = Color.Green
 								End If
 							Case 2
-								If State = &B10 Then        'float
+								If State = FIXED_FLOAT Then        'float
 									btnD4.BackColor = Color.Gray
-								ElseIf State = &B11 Then    'high
+								ElseIf State = HIGH Then    'high
 									btnD4.BackColor = Color.Green
 								End If
 						End Select
@@ -259,7 +282,7 @@ Public Class frmMain
 				For Index As Byte = 0 To 6 Step 2
 					State = (Buttons >> Index) And 3
 
-					If State = &B11 Then
+					If State = HIGH Then
 						If chk8CHinv.Checked = False Then
 
 							Select Case Index
@@ -741,78 +764,78 @@ Public Class frmMain
 
 		'A0
 		If rbA1L.Checked = True Then        'low
-			tmp = &B0
+			tmp = LOW
 		ElseIf rbA1Fl.Checked = True Then   'learning float
-			tmp = &B1
+			tmp = LEARNING_FLOAT
 		ElseIf rbA1F.Checked = True Then    'float
-			tmp = &B10
+			tmp = FIXED_FLOAT
 		ElseIf rbA1H.Checked = True Then    'high
-			tmp = &B11
+			tmp = HIGH
 		End If
 
 		VisualDataTx(0) = tmp
 
 		'A1
 		If rbA2L.Checked = True Then        'low
-			tmp = &B0
+			tmp = LOW
 		ElseIf rbA2Fl.Checked = True Then   'learning float
-			tmp = &B1
+			tmp = LEARNING_FLOAT
 		ElseIf rbA2F.Checked = True Then    'float
-			tmp = &B10
+			tmp = FIXED_FLOAT
 		ElseIf rbA2H.Checked = True Then    'high
-			tmp = &B11
+			tmp = HIGH
 		End If
 
 		VisualDataTx(0) = (tmp << 2) Or VisualDataTx(0)
 
 		'A2
 		If rbA3L.Checked = True Then        'low
-			tmp = &B0
+			tmp = LOW
 		ElseIf rbA3Fl.Checked = True Then   'learning float
-			tmp = &B1
+			tmp = LEARNING_FLOAT
 		ElseIf rbA3F.Checked = True Then    'float
-			tmp = &B10
+			tmp = FIXED_FLOAT
 		ElseIf rbA3H.Checked = True Then    'high
-			tmp = &B11
+			tmp = HIGH
 		End If
 
 		VisualDataTx(0) = (tmp << 4) Or VisualDataTx(0)
 
 		'A3
 		If rbA4L.Checked = True Then        'low
-			tmp = &B0
+			tmp = LOW
 		ElseIf rbA4Fl.Checked = True Then   'learning float
-			tmp = &B1
+			tmp = LEARNING_FLOAT
 		ElseIf rbA4F.Checked = True Then    'float
-			tmp = &B10
+			tmp = FIXED_FLOAT
 		ElseIf rbA4H.Checked = True Then    'high
-			tmp = &B11
+			tmp = HIGH
 		End If
 
 		VisualDataTx(0) = (tmp << 6) Or VisualDataTx(0)
 
 		'A4
 		If rbA5L.Checked = True Then        'low
-			tmp = &B0
+			tmp = LOW
 		ElseIf rbA5Fl.Checked = True Then   'learning float
-			tmp = &B1
+			tmp = LEARNING_FLOAT
 		ElseIf rbA5F.Checked = True Then    'float
-			tmp = &B10
+			tmp = FIXED_FLOAT
 		ElseIf rbA5H.Checked = True Then    'high
-			tmp = &B11
+			tmp = HIGH
 		End If
 
 		VisualDataTx(1) = tmp Or VisualDataTx(1)
 
 		'A5
 		If rbA6L.Checked = True Then        'low
-			tmp = &B0
+			tmp = LOW
 		ElseIf rbA6Fl.Checked = True Then   'learning float
-			tmp = &B1
+			tmp = LEARNING_FLOAT
 		ElseIf rbA6F.Checked = True Then    'float
-			tmp = &B10
+			tmp = FIXED_FLOAT
 		ElseIf rbA6H.Checked = True Then    'high
-			tmp = &B11
+			tmp = HIGH
 		End If
 
 		VisualDataTx(1) = (tmp << 2) Or VisualDataTx(1)
@@ -821,26 +844,26 @@ Public Class frmMain
 		If rb6CH.Checked = False Then
 			'A6
 			If rbA7L.Checked = True Then        'low
-				tmp = &B0
+				tmp = LOW
 			ElseIf rbA7Fl.Checked = True Then   'learning float
-				tmp = &B1
+				tmp = LEARNING_FLOAT
 			ElseIf rbA7F.Checked = True Then    'float
-				tmp = &B10
+				tmp = FIXED_FLOAT
 			ElseIf rbA7H.Checked = True Then    'high
-				tmp = &B11
+				tmp = HIGH
 			End If
 
 			VisualDataTx(1) = (tmp << 4) Or VisualDataTx(1)
 
 			'A7
 			If rbA8L.Checked = True Then        'low
-				tmp = &B0
+				tmp = LOW
 			ElseIf rbA8Fl.Checked = True Then   'learning float
-				tmp = &B1
+				tmp = LEARNING_FLOAT
 			ElseIf rbA8F.Checked = True Then    'float
-				tmp = &B10
+				tmp = FIXED_FLOAT
 			ElseIf rbA8H.Checked = True Then    'high
-				tmp = &B11
+				tmp = HIGH
 			End If
 
 			VisualDataTx(1) = (tmp << 6) Or VisualDataTx(1)
@@ -848,49 +871,51 @@ Public Class frmMain
 		Else    'for 6ch we use D4 and D5
 			'D4
 			If chkD4.CheckState = CheckState.Checked Then
-				tmp = &B11000000
+				tmp = HIGH
 			ElseIf chkD4.CheckState = CheckState.Indeterminate Then
-				tmp = &B10000000
+				tmp = FIXED_FLOAT
 			ElseIf chkD4.CheckState = CheckState.Unchecked Then
-				tmp = &B0
+				tmp = LOW
 			End If
+
+			VisualDataTx(1) = tmp << 6
 
 			'D5
 			If chkD5.CheckState = CheckState.Checked Then
-				tmp = tmp + &B110000
+				tmp = HIGH
 			ElseIf chkD5.CheckState = CheckState.Indeterminate Then
-				tmp = tmp + &B100000
+				tmp = FIXED_FLOAT
 			ElseIf chkD5.CheckState = CheckState.Unchecked Then
-				tmp = tmp + &B0
+				tmp = LOW
 			End If
 
-			VisualDataTx(1) = tmp Or VisualDataTx(1)
+			VisualDataTx(1) = (tmp << 4) Or VisualDataTx(1)
 		End If
 
 		'learning remote has A8 and A9 address
 		If chkLearning.Checked = True Then
 			'A8
 			If rbA9L.Checked = True Then        'low
-				tmp = &B0
+				tmp = LOW
 			ElseIf rbA9Fl.Checked = True Then   'learning float
-				tmp = &B1
+				tmp = LEARNING_FLOAT
 			ElseIf rbA9F.Checked = True Then    'float
-				tmp = &B10
+				tmp = FIXED_FLOAT
 			ElseIf rbA9H.Checked = True Then    'high
-				tmp = &B11
+				tmp = HIGH
 			End If
 
 			VisualDataTx(2) = tmp Or VisualDataTx(2)
 
 			'A9
 			If rbA10L.Checked = True Then       'low
-				tmp = &B0
-			ElseIf rbA10Fl.Checked = True Then       'learning float
-				tmp = &B1
+				tmp = LOW
+			ElseIf rbA10Fl.Checked = True Then   'learning float
+				tmp = LEARNING_FLOAT
 			ElseIf rbA10F.Checked = True Then   'float
-				tmp = &B10
+				tmp = FIXED_FLOAT
 			ElseIf rbA10H.Checked = True Then   'high
-				tmp = &B11
+				tmp = HIGH
 			End If
 
 			VisualDataTx(2) = (tmp << 2) Or VisualDataTx(2)
@@ -907,39 +932,47 @@ Public Class frmMain
 			If rb8CH.Checked = False Then
 				'D0
 				If chkD0.CheckState = CheckState.Checked Then
-					tmp = &B11000000
+					tmp = HIGH
 				ElseIf chkD0.CheckState = CheckState.Indeterminate Then
-					tmp = &B10000000
+					tmp = FIXED_FLOAT
 				ElseIf chkD0.CheckState = CheckState.Unchecked Then
-					tmp = &B0
+					tmp = LOW
 				End If
+
+				VisualDataTx(2) = tmp << 6
 
 				'D1
 				If chkD1.CheckState = CheckState.Checked Then
-					tmp = tmp + &B110000
+					tmp = HIGH
 				ElseIf chkD1.CheckState = CheckState.Indeterminate Then
-					tmp = tmp + &B100000
+					tmp = FIXED_FLOAT
 				ElseIf chkD1.CheckState = CheckState.Unchecked Then
-					tmp = tmp + &B0
+					tmp = LOW
 				End If
+
+				VisualDataTx(2) = (tmp << 4) Or VisualDataTx(2)
 
 				'D2
 				If chkD2.CheckState = CheckState.Checked Then
-					tmp = tmp + &B1100
+					tmp = HIGH
 				ElseIf chkD2.CheckState = CheckState.Indeterminate Then
-					tmp = tmp + &B1000
+					tmp = FIXED_FLOAT
 				ElseIf chkD2.CheckState = CheckState.Unchecked Then
-					tmp = tmp + &B0
+					tmp = LOW
 				End If
+
+				VisualDataTx(2) = (tmp << 2) Or VisualDataTx(2)
 
 				'D3
 				If chkD3.CheckState = CheckState.Checked Then
-					tmp = tmp + &B11
+					tmp = HIGH
 				ElseIf chkD3.CheckState = CheckState.Indeterminate Then
-					tmp = tmp + &B10
+					tmp = FIXED_FLOAT
 				ElseIf chkD3.CheckState = CheckState.Unchecked Then
-					tmp = tmp + &B0
+					tmp = LOW
 				End If
+
+				VisualDataTx(2) = tmp Or VisualDataTx(2)
 
 			Else
 				'non inverted 8ch
@@ -963,9 +996,8 @@ Public Class frmMain
 					tmp = IIf(chkD7.Checked = True, &B11000000, tmp)    'D7
 				End If
 
+				VisualDataTx(2) = tmp
 			End If
-
-			VisualDataTx(2) = tmp
 		End If
 
 		lbHexVisualSend.Text = "0x " & Hex(VisualDataTx(2)).PadLeft(2, "0") & " " & Hex(VisualDataTx(1)).PadLeft(2, "0") & " " & Hex(VisualDataTx(0)).PadLeft(2, "0")
