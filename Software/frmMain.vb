@@ -1,5 +1,7 @@
 ﻿'Imports System.Diagnostics
 
+Imports System.ComponentModel
+
 Public Class frmMain
 	Dim Learning As Boolean         'tells if the remote is fixed of learning code
 	Dim Buttons As Byte             'keeps the value of the buttons pressed
@@ -211,8 +213,8 @@ Public Class frmMain
 		btnD1.BackColor = Color.White
 		btnD0.BackColor = Color.White
 
-
-		If Learning = False Then '--- decode fixed code button ---
+		'--- decode fixed code button ---
+		If Learning = False Then
 			'show visual representation of 4 and 6ch buttons
 			If rb4CH.Checked = True Or rb6CH.Checked = True Then
 
@@ -224,25 +226,25 @@ Public Class frmMain
 						Case 0
 							If State = FIXED_FLOAT Then        'float
 								btnD3.BackColor = Color.Gray
-							ElseIf State = HIGH Then    'high
+							ElseIf State = HIGH Then            'high
 								btnD3.BackColor = Color.Green
 							End If
 						Case 2
 							If State = FIXED_FLOAT Then        'float
 								btnD2.BackColor = Color.Gray
-							ElseIf State = HIGH Then    'high
+							ElseIf State = HIGH Then            'high
 								btnD2.BackColor = Color.Green
 							End If
 						Case 4
 							If State = FIXED_FLOAT Then        'float
 								btnD1.BackColor = Color.Gray
-							ElseIf State = HIGH Then    'high
+							ElseIf State = HIGH Then            'high
 								btnD1.BackColor = Color.Green
 							End If
 						Case 6
 							If State = FIXED_FLOAT Then        'float
 								btnD0.BackColor = Color.Gray
-							ElseIf State = HIGH Then    'high
+							ElseIf State = HIGH Then            'high
 								btnD0.BackColor = Color.Green
 							End If
 					End Select
@@ -261,13 +263,13 @@ Public Class frmMain
 							Case 0
 								If State = FIXED_FLOAT Then        'float
 									btnD5.BackColor = Color.Gray
-								ElseIf State = HIGH Then    'high
+								ElseIf State = HIGH Then            'high
 									btnD5.BackColor = Color.Green
 								End If
 							Case 2
 								If State = FIXED_FLOAT Then        'float
 									btnD4.BackColor = Color.Gray
-								ElseIf State = HIGH Then    'high
+								ElseIf State = HIGH Then            'high
 									btnD4.BackColor = Color.Green
 								End If
 						End Select
@@ -331,7 +333,8 @@ Public Class frmMain
 				End Select
 			End If
 
-		Else '--- decode learning code buttons ---
+			'--- decode learning code buttons ---
+		Else
 			lbBtn.Text = "0b " & Convert.ToString(Buttons, 2).PadLeft(4, "0"c) & " (0x " & Hex(Buttons) & ")"
 
 			Select Case Buttons
@@ -385,12 +388,25 @@ Public Class frmMain
 
 		'SHOW TIMING -----------------------------
 		Dim TotTime As Integer = (CInt(RxBuff(5)) << 24) Or (CInt(RxBuff(6)) << 16) Or (CInt(RxBuff(7)) << 8) Or RxBuff(8)
-		Dim TBS As Integer = (CInt(RxBuff(9)) << 24) Or (CInt(RxBuff(10)) << 16) Or (CInt(RxBuff(11)) << 8) Or RxBuff(12)
+		Dim TBS As Decimal = (CInt(RxBuff(9)) << 24) Or (CInt(RxBuff(10)) << 16) Or (CInt(RxBuff(11)) << 8) Or RxBuff(12)
 
-		lbTotTime.Text = (TotTime.ToString / 1000).ToString("N2") & " mS"
+		lbTotTime.Text = (TotTime / 1000).ToString("N2") & " mS"
 		lbBitTime.Text = (TotTime / 32).ToString("N0") & " uS"
-		lbSyncTime.Text = (TotTime.ToString / 32 * 8 / 1000).ToString("N2") & " mS"
-		lbTBS.Text = (TBS.ToString / 1000).ToString("N2") & " mS"
+		lbSyncTime.Text = (TotTime / 32 * 8 / 1000).ToString("N2") & " mS"
+
+		TBS = TBS / 1000    'convert to mS
+
+		If TBS < 0 Then
+			lbTBS.Text = "~ 0 mS"
+		ElseIf TBS < 1000 Then  'less than 1 second
+			lbTBS.Text = TBS.ToString("N2") & " mS"
+		Else
+			lbTBS.Text = (TBS / 1000).ToString("N2") & " Sec"
+		End If
+
+		'If TBS > 100 Then
+		'	txtComm.Text = "VVVVVVV" & vbCrLf & vbCrLf & txtComm.Text
+		'End If
 
 		If Learning = True Then
 			lbOscClk.Text = (TotTime / 4096).ToString("N0") & " uS"
@@ -1071,6 +1087,11 @@ Public Class frmMain
 
 		End If
 
+	End Sub
+
+	Private Sub frmMain_HelpButtonClicked(sender As Object, e As CancelEventArgs) Handles Me.HelpButtonClicked
+		frmHelp.ShowDialog()
+		e.Cancel = True
 	End Sub
 End Class
 

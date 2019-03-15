@@ -52,6 +52,7 @@ Partial Class frmMain
 		Me.GroupBox2 = New System.Windows.Forms.GroupBox()
 		Me.grpCommunications = New System.Windows.Forms.GroupBox()
 		Me.grpData = New System.Windows.Forms.GroupBox()
+		Me.lbCode2 = New System.Windows.Forms.Label()
 		Me.lbOrder = New System.Windows.Forms.Label()
 		Me.lbPattern = New System.Windows.Forms.Label()
 		Me.Label26 = New System.Windows.Forms.Label()
@@ -173,7 +174,6 @@ Partial Class frmMain
 		Me.rd16mS = New System.Windows.Forms.RadioButton()
 		Me.rd48mS = New System.Windows.Forms.RadioButton()
 		Me.rd64mS = New System.Windows.Forms.RadioButton()
-		Me.lbCode2 = New System.Windows.Forms.Label()
 		Me.grpButtons.SuspendLayout()
 		Me.GroupBox2.SuspendLayout()
 		Me.grpCommunications.SuspendLayout()
@@ -520,6 +520,16 @@ Partial Class frmMain
 		Me.grpData.TabIndex = 50
 		Me.grpData.TabStop = False
 		Me.grpData.Text = "Data"
+		'
+		'lbCode2
+		'
+		Me.lbCode2.AutoSize = True
+		Me.lbCode2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+		Me.lbCode2.Location = New System.Drawing.Point(122, 105)
+		Me.lbCode2.Name = "lbCode2"
+		Me.lbCode2.Size = New System.Drawing.Size(212, 17)
+		Me.lbCode2.TabIndex = 52
+		Me.lbCode2.Text = "(8 bits buttons / 16 bits address)"
 		'
 		'lbOrder
 		'
@@ -1827,16 +1837,6 @@ Partial Class frmMain
 		Me.rd64mS.Text = "64mS"
 		Me.rd64mS.UseVisualStyleBackColor = True
 		'
-		'lbCode2
-		'
-		Me.lbCode2.AutoSize = True
-		Me.lbCode2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-		Me.lbCode2.Location = New System.Drawing.Point(122, 105)
-		Me.lbCode2.Name = "lbCode2"
-		Me.lbCode2.Size = New System.Drawing.Size(212, 17)
-		Me.lbCode2.TabIndex = 52
-		Me.lbCode2.Text = "(8 bits buttons / 16 bits address)"
-		'
 		'frmMain
 		'
 		Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -1853,8 +1853,10 @@ Partial Class frmMain
 		Me.Controls.Add(Me.GroupBox2)
 		Me.Controls.Add(Me.grpButtons)
 		Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
+		Me.HelpButton = True
 		Me.Location = New System.Drawing.Point(50, 100)
 		Me.MaximizeBox = False
+		Me.MinimizeBox = False
 		Me.Name = "frmMain"
 		Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
 		Me.Text = "RF Analyzer"
