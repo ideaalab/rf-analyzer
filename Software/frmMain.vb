@@ -404,10 +404,6 @@ Public Class frmMain
 			lbTBS.Text = (TBS / 1000).ToString("N2") & " Sec"
 		End If
 
-		'If TBS > 100 Then
-		'	txtComm.Text = "VVVVVVV" & vbCrLf & vbCrLf & txtComm.Text
-		'End If
-
 		If Learning = True Then
 			lbOscClk.Text = (TotTime / 4096).ToString("N0") & " uS"
 		Else

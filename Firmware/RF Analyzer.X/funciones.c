@@ -30,10 +30,13 @@ void config(void){
 void RF2TTL(void){
 	LED = ENCENDIDO;
 	ApagarRF();
-				
+	
+	int32 DataFrameTime = GetRFTime();
+	int32 TER = TiempoEntreRecepciones - DataFrameTime;
+	
 	//envio comienzo de cadena
-	putc(0xFF);
-	putc(0x55);
+	putc(HEADER1);
+	putc(HEADER2);
 
 	//envio recibido por RF
 	putc(Recibido.Bytes.Hi);	//btn
@@ -41,18 +44,18 @@ void RF2TTL(void){
 	putc(Recibido.Bytes.Lo);	//addr lo
 
 	//envio duracion de los pulsos
-	putc(TotalTime>>24);	//hi
-	putc(TotalTime>>16);	//mi hi
-	putc(TotalTime>>8);		//mi lo
-	putc(TotalTime);		//lo
+	putc(DataFrameTime>>24);	//hi
+	putc(DataFrameTime>>16);	//mi hi
+	putc(DataFrameTime>>8);		//mi lo
+	putc(DataFrameTime);		//lo
 
 	//envio tiempo entre recepciones
-	putc(TiempoEntreRecepciones>>24);	//hi
-	putc(TiempoEntreRecepciones>>16);	//mi hi
-	putc(TiempoEntreRecepciones>>8);	//mi lo
-	putc(TiempoEntreRecepciones);		//lo
+	putc(TER>>24);	//hi
+	putc(TER>>16);	//mi hi
+	putc(TER>>8);	//mi lo
+	putc(TER);		//lo
 
-	TiempoEntreRecepciones = 0;
+	VueltasTimer2 = 0;
 	set_timer2(0);
 
 	EncenderRF();

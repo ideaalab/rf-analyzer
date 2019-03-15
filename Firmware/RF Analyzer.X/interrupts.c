@@ -8,24 +8,13 @@ void UartInt(void){
 		RxBuff[TX_BUFF_LEN-1] = getc();	//lo descargo
 		//putc(RxBuff[TX_BUFF_LEN-1]);
 		
-		if((RxBuff[0] == 0xFF) && (RxBuff[1] == 0x55)){
+		if((RxBuff[0] == HEADER1) && (RxBuff[1] == HEADER2)){
 			flagRecepcionOK = TRUE;
 		}
 	}
 }
 
-/*#int_TIMER0
-void timer0_isr(void){
-
-
-}
-
-#int_TIMER1
-void timer1_isr(void){
-	
-}
-*/
 #int_TIMER2
 void timer2_isr(void){
-	TiempoEntreRecepciones = TiempoEntreRecepciones + 256;
+	VueltasTimer2++;
 }
