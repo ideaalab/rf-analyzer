@@ -16,7 +16,7 @@
 #use delay(clock=32000000)
 
 //#define RF_RX_TIMER0		//para que cuente con el timer0
-#define RF_RX_COUNT_TIME	//para que muestre la duracion de la trama de datos
+//#define RF_RX_COUNT_TIME	//para que muestre la duracion de la trama de datos
 
 //constantes
 #define HEADER1			0xFF
@@ -29,7 +29,7 @@
 
 //config comunicacion
 //#use rs232(baud=19200, UART1)
-#use rs232(baud=115200, UART1)
+#use rs232(baud=250000, UART1)
 
 short flagRecepcionOK = FALSE;
 long VueltasTimer2 = 0;

@@ -42,7 +42,8 @@ Public Class frmMain
 			Com.Close()
 			Com.PortName = cmbPuertos.Text
 			'Com.BaudRate = 19200
-			Com.BaudRate = 115200
+			'Com.BaudRate = 115200
+			Com.BaudRate = 250000
 			Com.Parity = IO.Ports.Parity.None
 			Com.DataBits = 8
 			Com.StopBits = 1
@@ -716,6 +717,7 @@ Public Class frmMain
 			HexDataTx(i) = Convert.ToByte(s.Substring(i * 2, 2), 16)
 		Next
 
+		'Debug.Print(Hex(HexDataTx))
 		TxSend(HexDataTx)
 	End Sub
 
@@ -785,7 +787,7 @@ Public Class frmMain
 			tmp = HIGH
 		End If
 
-		VisualDataTx(0) = tmp
+		VisualDataTx(2) = tmp
 
 		'A1
 		If rbA2L.Checked = True Then        'low
@@ -798,7 +800,7 @@ Public Class frmMain
 			tmp = HIGH
 		End If
 
-		VisualDataTx(0) = (tmp << 2) Or VisualDataTx(0)
+		VisualDataTx(2) = (tmp << 2) Or VisualDataTx(2)
 
 		'A2
 		If rbA3L.Checked = True Then        'low
@@ -811,7 +813,7 @@ Public Class frmMain
 			tmp = HIGH
 		End If
 
-		VisualDataTx(0) = (tmp << 4) Or VisualDataTx(0)
+		VisualDataTx(2) = (tmp << 4) Or VisualDataTx(2)
 
 		'A3
 		If rbA4L.Checked = True Then        'low
@@ -824,7 +826,7 @@ Public Class frmMain
 			tmp = HIGH
 		End If
 
-		VisualDataTx(0) = (tmp << 6) Or VisualDataTx(0)
+		VisualDataTx(2) = (tmp << 6) Or VisualDataTx(2)
 
 		'A4
 		If rbA5L.Checked = True Then        'low
@@ -917,7 +919,7 @@ Public Class frmMain
 				tmp = HIGH
 			End If
 
-			VisualDataTx(2) = tmp Or VisualDataTx(2)
+			VisualDataTx(0) = tmp Or VisualDataTx(0)
 
 			'A9
 			If rbA10L.Checked = True Then       'low
@@ -930,7 +932,7 @@ Public Class frmMain
 				tmp = HIGH
 			End If
 
-			VisualDataTx(2) = (tmp << 2) Or VisualDataTx(2)
+			VisualDataTx(0) = (tmp << 2) Or VisualDataTx(0)
 
 			'buttons
 			tmp = IIf(chkD0.Checked = True, 1, 0)       'D0
@@ -938,7 +940,7 @@ Public Class frmMain
 			tmp = tmp + IIf(chkD2.Checked = True, 4, 0) 'D2
 			tmp = tmp + IIf(chkD3.Checked = True, 8, 0) 'D3
 
-			VisualDataTx(2) = (tmp << 4) Or VisualDataTx(2)
+			VisualDataTx(0) = (tmp << 4) Or VisualDataTx(0)
 		Else
 			'4ch and 6ch buttons (not learning)
 			If rb8CH.Checked = False Then
@@ -951,7 +953,7 @@ Public Class frmMain
 					tmp = LOW
 				End If
 
-				VisualDataTx(2) = tmp << 6
+				VisualDataTx(0) = tmp << 6
 
 				'D1
 				If chkD1.CheckState = CheckState.Checked Then
@@ -962,7 +964,7 @@ Public Class frmMain
 					tmp = LOW
 				End If
 
-				VisualDataTx(2) = (tmp << 4) Or VisualDataTx(2)
+				VisualDataTx(0) = (tmp << 4) Or VisualDataTx(0)
 
 				'D2
 				If chkD2.CheckState = CheckState.Checked Then
@@ -973,7 +975,7 @@ Public Class frmMain
 					tmp = LOW
 				End If
 
-				VisualDataTx(2) = (tmp << 2) Or VisualDataTx(2)
+				VisualDataTx(0) = (tmp << 2) Or VisualDataTx(0)
 
 				'D3
 				If chkD3.CheckState = CheckState.Checked Then
@@ -984,7 +986,7 @@ Public Class frmMain
 					tmp = LOW
 				End If
 
-				VisualDataTx(2) = tmp Or VisualDataTx(2)
+				VisualDataTx(0) = tmp Or VisualDataTx(0)
 
 			Else
 				'non inverted 8ch
@@ -1008,15 +1010,16 @@ Public Class frmMain
 					tmp = IIf(chkD7.Checked = True, &B11000000, tmp)    'D7
 				End If
 
-				VisualDataTx(2) = tmp
+				VisualDataTx(0) = tmp
 			End If
 		End If
 
-		lbHexVisualSend.Text = "0x " & Hex(VisualDataTx(2)).PadLeft(2, "0") & " " & Hex(VisualDataTx(1)).PadLeft(2, "0") & " " & Hex(VisualDataTx(0)).PadLeft(2, "0")
+		lbHexVisualSend.Text = "0x " & Hex(VisualDataTx(0)).PadLeft(2, "0") & " " & Hex(VisualDataTx(1)).PadLeft(2, "0") & " " & Hex(VisualDataTx(2)).PadLeft(2, "0")
 
 	End Sub
 
 	Private Sub btnVisualSend_Click(sender As Object, e As EventArgs) Handles btnVisualSend.Click
+		'Debug.Print(Hex(VisualDataTx))
 		TxSend(VisualDataTx)
 	End Sub
 

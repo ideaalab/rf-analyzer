@@ -8,7 +8,7 @@ void main() {
 	do{
 		
 		if(DataReady() == TRUE){	//comprueba si la trama esta completa
-			TiempoEntreRecepciones = (256 * VueltasTimer2) + get_timer2();
+			TiempoEntreRecepciones = ((int32)VueltasTimer2 * 256) + get_timer2();
 			
 			RecibAnteriorAnterior.Completo = RecibAnterior.Completo;
 			RecibAnterior.Completo = Recibido.Completo;
