@@ -11,55 +11,63 @@ void config(void){
 	setup_adc(ADC_OFF);						//configura ADC
 	setup_ccp1(CCP_OFF);
 	setup_spi(FALSE);						//configura SPI
-	setup_comparator(NC_NC);				//comparador apagado
+	//setup_comparator(NC_NC);				//comparador apagado
 	setup_vref(FALSE);						//no se usa voltaje de referencia
 	setup_uart(TRUE);
 	
 	enable_interrupts(INT_TIMER2);	//se encarga de los time out de pulsacion y respuesta COM
+	//enable_interrupts(INT_TIMER1);
 	enable_interrupts(INT_RDA);
 
 	setup_oscillator(OSC_8MHZ|OSC_PLL_ON);	//configura oscilador interno
-	port_a_pullups(PULL_UP_A);
+	port_a_pullups(WPU_A);
 	set_tris_a(TRIS_A);
 	
+	EncenderRF();		//inicializo RF IN
+	
 	LED = APAGADO;
+
+#if defined(PIC_16F1825)
+	TXCKSEL = 1;
+#endif
 	
 	enable_interrupts(GLOBAL);
 }
 
 void RF2TTL(void){
-	LED = ENCENDIDO;
+char TxBuff[TX_BUFF_LEN];
+
 	ApagarRF();
 	
 	int32 DataFrameTime = GetRFTime();
-	int32 TER = TiempoEntreRecepciones - DataFrameTime;
+	int32 TER = TimeSinceLastValidFrame;//TiempoEntreRecepciones - DataFrameTime;
 	
-	//envio comienzo de cadena
-	putc(HEADER1);
-	putc(HEADER2);
+	//comienzo de cadena
+	TxBuff[0] = HEADER1;			//cabecera
+	TxBuff[1] = HEADER2;			//cabecera
 
 	//envio recibido por RF
-	putc(Recibido.Bytes.Hi);	//btn
-	putc(Recibido.Bytes.Mi);	//addr hi
-	putc(Recibido.Bytes.Lo);	//addr lo
+	TxBuff[2] = Recibido.Bytes.Hi;	//byte high
+	TxBuff[3] = Recibido.Bytes.Mi;	//byte mid
+	TxBuff[4] = Recibido.Bytes.Lo;	//byte low
 
 	//envio duracion de los pulsos
-	putc(DataFrameTime>>24);	//hi
-	putc(DataFrameTime>>16);	//mi hi
-	putc(DataFrameTime>>8);		//mi lo
-	putc(DataFrameTime);		//lo
+	TxBuff[5] = DataFrameTime>>24;	//hi
+	TxBuff[6] = DataFrameTime>>16;	//mi hi
+	TxBuff[7] = DataFrameTime>>8;	//mi lo
+	TxBuff[8] = DataFrameTime;		//lo
 
 	//envio tiempo entre recepciones
-	putc(TER>>24);	//hi
-	putc(TER>>16);	//mi hi
-	putc(TER>>8);	//mi lo
-	putc(TER);		//lo
-
-	VueltasTimer2 = 0;
-	set_timer2(0);
+	TxBuff[9] = TER>>24;			//hi
+	TxBuff[10] = TER>>16;			//mi hi
+	TxBuff[11] = TER>>8;			//mi lo
+	TxBuff[12] = TER;				//lo
+	
+	for(int8 x = 0; x < TX_BUFF_LEN; x++){
+		putc(TxBuff[x]);
+	}
 
 	EncenderRF();
-	LED = APAGADO;
 }
 
 void TTL2RF(void){

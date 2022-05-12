@@ -8,7 +8,13 @@
 #ifndef PROJECT_H
 #define	PROJECT_H
 
+#if defined(PIC_12F1840)
 #include <12F1840.h>
+#elif defined(PIC_16F1825)
+#include <16F1825.h>
+
+#bit TXCKSEL = getenv("bit:TXCKSEL");
+#endif
 
 #include "fuses.h"
 #include "port.h"
@@ -16,7 +22,8 @@
 #use delay(clock=32000000)
 
 //#define RF_RX_TIMER0		//para que cuente con el timer0
-//#define RF_RX_COUNT_TIME	//para que muestre la duracion de la trama de datos
+//#define RF_MANTENIDO_TIME_OUT	1000	//cuanto tiempo tiene que pasar para que se interprete como que no esta mantenido (en mS)
+//#define RF_DECODE_V1
 
 //constantes
 #define HEADER1			0xFF
@@ -25,16 +32,16 @@
 #define ENCENDIDO		TRUE
 #define APAGADO			FALSE
 
-#define TX_BUFF_LEN		7
+#define TX_BUFF_LEN		13
+#define RX_BUFF_LEN		7
 
 //config comunicacion
-//#use rs232(baud=19200, UART1)
+//#use rs232(baud=115200, UART1)
 #use rs232(baud=250000, UART1)
 
 short flagRecepcionOK = FALSE;
 long VueltasTimer2 = 0;
-int32 TiempoEntreRecepciones = 0;
-char RxBuff[TX_BUFF_LEN];
+char RxBuff[RX_BUFF_LEN];
 
 #include "rf_library/rf_remotes.h"
 #include "rf_library/rf_rx.c"
