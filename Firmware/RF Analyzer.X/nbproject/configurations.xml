@@ -9,6 +9,8 @@
       <itemPath>fuses.h</itemPath>
       <itemPath>port.h</itemPath>
       <itemPath>rf_library/rf_remotes.h</itemPath>
+      <itemPath>C:/Program Files (x86)/PICC/Devices/12F1840.h</itemPath>
+      <itemPath>C:/Program Files (x86)/PICC/Devices/16F1825.h</itemPath>
     </logicalFolder>
     <logicalFolder name="LibraryFiles"
                    displayName="Library Files"
@@ -41,6 +43,7 @@
   </logicalFolder>
   <sourceRootList>
     <Elem>.</Elem>
+    <Elem>C:\Program Files (x86)\PICC\Devices</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>

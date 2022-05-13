@@ -15,8 +15,7 @@ void config(void){
 	setup_vref(FALSE);						//no se usa voltaje de referencia
 	setup_uart(TRUE);
 	
-	enable_interrupts(INT_TIMER2);	//se encarga de los time out de pulsacion y respuesta COM
-	//enable_interrupts(INT_TIMER1);
+	enable_interrupts(INT_TIMER2);			//se encarga de los time out de pulsacion y respuesta COM
 	enable_interrupts(INT_RDA);
 
 	setup_oscillator(OSC_8MHZ|OSC_PLL_ON);	//configura oscilador interno
@@ -26,21 +25,15 @@ void config(void){
 	EncenderRF();		//inicializo RF IN
 	
 	LED = APAGADO;
-
-#if defined(PIC_16F1825)
-	TXCKSEL = 1;
-#endif
-	
-	enable_interrupts(GLOBAL);
 }
 
 void RF2TTL(void){
 char TxBuff[TX_BUFF_LEN];
 
-	ApagarRF();
+	//ApagarRF();
 	
 	int32 DataFrameTime = GetRFTime();
-	int32 TER = TimeSinceLastValidFrame;//TiempoEntreRecepciones - DataFrameTime;
+	int32 TER = TiempoEntreRecepciones - DataFrameTime;
 	
 	//comienzo de cadena
 	TxBuff[0] = HEADER1;			//cabecera
@@ -67,11 +60,11 @@ char TxBuff[TX_BUFF_LEN];
 		putc(TxBuff[x]);
 	}
 
-	EncenderRF();
+	//EncenderRF();
 }
 
 void TTL2RF(void){
-	int PulseDuration, NumPulses;
+int PulseDuration, NumPulses;
 	
 	LED = ENCENDIDO;
 	ApagarRF();
@@ -97,6 +90,5 @@ void TTL2RF(void){
 	}
 	
 	EncenderRF();
-	
 	LED = APAGADO;
 }

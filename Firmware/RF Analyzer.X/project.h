@@ -37,10 +37,12 @@
 
 //config comunicacion
 //#use rs232(baud=115200, UART1)
-#use rs232(baud=250000, UART1)
+#use rs232(baud=250000, xmit=P_TX_TTL, rcv=P_RX_TTL, DISABLE_INTS)
 
-short flagRecepcionOK = FALSE;
-long VueltasTimer2 = 0;
+int1 flagRecepcionOK = FALSE;
+int16 VueltasTimer2 = 0;
+int32 TiempoEntreRecepciones = 0;
+
 char RxBuff[RX_BUFF_LEN];
 
 #include "rf_library/rf_remotes.h"
@@ -49,7 +51,7 @@ char RxBuff[RX_BUFF_LEN];
 
 rfRemote RecibAnteriorAnterior;
 rfRemote RecibAnterior;	//direccion rf recibida
-rfRemote Recibido;	//direccion rf recibida
+rfRemote Recibido;		//direccion rf recibida
 rfRemote Transmision;	//direccion RF a enviar
 
 #include "funciones.c"
